@@ -215,4 +215,267 @@
 
         <!-- 手機版展開選單 -->
         <nav id="mobileMenu" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
-            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border
+            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
+            <div class="py-3 border-b border-[#2A2A2A]">
+                <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
+                <div class="pl-4 flex flex-col gap-2 border-l border-[#555555]">
+                    <a href="#literature" class="text-sm text-[#F9F8F6] py-1">文獻閱讀</a>
+                    <a href="#textbook" class="text-sm text-[#F9F8F6] py-1">教科書筆記</a>
+                </div>
+            </div>
+            <a href="#essays" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6]">生活隨筆</a>
+        </nav>
+    </header>
+
+    <!-- 主要內容區域 -->
+    <main class="w-[92%] max-w-[1440px] mx-auto py-12 md:py-16 min-h-[calc(100vh-64px)]">
+
+        <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
+        <section id="view-home" class="page-view">
+            <div class="min-h-[65vh] flex items-center justify-center">
+                <span class="font-serif-tc text-4xl sm:text-5xl text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
+                    :)
+                </span>
+            </div>
+        </section>
+
+        <!-- 2. 關於我們 (#about) -->
+        <section id="view-about" class="page-view">
+            <header class="pb-6 border-b border-[#D8D6D0]">
+                <h1 class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]">關於我們</h1>
+            </header>
+        </section>
+
+        <!-- 3. 列表視圖（共用：#literature、#textbook、#essays） -->
+        <section id="view-list" class="page-view">
+            <header class="pb-6 border-b border-[#D8D6D0]">
+                <h1 id="listHeading" class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]"></h1>
+            </header>
+            <div id="listContainer" class="pt-4"></div>
+        </section>
+
+        <!-- 4. 章節獨立閱讀視圖 (#textbook/tb-01/ch-15) -->
+        <section id="view-chapter" class="page-view">
+            <div id="chapterContent"></div>
+        </section>
+
+    </main>
+
+    <!-- 右拉式目次視窗 (Drawer) -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+    <aside id="tocDrawer" class="drawer-panel" aria-hidden="true">
+        <div class="flex items-start justify-between border-b border-[#D8D6D0] pb-4 mb-6">
+            <div>
+                <div id="drawerBookTitle" class="font-serif-tc italic text-lg text-[#111111] leading-snug"></div>
+                <div id="drawerBookMeta" class="text-xs text-[#555555] mt-1"></div>
+            </div>
+            <button type="button" onclick="closeDrawer()" aria-label="關閉目次" class="text-2xl leading-none text-[#555555] hover:text-[#8B261D] pl-4 transition-colors">
+                ×
+            </button>
+        </div>
+        <div class="text-xs tracking-[0.12em] text-[#555555] mb-3">目次 / TABLE OF CONTENTS</div>
+        <ul id="drawerTocList" class="divide-y divide-[#E5E3DD]"></ul>
+    </aside>
+
+    <script>
+        /* 文章與教科書資料庫 */
+        const DATA = {
+            literature: {
+                heading: "文獻閱讀",
+                items: []
+            },
+            textbook: {
+                heading: "教科書筆記",
+                items: [
+                    {
+                        id: "tb-01",
+                        date: "2026.12.22",
+                        title: "Robbins, Cotran & Kumar Pathologic Basis of Disease",
+                        summary: "2026 / 11th Edition",
+                        chapters: [
+                            {
+                                num: "15",
+                                id: "ch-15",
+                                title: "The Lung",
+                                content: `
+                                    <p class="text-sm text-[#555555]">尚無筆記內容</p>
+                                `
+                            }
+                        ]
+                    }
+                ]
+            },
+            essays: {
+                heading: "生活隨筆",
+                items: []
+            }
+        };
+
+        const views = {
+            home: document.getElementById("view-home"),
+            about: document.getElementById("view-about"),
+            list: document.getElementById("view-list"),
+            chapter: document.getElementById("view-chapter")
+        };
+
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const drawerOverlay = document.getElementById("drawerOverlay");
+        const tocDrawer = document.getElementById("tocDrawer");
+
+        function showView(viewKey) {
+            Object.entries(views).forEach(([key, el]) => {
+                el.classList.toggle("is-visible", key === viewKey);
+            });
+            mobileMenu.classList.add("hidden");
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        function updateNavActive(activeKey) {
+            document.querySelectorAll("header [data-nav]").forEach(link => {
+                const target = link.getAttribute("data-nav");
+                const isActive =
+                    (target === "about" && activeKey === "about") ||
+                    (target === "essays" && activeKey === "essays") ||
+                    (target === "reading" && (activeKey === "literature" || activeKey === "textbook"));
+                link.classList.toggle("is-active", isActive);
+            });
+        }
+
+        function openBookDrawer(bookId) {
+            const book = DATA.textbook.items.find(item => item.id === bookId);
+            if (!book) return;
+
+            document.getElementById("drawerBookTitle").textContent = book.title;
+            document.getElementById("drawerBookMeta").textContent = book.summary || "";
+
+            const listEl = document.getElementById("drawerTocList");
+            if (book.chapters && book.chapters.length > 0) {
+                listEl.innerHTML = book.chapters.map(ch => `
+                    <li>
+                        <a href="#textbook/${book.id}/${ch.id}"
+                           onclick="closeDrawer()"
+                           class="flex items-baseline gap-4 py-3.5 text-[15px] text-[#111111] hover:text-[#8B261D] transition-colors">
+                            <span class="text-[#555555] tabular-nums min-w-[24px]">${ch.num}</span>
+                            <span>${ch.title}</span>
+                        </a>
+                    </li>
+                `).join("");
+            } else {
+                listEl.innerHTML = `<li class="py-3 text-sm text-[#555555]">尚無目次內容</li>`;
+            }
+
+            drawerOverlay.classList.add("is-open");
+            tocDrawer.classList.add("is-open");
+            tocDrawer.setAttribute("aria-hidden", "false");
+        }
+
+        function closeDrawer() {
+            drawerOverlay.classList.remove("is-open");
+            tocDrawer.classList.remove("is-open");
+            tocDrawer.setAttribute("aria-hidden", "true");
+        }
+
+        function renderList(categoryKey) {
+            const category = DATA[categoryKey];
+            document.getElementById("listHeading").textContent = category.heading;
+
+            const container = document.getElementById("listContainer");
+            if (category.items.length === 0) {
+                container.innerHTML = `<p class="text-sm text-[#555555] pt-2">尚無內容</p>`;
+                return;
+            }
+
+            if (categoryKey === "textbook") {
+                container.innerHTML = category.items.map(item => `
+                    <article class="py-5 border-b border-[#D8D6D0]">
+                        <div class="text-xs text-[#555555] tabular-nums mb-1.5">${item.date || ""}</div>
+                        <button type="button"
+                                onclick="openBookDrawer('${item.id}')"
+                                class="text-left font-serif-tc italic text-lg md:text-xl font-semibold text-[#111111] hover:text-[#8B261D] transition-colors mb-1">
+                            ${item.title || ""}
+                        </button>
+                        <p class="text-xs text-[#555555]">${item.summary || ""}</p>
+                    </article>
+                `).join("");
+            } else {
+                container.innerHTML = category.items.map(item => `
+                    <article class="py-6 border-b border-[#D8D6D0]">
+                        <div class="text-xs text-[#555555] tabular-nums mb-1.5">${item.date || ""}</div>
+                        <h2 class="font-serif-tc text-lg md:text-xl font-semibold text-[#111111] mb-1.5">${item.title || ""}</h2>
+                        <p class="text-sm text-[#555555] leading-relaxed">${item.summary || ""}</p>
+                    </article>
+                `).join("");
+            }
+        }
+
+        function renderChapter(bookId, chapterId) {
+            const book = DATA.textbook.items.find(item => item.id === bookId);
+            const chapter = book?.chapters?.find(ch => ch.id === chapterId);
+            if (!book || !chapter) {
+                window.location.hash = "#textbook";
+                return;
+            }
+
+            document.title = `${chapter.num} ${chapter.title} | ${book.title}`;
+            const container = document.getElementById("chapterContent");
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center gap-6 mb-8 text-xs tracking-[0.06em] text-[#555555]">
+                    <a href="#textbook" class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
+                        ← 返回教科書筆記
+                    </a>
+                    <button type="button"
+                            onclick="openBookDrawer('${book.id}')"
+                            class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
+                        開啟目次
+                    </button>
+                </div>
+                <header class="pb-6 border-b border-[#D8D6D0] mb-8">
+                    <div class="text-xs text-[#555555] font-serif-tc italic mb-2">${book.title}</div>
+                    <h1 class="font-serif-tc text-2xl md:text-3xl font-bold text-[#111111]">
+                        <span class="font-normal text-[#555555] mr-3 tabular-nums">${chapter.num}</span>${chapter.title}
+                    </h1>
+                </header>
+                <div class="article-body max-w-3xl text-base">
+                    ${chapter.content || ""}
+                </div>
+            `;
+        }
+
+        function handleRoute() {
+            const hash = window.location.hash.replace(/^#/, "") || "home";
+            const parts = hash.split("/");
+
+            if (parts[0] === "textbook" && parts.length === 3) {
+                renderChapter(parts[1], parts[2]);
+                updateNavActive("textbook");
+                showView("chapter");
+            } else if (hash === "about") {
+                document.title = "關於我們";
+                updateNavActive("about");
+                showView("about");
+            } else if (DATA[hash]) {
+                document.title = DATA[hash].heading;
+                renderList(hash);
+                updateNavActive(hash);
+                showView("list");
+            } else {
+                document.title = "首頁";
+                updateNavActive("home");
+                showView("home");
+            }
+        }
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeDrawer();
+        });
+
+        window.addEventListener("hashchange", handleRoute);
+        window.addEventListener("DOMContentLoaded", handleRoute);
+    </script>
+</body>
+</html>
