@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁</title>
+    <!-- 字體家族：思源宋體 (Noto Serif TC) 與思源黑體 (Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
+    <style>
+        /* Editorial Design 視覺系統變數 */
+        :root {
+            --bg-paper: #F9F8F6;
+            --ink-primary: #111111;
+            --ink-secondary: #555555;
+            --rule-line: #D8D6D0;
+            --accent: #8B261D;
+        }
+
+        /* 全域禁用圓角與陰影 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', Georgia, serif;
+        }
+
+        /* 頂部導覽連結 */
+        .nav-link {
+            position: relative;
+            padding: 4px 0;
+            color: var(--bg-paper);
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+        .nav-link:hover {
+            opacity: 0.85;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.2s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
+        }
+
+        /* 下拉選單：深墨黑底、0px 圓角、無陰影 */
+        .dropdown-wrapper {
+            position: relative;
+        }
+        .dropdown-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 156px;
+            background-color: var(--ink-primary);
+            border: 1px solid #2A2A2A;
+            z-index: 50;
+        }
+        @media (min-width: 768px) {
+            .dropdown-wrapper:hover .dropdown-menu,
+            .dropdown-wrapper:focus-within .dropdown-menu {
+                display: block;
+            }
+        }
+        .dropdown-item {
+            display: block;
+            padding: 12px 18px;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            color: var(--bg-paper);
+            text-decoration: none;
+            border-bottom: 1px solid #2A2A2A;
+            transition: background-color 0.15s ease;
+        }
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        .dropdown-item:hover {
+            background-color: #1F1F1F;
+        }
+
+        /* 視圖切換控制 */
+        .page-view {
+            display: none;
+        }
+        .page-view.is-visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部深墨黑橫幅導覽列 -->
+    <header class="sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
+        <div class="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+            <!-- 左側：首頁 -->
+            <a href="#home" class="font-serif-tc text-lg md:text-xl font-bold tracking-[0.12em] text-[#F9F8F6] hover:opacity-80 transition-opacity">
+                首頁
+            </a>
+
+            <!-- 右側導覽選單（桌面版） -->
+            <nav aria-label="主導覽" class="hidden md:flex items-center gap-9 text-sm tracking-[0.06em]">
+                <a href="#about" data-nav="about" class="nav-link">關於我們</a>
+
+                <!-- 讀書紀錄（Hover 下拉選單） -->
+                <div class="dropdown-wrapper flex items-center h-16">
+                    <a href="#literature" data-nav="reading" class="nav-link">讀書紀錄</a>
+                    <div class="dropdown-menu" role="menu">
+                        <a href="#literature" class="dropdown-item" role="menuitem">文獻</a>
+                        <a href="#textbook" class="dropdown-item" role="menuitem">教科書內容</a>
+                    </div>
+                </div>
+
+                <a href="#essays" data-nav="essays" class="nav-link">生活隨筆</a>
+            </nav>
+
+            <!-- 手機版選單按鈕 -->
+            <button id="mobileMenuBtn" type="button" aria-label="切換選單" class="md:hidden text-xs tracking-[0.1em] text-[#F9F8F6] border border-[#555555] px-3 py-1.5">
+                選單
+            </button>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <nav id="mobileMenu" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
+            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
+            <div class="py-3 border-b border-[#2A2A2A]">
+                <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
+                <div class="pl-4 flex flex-col gap-2 border-l border-[#555555]">
+                    <a href="#literature" class="text-sm text-[#F9F8F6] py-1">文獻</a>
+                    <a href="#textbook" class="text-sm text-[#F9F8F6] py-1">教科書內容</a>
+                </div>
+            </div>
+            <a href="#essays" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6]">生活隨筆</a>
+        </nav>
+    </header>
+
+    <!-- 主要內容區域 -->
+    <main class="max-w-[1200px] mx-auto px-6 md:px-10 py-14 md:py-24 min-h-[calc(100vh-64px)]">
+
+        <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
+        <section id="view-home" class="page-view">
+            <div class="min-h-[65vh] flex items-center justify-center">
+                <span class="font-serif-tc text-4xl sm:text-5xl text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
+                    :)
+                </span>
+            </div>
+        </section>
+
+        <!-- 2. 關於我們 (#about)：僅標題與細分割線 -->
+        <section id="view-about" class="page-view">
+            <header class="pb-8 border-b border-[#D8D6D0]">
+                <h1 class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]">關於我們</h1>
+            </header>
+        </section>
+
+        <!-- 3. 列表視圖（共用：#literature、#textbook、#essays） -->
+        <section id="view-list" class="page-view">
+            <header class="pb-8 border-b border-[#D8D6D0]">
+                <h1 id="listHeading" class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]"></h1>
+            </header>
+            <div id="listContainer" class="pt-10"></div>
+        </section>
+
+    </main>
+
+    <script>
+        /* 文章資料庫（目前全部保持全空，未來可直接在陣列中新增物件） */
+        const DATA = {
+            literature: {
+                heading: "文獻",
+                items: []
+            },
+            textbook: {
+                heading: "教科書內容",
+                items: []
+            },
+            essays: {
+                heading: "生活隨筆",
+                items: []
+            }
+        };
+
+        const views = {
+            home: document.getElementById("view-home"),
+            about: document.getElementById("view-about"),
+            list: document.getElementById("view-list")
+        };
+
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+        function showView(viewKey) {
+            Object.entries(views).forEach(([key, el]) => {
+                el.classList.toggle("is-visible", key === viewKey);
+            });
+            mobileMenu.classList.add("hidden");
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        function updateNavActive(activeHash) {
+            document.querySelectorAll("header [data-nav]").forEach(link => {
+                const target = link.getAttribute("data-nav");
+                const isActive =
+                    (target === "about" && activeHash === "about") ||
+                    (target === "essays" && activeHash === "essays") ||
+                    (target === "reading" && (activeHash === "literature" || activeHash === "textbook"));
+                link.classList.toggle("is-active", isActive);
+            });
+        }
+
+        function renderList(categoryKey) {
+            const category = DATA[categoryKey];
+            document.getElementById("listHeading").textContent = category.heading;
+
+            const container = document.getElementById("listContainer");
+            if (category.items.length === 0) {
+                container.innerHTML = `<p class="text-sm text-[#555555]">尚無內容</p>`;
+                return;
+            }
+
+            container.innerHTML = category.items.map(item => `
+                <article class="py-8 border-b border-[#D8D6D0]">
+                    <div class="text-xs text-[#555555] tabular-nums mb-2">${item.date || ""}</div>
+                    <h2 class="font-serif-tc text-xl md:text-2xl font-semibold text-[#111111] mb-2">${item.title || ""}</h2>
+                    <p class="text-sm text-[#555555] leading-relaxed">${item.summary || ""}</p>
+                </article>
+            `).join("");
+        }
+
+        function handleRoute() {
+            const hash = window.location.hash.replace(/^#/, "") || "home";
+
+            if (hash === "about") {
+                document.title = "關於我們";
+                updateNavActive("about");
+                showView("about");
+            } else if (DATA[hash]) {
+                document.title = DATA[hash].heading;
+                renderList(hash);
+                updateNavActive(hash);
+                showView("list");
+            } else {
+                document.title = "首頁";
+                updateNavActive("home");
+                showView("home");
+            }
+        }
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        window.addEventListener("hashchange", handleRoute);
+        window.addEventListener("DOMContentLoaded", handleRoute);
+    </script>
+</body>
+</html>
