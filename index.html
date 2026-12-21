@@ -121,6 +121,64 @@
         .page-view.is-visible {
             display: block;
         }
+
+        /* 右拉式目次視窗 (Drawer) */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 90;
+        }
+        .drawer-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background-color: var(--bg-paper);
+            border-left: 1px solid var(--rule-line);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 100;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .drawer-panel.is-open {
+            transform: translateX(0);
+        }
+
+        /* 章節閱讀內文排版 */
+        .article-body p {
+            margin-bottom: 1.5em;
+            line-height: 1.9;
+            color: #222222;
+        }
+        .article-body h2 {
+            font-family: 'Noto Serif TC', Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 2.2em 0 0.8em;
+            padding-bottom: 0.4em;
+            border-bottom: 1px solid var(--rule-line);
+            color: var(--ink-primary);
+        }
+        .article-body blockquote {
+            border-left: 2px solid var(--accent);
+            padding-left: 1.25em;
+            margin: 1.8em 0;
+            color: var(--ink-secondary);
+        }
     </style>
 </head>
 <body>
@@ -157,146 +215,4 @@
 
         <!-- 手機版展開選單 -->
         <nav id="mobileMenu" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
-            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
-            <div class="py-3 border-b border-[#2A2A2A]">
-                <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
-                <div class="pl-4 flex flex-col gap-2 border-l border-[#555555]">
-                    <a href="#literature" class="text-sm text-[#F9F8F6] py-1">文獻閱讀</a>
-                    <a href="#textbook" class="text-sm text-[#F9F8F6] py-1">教科書筆記</a>
-                </div>
-            </div>
-            <a href="#essays" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6]">生活隨筆</a>
-        </nav>
-    </header>
-
-    <!-- 主要內容區域 -->
-    <main class="w-[92%] max-w-[1440px] mx-auto py-14 md:py-24 min-h-[calc(100vh-64px)]">
-
-        <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
-        <section id="view-home" class="page-view">
-            <div class="min-h-[65vh] flex items-center justify-center">
-                <span class="font-serif-tc text-4xl sm:text-5xl text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
-                    :)
-                </span>
-            </div>
-        </section>
-
-        <!-- 2. 關於我們 (#about)：僅標題與細分割線 -->
-        <section id="view-about" class="page-view">
-            <header class="pb-8 border-b border-[#D8D6D0]">
-                <h1 class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]">關於我們</h1>
-            </header>
-        </section>
-
-        <!-- 3. 列表視圖（共用：#literature、#textbook、#essays） -->
-        <section id="view-list" class="page-view">
-            <header class="pb-8 border-b border-[#D8D6D0]">
-                <h1 id="listHeading" class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]"></h1>
-            </header>
-            <div id="listContainer" class="pt-10"></div>
-        </section>
-
-    </main>
-
-    <script>
-        /* 文章資料庫（目前全部保持全空，未來可直接在陣列中新增物件） */
-        const DATA = {
-            literature: {
-                heading: "文獻閱讀",
-                items: []
-            },
-            textbook: {
-                heading: "教科書筆記",
-                items: [
-                    {
-                        id: "tb-01",
-                        date: "2026.12.22",
-                        title: "Robbins, Cotran & Kumar Pathologic Basis of Disease",
-                        summary: "2026 / 11th Edition",
-                        content: `
-                            <p></p>
-                        `
-                    }
-                ]
-            },
-            essays: {
-                heading: "生活隨筆",
-                items: []
-            }
-        };
-
-        const views = {
-            home: document.getElementById("view-home"),
-            about: document.getElementById("view-about"),
-            list: document.getElementById("view-list")
-        };
-
-        const mobileMenu = document.getElementById("mobileMenu");
-        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-
-        function showView(viewKey) {
-            Object.entries(views).forEach(([key, el]) => {
-                el.classList.toggle("is-visible", key === viewKey);
-            });
-            mobileMenu.classList.add("hidden");
-            window.scrollTo({ top: 0, behavior: "instant" });
-        }
-
-        function updateNavActive(activeHash) {
-            document.querySelectorAll("header [data-nav]").forEach(link => {
-                const target = link.getAttribute("data-nav");
-                const isActive =
-                    (target === "about" && activeHash === "about") ||
-                    (target === "essays" && activeHash === "essays") ||
-                    (target === "reading" && (activeHash === "literature" || activeHash === "textbook"));
-                link.classList.toggle("is-active", isActive);
-            });
-        }
-
-        function renderList(categoryKey) {
-            const category = DATA[categoryKey];
-            document.getElementById("listHeading").textContent = category.heading;
-
-            const container = document.getElementById("listContainer");
-            if (category.items.length === 0) {
-                container.innerHTML = `<p class="text-sm text-[#555555]">尚無內容</p>`;
-                return;
-            }
-
-            container.innerHTML = category.items.map(item => `
-                <article class="py-8 border-b border-[#D8D6D0]">
-                    <div class="text-xs text-[#555555] tabular-nums mb-2">${item.date || ""}</div>
-                    <h2 class="font-serif-tc text-xl md:text-2xl font-semibold text-[#111111] mb-2">${item.title || ""}</h2>
-                    <p class="text-sm text-[#555555] leading-relaxed">${item.summary || ""}</p>
-                </article>
-            `).join("");
-        }
-
-        function handleRoute() {
-            const hash = window.location.hash.replace(/^#/, "") || "home";
-
-            if (hash === "about") {
-                document.title = "關於我們";
-                updateNavActive("about");
-                showView("about");
-            } else if (DATA[hash]) {
-                document.title = DATA[hash].heading;
-                renderList(hash);
-                updateNavActive(hash);
-                showView("list");
-            } else {
-                document.title = "首頁";
-                updateNavActive("home");
-                showView("home");
-            }
-        }
-
-        mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-        });
-
-        window.addEventListener("hashchange", handleRoute);
-        window.addEventListener("DOMContentLoaded", handleRoute);
-    </script>
-</body>
-</html>
+            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border
