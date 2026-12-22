@@ -158,21 +158,22 @@
             transform: translateX(0);
         }
 
-        /* 章節閱讀內文排版 */
+        /* 章節閱讀內文排版（統一所有行距與層級間距） */
         .article-body {
             font-size: 16px;
-            line-height: 1.85;
+            line-height: 1.8;
             color: #1A1A1A;
         }
         .article-body p {
-            margin-bottom: 1.2em;
+            margin-bottom: 1em;
         }
         .article-body h2 {
             font-family: 'Noto Serif TC', Georgia, serif;
             font-size: 1.65rem;
             font-weight: 700;
-            margin: 2em 0 0.9em;
-            padding-bottom: 0.45em;
+            line-height: 1.4;
+            margin: 2em 0 0.85em;
+            padding-bottom: 0.4em;
             border-bottom: 1px solid var(--rule-line);
             color: var(--ink-primary);
         }
@@ -180,15 +181,24 @@
             font-family: 'Noto Serif TC', Georgia, serif;
             font-size: 1.25rem;
             font-weight: 600;
+            line-height: 1.5;
             margin: 1.4em 0 0.5em;
             color: var(--ink-primary);
         }
-        /* 自訂階層清單對齊 */
+        /* 自訂階層清單：統一每行上下間距 */
+        .outline-list {
+            padding-left: 1.6em;
+            margin-top: 0.35em;
+        }
         .outline-item {
             display: flex;
             align-items: flex-start;
             gap: 0.5em;
-            margin-bottom: 0.35em;
+            line-height: 1.8;
+            margin-bottom: 0.4em;
+        }
+        .outline-item:last-child {
+            margin-bottom: 0;
         }
         .outline-marker {
             flex-shrink: 0;
@@ -196,22 +206,32 @@
             font-variant-numeric: tabular-nums;
             color: var(--ink-primary);
         }
-        /* 靠左大括號群組 */
+        .outline-text {
+            flex: 1;
+            min-width: 0;
+        }
+        /* 靠左大括號群組：絕對定位精準貼合後方文字實際高度 */
         .brace-group {
+            position: relative;
             display: inline-flex;
-            align-items: stretch;
-            margin: 0.35em 0 0.5em;
+            align-items: center;
+            padding-left: 20px;
+            margin: 0.25em 0;
         }
         .brace-svg {
-            width: 14px;
-            flex-shrink: 0;
-            margin-right: 8px;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            bottom: 2px;
+            width: 12px;
+            height: calc(100% - 4px);
+            display: block;
         }
         .brace-content {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            gap: 0.25em;
+            gap: 0.4em;
+            line-height: 1.8;
         }
     </style>
 </head>
@@ -314,11 +334,11 @@
     <script>
         const EMPTY_NOTE = `<p class="text-sm text-[#555555]">尚無筆記內容</p>`;
 
-        /* 共用 SVG 左側大括號（隨內容高度自動伸縮，靠左對齊） */
+        /* 共用 SVG 左側大括號（依後方文字實際高度自動貼合，不超出） */
         const LEFT_BRACE_SVG = `
-            <svg class="brace-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M13 1 C7 1, 7 3, 7 12 L7 42 C7 47, 4 50, 1 50 C4 50, 7 53, 7 58 L7 88 C7 97, 7 99, 13 99"
-                      fill="none" stroke="#111111" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+            <svg class="brace-svg" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M11 1 C6 1, 6 4, 6 14 L6 40 C6 46, 3.5 50, 1 50 C3.5 50, 6 54, 6 60 L6 86 C6 96, 6 99, 11 99"
+                      fill="none" stroke="#111111" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
             </svg>
         `;
 
@@ -361,14 +381,14 @@
                                     <h2>I. 概論</h2>
 
                                     <h3>A. 胚胎學概論</h3>
-                                    <div class="pl-6">
+                                    <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
-                                            <div>
-                                                自前腸腹側壁（ventral wall of the foregut）<br>
-                                                → 中線氣管（midline trachea）<br>
-                                                → 兩側肺芽（lung buds）<br>
-                                                → 分支為肺葉支氣管（lobar bronchi）<br>
+                                            <div class="outline-text">
+                                                <div>自前腸腹側壁（ventral wall of the foregut）</div>
+                                                <div>→ 中線氣管（midline trachea）</div>
+                                                <div>→ 兩側肺芽（lung buds）</div>
+                                                <div>→ 分支為肺葉支氣管（lobar bronchi）</div>
                                                 <div class="flex items-center mt-1">
                                                     <span class="mr-2">→</span>
                                                     <div class="brace-group">
@@ -384,136 +404,136 @@
                                     </div>
 
                                     <h3>B. 組織學概論</h3>
-                                    <div class="pl-6">
+                                    <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
-                                            <div class="w-full">
+                                            <div class="outline-text">
                                                 細胞
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>真聲帶：stratified squamous epithelium</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">b.</span><span>除 true vocal cords 外的喉部：tall, columnar, pseudostratified, ciliated epithelial cells</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">c.</span><span>Ionocytes：高度表現 CFTR</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">d.</span><span>Neuroendocrine cells：可釋放 serotonin、calcitonin、gastrin-releasing peptide</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">真聲帶：stratified squamous epithelium</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">除 true vocal cords 外的喉部：tall, columnar, pseudostratified, ciliated epithelial cells</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Ionocytes：高度表現 CFTR</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Neuroendocrine cells：可釋放 serotonin、calcitonin、gastrin-releasing peptide</span></div>
                                                     <div class="outline-item">
                                                         <span class="outline-marker">e.</span>
-                                                        <div>
+                                                        <div class="outline-text">
                                                             Goblet cells and submucosal glands
-                                                            <div class="pl-6 mt-1">
-                                                                <div class="outline-item"><span class="outline-marker">1.</span><span>分泌 mucus</span></div>
-                                                                <div class="outline-item"><span class="outline-marker">2.</span><span>分布：不含細支氣管及以下</span></div>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">分泌 mucus</span></div>
+                                                                <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">分布：不含細支氣管及以下</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="outline-item"><span class="outline-marker">f.</span><span>Club cells：細支氣管、終末細支氣管中的少數非纖毛細胞，與修復、保護有關</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">Club cells：細支氣管、終末細支氣管中的少數非纖毛細胞，與修復、保護有關</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <h3>C. 解剖學概論</h3>
-                                    <div class="pl-6 space-y-2">
+                                    <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 異物吸入
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>右主支氣管（right mainstem bronchus）較垂直，且與氣管走向較一致，因此吸入物較易掉入右肺</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">右主支氣管（right mainstem bronchus）較垂直，且與氣管走向較一致，因此吸入物較易掉入右肺</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">2.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 雙重供血
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>肺葉支氣管分支的氣管，皆伴隨肺動脈（pulmonary arteries）與支氣管動脈（bronchial arteries）</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肺葉支氣管分支的氣管，皆伴隨肺動脈（pulmonary arteries）與支氣管動脈（bronchial arteries）</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">3.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 Lobar bronchi 肺葉支氣管
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>軟骨壁：支持</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">b.</span><span>柱狀纖毛上皮</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">c.</span><span>Subepithelial glands 分泌 mucus</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">軟骨壁：支持</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">柱狀纖毛上皮</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Subepithelial glands 分泌 mucus</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">4.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 遠端支氣管 → 細支氣管（bronchioles）的轉變
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>缺乏軟骨</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">b.</span><span>缺乏杯狀細胞</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">c.</span><span>缺乏黏膜下腺體</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">缺乏軟骨</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">缺乏杯狀細胞</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">缺乏黏膜下腺體</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">5.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 細支氣管 → 末端細支氣管（terminal bronchiole）
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>直徑小於 2 mm</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">直徑小於 2 mm</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">6.</span>
-                                            <div class="w-full">
+                                            <div class="outline-text">
                                                 終末細支氣管 → 肺腺泡（acinus）
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>直徑約 7 mm</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">直徑約 7 mm</span></div>
                                                     <div class="outline-item">
                                                         <span class="outline-marker">b.</span>
-                                                        <div class="w-full">
+                                                        <div class="outline-text">
                                                             由呼吸細支氣管（Respiratory bronchioles）（管壁開始有稀疏的肺泡）、肺泡管（Alveolar duct）與肺泡囊（Alveolar sacs）組成
-                                                            <div class="pl-6 mt-1">
+                                                            <div class="outline-list">
                                                                 <div class="outline-item">
                                                                     <span class="outline-marker">1.</span>
-                                                                    <div class="w-full">
+                                                                    <div class="outline-text">
                                                                         肺泡囊：完全由肺泡構成
-                                                                        <div class="pl-6 mt-1">
+                                                                        <div class="outline-list">
                                                                             <div class="outline-item">
                                                                                 <span class="outline-marker">a.</span>
-                                                                                <div class="w-full">
+                                                                                <div class="outline-text">
                                                                                     肺泡壁：相鄰肺泡間的薄壁
-                                                                                    <div class="pl-6 mt-1">
-                                                                                        <div class="outline-item"><span class="outline-marker">i.</span><span>Pores of Kohn：穿通肺泡壁的小孔，使物質、細菌可流通</span></div>
-                                                                                        <div class="outline-item"><span class="outline-marker">ii.</span><span>吻合的微血管網</span></div>
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Pores of Kohn：穿通肺泡壁的小孔，使物質、細菌可流通</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">吻合的微血管網</span></div>
                                                                                         <div class="outline-item">
                                                                                             <span class="outline-marker">iii.</span>
-                                                                                            <div class="w-full">
+                                                                                            <div class="outline-text">
                                                                                                 基底膜與肺間質
-                                                                                                <div class="pl-6 mt-1">
-                                                                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>Thin portion：肺泡上皮與微血管內皮的基底膜完全融合，無間質阻隔（構成氣血屏障 Blood-air barrier）</span></div>
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Thin portion：肺泡上皮與微血管內皮的基底膜完全融合，無間質阻隔（構成氣血屏障 Blood-air barrier）</span></div>
                                                                                                     <div class="outline-item">
                                                                                                         <span class="outline-marker">b.</span>
-                                                                                                        <div>
+                                                                                                        <div class="outline-text">
                                                                                                             Thick portion：兩層基底膜分開，中間夾有肺間質，內含：
-                                                                                                            <div class="pl-6 mt-1">
-                                                                                                                <div class="outline-item"><span class="outline-marker">i.</span><span>彈性纖維、膠原蛋白</span></div>
-                                                                                                                <div class="outline-item"><span class="outline-marker">ii.</span><span>Fibroblast-like cells、smooth muscle cells</span></div>
-                                                                                                                <div class="outline-item"><span class="outline-marker">iii.</span><span>Mast cells、少數淋巴球與單核球</span></div>
+                                                                                                            <div class="outline-list">
+                                                                                                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">彈性纖維、膠原蛋白</span></div>
+                                                                                                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Fibroblast-like cells、smooth muscle cells</span></div>
+                                                                                                                <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">Mast cells、少數淋巴球與單核球</span></div>
                                                                                                             </div>
                                                                                                         </div>
                                                                                                     </div>
                                                                                                     <div class="outline-item">
                                                                                                         <span class="outline-marker">c.</span>
-                                                                                                        <div>
+                                                                                                        <div class="outline-text">
                                                                                                             肺泡上皮
-                                                                                                            <div class="pl-6 mt-1">
-                                                                                                                <div class="outline-item"><span class="outline-marker">i.</span><span>Type I pneumocytes：盤狀，貢獻多數肺泡表面積</span></div>
+                                                                                                            <div class="outline-list">
+                                                                                                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Type I pneumocytes：盤狀，貢獻多數肺泡表面積</span></div>
                                                                                                                 <div class="outline-item">
                                                                                                                     <span class="outline-marker">ii.</span>
-                                                                                                                    <div>
+                                                                                                                    <div class="outline-text">
                                                                                                                         Type II pneumocytes：圓形，佔 5%
-                                                                                                                        <div class="pl-6 mt-1">
-                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span>合成 surfactant</span></div>
-                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span>肺泡受損時可增生並分化為 type I</span></div>
+                                                                                                                        <div class="outline-list">
+                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">合成 surfactant</span></div>
+                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺泡受損時可增生並分化為 type I</span></div>
                                                                                                                         </div>
                                                                                                                     </div>
                                                                                                                 </div>
@@ -532,7 +552,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="outline-item"><span class="outline-marker">c.</span><span>肺小葉（Pulmonary lobule）：3 到 5 條終末細支氣管的群集</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">肺小葉（Pulmonary lobule）：3 到 5 條終末細支氣管的群集</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -541,61 +561,61 @@
                                     <h2>II. 先天異常：很少見</h2>
 
                                     <h3>A. Pulmonary hypoplasia</h3>
-                                    <div class="pl-6">
-                                        <div class="outline-item"><span class="outline-marker">1.</span><span>定義：雙側肺部發育缺陷 → 肺體積縮小</span></div>
+                                    <div class="outline-list">
+                                        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">定義：雙側肺部發育缺陷 → 肺體積縮小</span></div>
                                         <div class="outline-item">
                                             <span class="outline-marker">2.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 成因：在子宮內，肺部異常壓迫或阻礙擴張
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>先天性橫膈疝氣</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">b.</span><span>羊水過少</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">先天性橫膈疝氣</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">羊水過少</span></div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="outline-item"><span class="outline-marker">3.</span><span>嚴重時新生兒早期易致命</span></div>
+                                        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">嚴重時新生兒早期易致命</span></div>
                                     </div>
 
                                     <h3>B. Foregut Cysts</h3>
-                                    <div class="pl-6">
+                                    <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 原始前腸（primitive foregut）的異常分離
-                                                <div class="pl-6 mt-1">
-                                                    <div class="outline-item"><span class="outline-marker">a.</span><span>Lung bud 從前腸腹側長出並分枝成肺；過程中若有一小團細胞提早脫落、沒跟上主幹，留在原地長成封閉水泡，就是前腸囊腫</span></div>
+                                                <div class="outline-list">
+                                                    <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Lung bud 從前腸腹側長出並分枝成肺；過程中若有一小團細胞提早脫落、沒跟上主幹，留在原地長成封閉水泡，就是前腸囊腫</span></div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="outline-item"><span class="outline-marker">2.</span><span>好發位置：肺門或中縱膈</span></div>
+                                        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">好發位置：肺門或中縱膈</span></div>
                                         <div class="outline-item">
                                             <span class="outline-marker">3.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 依囊壁分類：
-                                                <div class="pl-6 mt-1">
+                                                <div class="outline-list">
                                                     <div class="outline-item">
                                                         <span class="outline-marker">a.</span>
-                                                        <div>
+                                                        <div class="outline-text">
                                                             Bronchogenic Cyst
-                                                            <div class="pl-6 mt-1">
-                                                                <div class="outline-item"><span class="outline-marker">1.</span><span>極少與氣管支氣管樹（tracheobronchial tree）相通</span></div>
-                                                                <div class="outline-item"><span class="outline-marker">2.</span><span>正常呼吸道的組織特徵</span></div>
-                                                                <div class="outline-item"><span class="outline-marker">3.</span><span>多為意外發現。有時會因壓迫鄰近構造等而出現症狀</span></div>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">極少與氣管支氣管樹（tracheobronchial tree）相通</span></div>
+                                                                <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">正常呼吸道的組織特徵</span></div>
+                                                                <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">多為意外發現。有時會因壓迫鄰近構造等而出現症狀</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="outline-item"><span class="outline-marker">b.</span><span>Esophageal cyst</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">c.</span><span>Enteric cyst</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Esophageal cyst</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Enteric cyst</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <h3>C. Pulmonary Sequestration</h3>
-                                    <div class="pl-6">
+                                    <div class="outline-list">
                                         <div class="outline-item items-center">
                                             <span class="outline-marker">1.</span>
-                                            <div class="flex items-center">
+                                            <div class="outline-text flex items-center">
                                                 <span class="mr-2">定義</span>
                                                 <div class="brace-group">
                                                     ${LEFT_BRACE_SVG}
@@ -606,43 +626,43 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="outline-item"><span class="outline-marker">2.</span><span>肺外型 → 像獨立腫塊，嬰兒易發現（伴隨先天異常）</span></div>
-                                        <div class="outline-item"><span class="outline-marker">3.</span><span>肺內型 → 反覆局部感染或支氣管擴張症，易發現於孩童</span></div>
+                                        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">肺外型 → 像獨立腫塊，嬰兒易發現（伴隨先天異常）</span></div>
+                                        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">肺內型 → 反覆局部感染或支氣管擴張症，易發現於孩童</span></div>
                                     </div>
 
                                     <h2>III. 肺擴張不全 / 塌陷</h2>
-                                    <div class="pl-2 space-y-1.5">
-                                        <div class="outline-item"><span class="outline-marker">A.</span><span>定義：新生兒肺臟未完全擴張，或已充氣的肺部發生塌陷</span></div>
-                                        <div class="outline-item"><span class="outline-marker">B.</span><span>特點：除了由纖維化所引起外，肺擴張不全皆可逆</span></div>
+                                    <div class="outline-list" style="padding-left: 0.4em;">
+                                        <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：新生兒肺臟未完全擴張，或已充氣的肺部發生塌陷</span></div>
+                                        <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">特點：除了由纖維化所引起外，肺擴張不全皆可逆</span></div>
                                         <div class="outline-item">
                                             <span class="outline-marker">C.</span>
-                                            <div>
+                                            <div class="outline-text">
                                                 後天肺擴張不全
-                                                <div class="pl-6 mt-1 space-y-1.5">
+                                                <div class="outline-list">
                                                     <div class="outline-item">
                                                         <span class="outline-marker">1.</span>
-                                                        <div>
+                                                        <div class="outline-text">
                                                             吸收性肺塌陷｜縱膈：移向塌陷肺
-                                                            <div class="pl-6 mt-1">
-                                                                <div class="outline-item"><span class="outline-marker">a.</span><span>機轉：氣道阻塞 → 肺泡內空氣隨時間被吸收 → 肺泡塌陷</span></div>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：氣道阻塞 → 肺泡內空氣隨時間被吸收 → 肺泡塌陷</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="outline-item">
                                                         <span class="outline-marker">2.</span>
-                                                        <div>
+                                                        <div class="outline-text">
                                                             壓迫性肺塌陷｜縱膈：移離患側
-                                                            <div class="pl-6 mt-1">
-                                                                <div class="outline-item"><span class="outline-marker">a.</span><span>機轉：物質積於 pleural cavity，壓迫肺部</span></div>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：物質積於 pleural cavity，壓迫肺部</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="outline-item">
                                                         <span class="outline-marker">3.</span>
-                                                        <div>
+                                                        <div class="outline-text">
                                                             收縮性肺塌陷
-                                                            <div class="pl-6 mt-1">
-                                                                <div class="outline-item"><span class="outline-marker">a.</span><span>纖維化相關病變</span></div>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">纖維化相關病變</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
