@@ -37,6 +37,10 @@
             overflow-x: hidden;
         }
 
+        body.drawer-locked {
+            overflow: hidden;
+        }
+
         .font-serif-tc {
             font-family: 'Noto Serif TC', Georgia, serif;
         }
@@ -185,9 +189,14 @@
             margin: 1.4em 0 0.5em;
             color: var(--ink-primary);
         }
+
         /* 自訂階層清單：統一每行上下間距 */
         .outline-list {
             padding-left: 1.6em;
+            margin-top: 0.35em;
+        }
+        .outline-list-root {
+            padding-left: 0.4em;
             margin-top: 0.35em;
         }
         .outline-item {
@@ -196,6 +205,9 @@
             gap: 0.5em;
             line-height: 1.8;
             margin-bottom: 0.4em;
+        }
+        .outline-item-center {
+            align-items: center;
         }
         .outline-item:last-child {
             margin-bottom: 0;
@@ -210,6 +222,7 @@
             flex: 1;
             min-width: 0;
         }
+
         /* 靠左大括號群組：絕對定位精準貼合後方文字實際高度 */
         .brace-group {
             position: relative;
@@ -262,13 +275,13 @@
             </nav>
 
             <!-- 手機版選單按鈕 -->
-            <button id="mobileMenuBtn" type="button" aria-label="切換選單" class="md:hidden text-xs tracking-[0.1em] text-[#F9F8F6] border border-[#555555] px-3 py-1.5">
+            <button id="mobileMenuBtn" type="button" aria-label="切換選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden text-xs tracking-[0.1em] text-[#F9F8F6] border border-[#555555] px-3 py-1.5">
                 選單
             </button>
         </div>
 
         <!-- 手機版展開選單 -->
-        <nav id="mobileMenu" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
+        <nav id="mobileMenu" aria-label="手機版導覽" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
             <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
             <div class="py-3 border-b border-[#2A2A2A]">
                 <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
@@ -317,7 +330,7 @@
 
     <!-- 右拉式目次視窗 (Drawer) -->
     <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
-    <aside id="tocDrawer" class="drawer-panel" aria-hidden="true">
+    <aside id="tocDrawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerBookTitle" aria-hidden="true">
         <div class="flex items-start justify-between border-b border-[#D8D6D0] pb-4 mb-6">
             <div>
                 <div id="drawerBookTitle" class="font-serif-tc italic text-lg text-[#111111] leading-snug"></div>
@@ -403,7 +416,7 @@
                                         </div>
                                     </div>
 
-<h3>B. 組織學概論</h3>
+                                    <h3>B. 組織學概論</h3>
                                     <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
@@ -587,7 +600,7 @@
                                                                                                                         Type II pneumocytes：圓形，佔 5%
                                                                                                                         <div class="outline-list">
                                                                                                                             <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">合成 surfactant</span></div>
-                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺泡受損時可增生並分化為 type I</span></div>
+                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺泡受損時可增生並分化為 Type I</span></div>
                                                                                                                         </div>
                                                                                                                     </div>
                                                                                                                 </div>
@@ -654,7 +667,7 @@
                                                             <div class="outline-list">
                                                                 <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">極少與氣管支氣管樹（tracheobronchial tree）相通</span></div>
                                                                 <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">正常呼吸道的組織特徵</span></div>
-                                                                <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">多為意外發現。有時會因壓迫鄰近構造等而出現症狀</span></div>
+                                                                <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">多為意外發現，有時會因壓迫鄰近構造等而出現症狀</span></div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -667,7 +680,7 @@
 
                                     <h3>C. Pulmonary Sequestration</h3>
                                     <div class="outline-list">
-                                        <div class="outline-item items-center">
+                                        <div class="outline-item outline-item-center">
                                             <span class="outline-marker">1.</span>
                                             <div class="outline-text flex items-center">
                                                 <span class="mr-2">定義</span>
@@ -685,7 +698,7 @@
                                     </div>
 
                                     <h2>III. 肺擴張不全 / 塌陷</h2>
-                                    <div class="outline-list" style="padding-left: 0.4em;">
+                                    <div class="outline-list-root">
                                         <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：新生兒肺臟未完全擴張，或已充氣的肺部發生塌陷</span></div>
                                         <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">特點：除了由纖維化所引起外，肺擴張不全皆可逆</span></div>
                                         <div class="outline-item">
@@ -726,7 +739,7 @@
                                     </div>
 
                                     <h2>IV. 肺水腫（Pulmonary Edema）</h2>
-                                    <div class="outline-list" style="padding-left: 0.4em;">
+                                    <div class="outline-list-root">
                                         <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：液體積聚於間質/肺泡</span></div>
                                         <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">外觀：重且濕</span></div>
                                         <div class="outline-item">
@@ -745,21 +758,21 @@
                                                                         機轉與病因
                                                                         <div class="outline-list">
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">i.</span>
+                                                                                <span class="outline-marker">1.</span>
                                                                                 <div class="outline-text">
                                                                                     靜水壓上升
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">最常見：左心衰竭</span></div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">次要：體液超負荷、肺靜脈回流受阻</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">最常見：左心衰竭</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">次要：體液超負荷、肺靜脈回流受阻</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">ii.</span>
+                                                                                <span class="outline-marker">2.</span>
                                                                                 <div class="outline-text">
                                                                                     膠體滲透壓下降：少見
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">低蛋白、肝或腎所造成</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">低蛋白、肝或腎所造成</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -771,7 +784,7 @@
                                                                     <div class="outline-text">
                                                                         好發位置：basal regions of lower lobes
                                                                         <div class="outline-list">
-                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">該處靜水壓最高 → dependent edema</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">該處靜水壓最高 → dependent edema</span></div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -780,11 +793,11 @@
                                                                     <div class="outline-text">
                                                                         組織學
                                                                         <div class="outline-list">
-                                                                            <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">肺泡微血管充血：可能滲出血</span></div>
-                                                                            <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">肺泡 transudate：細顆粒淡粉物質</span></div>
-                                                                            <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">可能出現：含血鐵質巨噬細胞（hemosiderin-laden macrophages 屬於 heart failure cells）</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">肺泡微血管充血：可能滲出血</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">肺泡 transudate：細顆粒淡粉物質</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">可能出現：含血鐵質巨噬細胞（hemosiderin-laden macrophages 屬於 heart failure cells）</span></div>
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">iv.</span>
+                                                                                <span class="outline-marker">4.</span>
                                                                                 <div class="outline-text">
                                                                                     <div>長期肺鬱血（例：mitral stenosis）</div>
                                                                                     <div>→ 大量 heart failure cells + 肺泡壁纖維化</div>
@@ -821,7 +834,7 @@
                                     </div>
 
                                     <h2>V. 急性肺損傷/急性呼吸窘迫症候群（ALI/ARDS）</h2>
-                                    <div class="outline-list" style="padding-left: 0.4em;">
+                                    <div class="outline-list-root">
                                         <div class="outline-item">
                                             <span class="outline-marker">A.</span>
                                             <div class="outline-text">
@@ -867,7 +880,7 @@
                                                 Neutrophils
                                                 <div class="outline-list">
                                                     <div class="outline-item">
-                                                        <span class="outline-marker">•</span>
+                                                        <span class="outline-marker">1.</span>
                                                         <div class="outline-text">
                                                             <div>移入間質/肺泡 → 釋放蛋白酶、ROS、細胞激素、NETs</div>
                                                             <div>→ 加劇內皮與肺損傷（回饋）</div>
@@ -882,7 +895,7 @@
                                                 肺泡積液與 hyaline membranes
                                                 <div class="outline-list">
                                                     <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">微血管滲漏 → 間質/肺泡水腫</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">type II pneumocytes 壞死 → surfactant 異常 → 氣體交換受損</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Type II pneumocytes 壞死 → surfactant 異常 → 氣體交換受損</span></div>
                                                     <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">高蛋白水腫液 + 壞死上皮碎屑 形成 Hyaline membranes</span></div>
                                                 </div>
                                             </div>
@@ -909,7 +922,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">恢復期：type II 增生取代 type I pneumocytes</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">恢復期：Type II 增生取代 Type I pneumocytes</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -917,8 +930,8 @@
                                     </div>
 
                                     <h2>VI. 阻塞性與限制性肺病（Obstructive and Restrictive Lung Diseases）</h2>
-                                    <div class="outline-list" style="padding-left: 0.4em;">
-                                        <div class="outline-item">
+                                    <div class="outline-list-root">
+                                        <div class="outline-item outline-item-center">
                                             <span class="outline-marker">A.</span>
                                             <div class="outline-text flex items-center flex-wrap">
                                                 <span class="mr-2">以肺功能檢查區分</span>
@@ -952,101 +965,101 @@
                                                                         Emphysema
                                                                         <div class="outline-list">
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">i.</span>
+                                                                                <span class="outline-marker">1.</span>
                                                                                 <div class="outline-text">
                                                                                     定義：terminal bronchiole 遠端氣腔不可逆擴大，伴隨肺泡壁破壞
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">可能合併 small airway fibrosis，亦加重氣流阻塞</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">可能合併 small airway fibrosis，亦加重氣流阻塞</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">ii.</span>
+                                                                                <span class="outline-marker">2.</span>
                                                                                 <div class="outline-text">
                                                                                     分類：依 lobule；僅前兩型造成顯著阻塞
                                                                                     <div class="outline-list">
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">a.</span>
                                                                                             <div class="outline-text">
                                                                                                 Centriacinar｜&gt;95%、重度吸菸者
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">acinus 中央或近端受影響</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">好發：上葉，尤其肺尖</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">acinus 中央或近端受影響</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">好發：上葉，尤其肺尖</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">b.</span>
                                                                                             <div class="outline-text">
                                                                                                 Panacinar｜與 α1-antitrypsin deficiency 相關
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">整個 acinus 受影響</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">好發：下葉與前緣，尤其肺底部</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">整個 acinus 受影響</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">好發：下葉與前緣，尤其肺底部</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">c.</span>
                                                                                             <div class="outline-text">
                                                                                                 Distal acinar｜為年輕成人 spontaneous pneumothorax 主因
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">acinus 遠端為主</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">緊鄰 pleura 的地方、沿著肺小葉的結締組織間隔，以及肺小葉的邊緣</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">又稱 paraseptal</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">肺上半部較嚴重</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">多個增大氣腔、似囊腫樣</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">acinus 遠端為主</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">緊鄰 pleura 的地方、沿著肺小葉的結締組織間隔，以及肺小葉的邊緣</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">又稱 paraseptal</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">肺上半部較嚴重</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">v.</span><span class="outline-text">多個增大氣腔、似囊腫樣</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">Irregular：小範圍的，與疤痕相關</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Irregular：小範圍的，與疤痕相關</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">iii.</span>
+                                                                                <span class="outline-marker">3.</span>
                                                                                 <div class="outline-text">
                                                                                     機轉
                                                                                     <div class="outline-list">
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">a.</span>
                                                                                             <div class="outline-text">
                                                                                                 <div>菸/有害物損傷上皮 → 上皮細胞與 macrophages 釋放介質</div>
                                                                                                 <div>→ 趨化發炎細胞、誘發生長因子改變結構</div>
                                                                                             </div>
                                                                                         </div>
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">b.</span>
                                                                                             <div class="outline-text">
                                                                                                 Protease-antiprotease 失衡
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">發炎細胞與上皮正常釋放 proteases 分解結締組織</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">保護性 antiproteases 相對缺乏</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">發炎細胞與上皮正常釋放 proteases 分解結締組織</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">保護性 antiproteases 相對缺乏</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                         <div class="outline-item">
-                                                                                            <span class="outline-marker">•</span>
+                                                                                            <span class="outline-marker">c.</span>
                                                                                             <div class="outline-text">
                                                                                                 Oxidative stress
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">Oxidants</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker">–</span><span class="outline-text">NRF2 缺失（抗氧化保護基因）</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Oxidants</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">NRF2 缺失（抗氧化保護基因）</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">感染</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">感染</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="outline-item">
-                                                                                <span class="outline-marker">iv.</span>
+                                                                                <span class="outline-marker">4.</span>
                                                                                 <div class="outline-text">
                                                                                     病理特徵
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺容積增大</span></div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺泡擴大與中隔變薄</span></div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">Enlarged pores of Kohn</span></div>
-                                                                                        <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">殘存中隔像是 floating，或突出於肺泡腔內而末端呈杵狀（club-shaped）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肺容積增大</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肺泡擴大與中隔變薄</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Enlarged pores of Kohn</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">殘存中隔像是 floating，或突出於肺泡腔內而末端呈杵狀（club-shaped）</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1108,11 +1121,16 @@
         const drawerOverlay = document.getElementById("drawerOverlay");
         const tocDrawer = document.getElementById("tocDrawer");
 
+        function setMobileMenuOpen(isOpen) {
+            mobileMenu.classList.toggle("hidden", !isOpen);
+            mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+
         function showView(viewKey) {
             Object.entries(views).forEach(([key, el]) => {
                 el.classList.toggle("is-visible", key === viewKey);
             });
-            mobileMenu.classList.add("hidden");
+            setMobileMenuOpen(false);
             window.scrollTo({ top: 0, behavior: "instant" });
         }
 
@@ -1124,6 +1142,11 @@
                     (target === "essays" && activeKey === "essays") ||
                     (target === "reading" && (activeKey === "literature" || activeKey === "textbook"));
                 link.classList.toggle("is-active", isActive);
+                if (isActive) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
             });
         }
 
@@ -1155,12 +1178,14 @@
             drawerOverlay.classList.add("is-open");
             tocDrawer.classList.add("is-open");
             tocDrawer.setAttribute("aria-hidden", "false");
+            document.body.classList.add("drawer-locked");
         }
 
         function closeDrawer() {
             drawerOverlay.classList.remove("is-open");
             tocDrawer.classList.remove("is-open");
             tocDrawer.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("drawer-locked");
         }
 
         function renderList(categoryKey) {
@@ -1254,11 +1279,15 @@
         }
 
         mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
+            const isHidden = mobileMenu.classList.contains("hidden");
+            setMobileMenuOpen(isHidden);
         });
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeDrawer();
+            if (e.key === "Escape") {
+                closeDrawer();
+                setMobileMenuOpen(false);
+            }
         });
 
         window.addEventListener("hashchange", handleRoute);
