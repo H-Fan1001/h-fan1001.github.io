@@ -193,7 +193,7 @@
             color: var(--ink-primary);
         }
 
-        /* 羅馬數字標題可收合區塊 */
+        /* 羅馬數字標題可收合區塊（無 + 號、右下角收起按鈕、平滑動畫） */
         .chapter-section {
             border-bottom: 1px solid var(--rule-line);
         }
@@ -206,8 +206,6 @@
             width: 100%;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
             padding: 0.78em 0;
             background: transparent;
             border: none;
@@ -231,66 +229,42 @@
             flex: 1;
             min-width: 0;
         }
-        .section-icon {
-            position: relative;
-            flex-shrink: 0;
-            width: 14px;
-            height: 14px;
-        }
-        .section-icon::before,
-        .section-icon::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background-color: var(--ink-secondary);
-            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.15s ease;
-        }
-        .section-icon::before {
-            transform: translateY(-50%);
-        }
-        .section-icon::after {
-            transform: translateY(-50%) rotate(90deg);
-        }
-        .section-toggle:hover .section-icon::before,
-        .section-toggle:hover .section-icon::after,
-        .chapter-section.is-open .section-icon::before,
-        .chapter-section.is-open .section-icon::after {
-            background-color: var(--accent);
-        }
-        .chapter-section.is-open .section-icon::after {
-            transform: translateY(-50%) rotate(0deg);
-            opacity: 0;
-        }
-
-        .section-panel {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.28s ease;
-        }
-        .section-panel-inner {
-            min-height: 0;
-            overflow: hidden;
-            visibility: hidden;
-            transition: visibility 0s linear 0.28s;
-        }
-        .chapter-section.is-open .section-panel {
-            grid-template-rows: 1fr;
-        }
-        .chapter-section.is-open .section-panel-inner {
-            visibility: visible;
-            transition: visibility 0s linear 0s;
+        .section-panel[hidden] {
+            display: none;
         }
         .section-body {
-            padding: 1em 0 1.4em;
+            padding: 1em 0 1.25em;
+            contain: layout style;
         }
         .section-body > :first-child {
             margin-top: 0;
         }
-        .section-body > :last-child {
+        .section-body > :nth-last-child(2) {
             margin-bottom: 0;
+        }
+        .section-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.25em;
+        }
+        .section-collapse-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--rule-line);
+            padding: 0 0 2px;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .section-collapse-btn:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .section-collapse-btn:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
         }
 
         /* 自訂階層清單：子層標號精準切齊父層文字起點，統一垂直節奏 0.4em */
@@ -512,7 +486,7 @@
                                         撰寫中｜最後更新：2026.12.23
                                     </p>
 
-                                    <h2>I. 概論</h2>
+                                    <h2>I. Overview</h2>
 
                                     <h3>A. 胚胎學概論</h3>
                                     <div class="outline-list">
@@ -735,7 +709,7 @@
                                         </div>
                                     </div>
 
-                                    <h2>II. 先天異常：很少見</h2>
+                                    <h2>II. Congenital Anomalies</h2>
 
                                     <h3>A. Pulmonary hypoplasia</h3>
                                     <div class="outline-list">
@@ -807,7 +781,7 @@
                                         <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">肺內型 → 反覆局部感染或支氣管擴張症，易發現於孩童</span></div>
                                     </div>
 
-                                    <h2>III. 肺擴張不全 / 塌陷</h2>
+                                    <h2>III. Atelectasis (Collapse)</h2>
                                     <div class="outline-list-root">
                                         <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：新生兒肺臟未完全擴張，或已充氣的肺部發生塌陷</span></div>
                                         <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">特點：除了由纖維化所引起外，肺擴張不全皆可逆</span></div>
@@ -848,7 +822,7 @@
                                         </div>
                                     </div>
 
-                                    <h2>IV. 肺水腫（Pulmonary Edema）</h2>
+                                    <h2>IV. Pulmonary Edema</h2>
                                     <div class="outline-list-root">
                                         <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：液體積聚於間質/肺泡</span></div>
                                         <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">外觀：重且濕</span></div>
@@ -943,7 +917,7 @@
                                         </div>
                                     </div>
 
-                                    <h2>V. 急性肺損傷/急性呼吸窘迫症候群（ALI/ARDS）</h2>
+                                    <h2>V. Acute Lung Injury and Acute Respiratory Distress Syndrome (Diffuse Alveolar Damage)</h2>
                                     <div class="outline-list-root">
                                         <div class="outline-item">
                                             <span class="outline-marker">A.</span>
@@ -1039,7 +1013,7 @@
                                         <div class="outline-item"><span class="outline-marker">H.</span><span class="outline-text">臨床特性：低血氧對氧療反應差，可併發呼吸性酸中毒</span></div>
                                     </div>
 
-                                    <h2>VI. 阻塞性與限制性肺病（Obstructive and Restrictive Lung Diseases）</h2>
+                                    <h2>VI. Obstructive and Restrictive Lung Diseases</h2>
                                     <div class="outline-list-root">
                                         <div class="outline-item outline-item-center">
                                             <span class="outline-marker">A.</span>
@@ -1193,6 +1167,27 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <h2>VII. Obstructive Lung Diseases</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>VIII. Chronic Diffuse Interstitial (Restrictive) Diseases</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>IX. Diseases of Vascular Origin</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>X. Pulmonary Infections</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>XI. Lung Transplantation</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>XII. Tumors</h2>
+                                    ${EMPTY_NOTE}
+
+                                    <h2>XIII. Pleura</h2>
+                                    ${EMPTY_NOTE}
                                 `
                             },
                             { num: "16", id: "ch-16", title: "Head and Neck", page: "664", content: EMPTY_NOTE },
@@ -1331,7 +1326,133 @@
             }
         }
 
-        /* 將所有羅馬數字 <h2> 區塊自動轉為預設收合、點擊展開 */
+        /* 單一小節展開／收合動畫（Web Animations API，依實際高度自適應時長） */
+        function setSectionOpen(section, shouldOpen, options = {}) {
+            const btn = section.querySelector(".section-toggle");
+            const panel = section.querySelector(".section-panel");
+            const body = section.querySelector(".section-body");
+            if (!btn || !panel || !body) return;
+
+            const isExpanded = section.dataset.expanded === "true";
+            if (isExpanded === shouldOpen) return;
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const canAnimate = typeof panel.animate === "function" && !reduceMotion;
+
+            const startHeight = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+            const startOpacity = panel.hidden ? 0 : (parseFloat(getComputedStyle(body).opacity) || 1);
+
+            if (panel._anim) {
+                panel._anim.cancel();
+                panel._anim = null;
+            }
+            if (body._anim) {
+                body._anim.cancel();
+                body._anim = null;
+            }
+
+            section.dataset.expanded = String(shouldOpen);
+            btn.setAttribute("aria-expanded", String(shouldOpen));
+
+            const clearInline = () => {
+                panel.style.height = "";
+                panel.style.overflow = "";
+                panel.style.willChange = "";
+                body.style.opacity = "";
+                body.style.transform = "";
+                body.style.willChange = "";
+            };
+
+            const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+            if (shouldOpen) {
+                section.classList.add("is-open");
+                panel.hidden = false;
+
+                if (!canAnimate) {
+                    clearInline();
+                    return;
+                }
+
+                panel.style.height = "auto";
+                panel.style.overflow = "hidden";
+                const endHeight = panel.scrollHeight;
+                panel.style.height = `${startHeight}px`;
+                panel.style.willChange = "height";
+                body.style.willChange = "opacity, transform";
+
+                const duration = Math.min(380, Math.max(200, Math.round(180 + Math.abs(endHeight - startHeight) * 0.14)));
+
+                const panelAnim = panel.animate(
+                    [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                    { duration, easing }
+                );
+                const bodyAnim = body.animate(
+                    [
+                        { opacity: startOpacity, transform: startOpacity < 0.99 ? "translateY(-6px)" : "translateY(0)" },
+                        { opacity: 1, transform: "translateY(0)" }
+                    ],
+                    { duration, easing }
+                );
+
+                panel._anim = panelAnim;
+                body._anim = bodyAnim;
+
+                panelAnim.onfinish = () => {
+                    panel._anim = null;
+                    body._anim = null;
+                    clearInline();
+                };
+            } else {
+                if (options.scrollToHeading) {
+                    const rectTop = section.getBoundingClientRect().top;
+                    if (rectTop < 72) {
+                        const targetTop = Math.max(0, rectTop + window.scrollY - 88);
+                        window.scrollTo({ top: targetTop, behavior: reduceMotion ? "auto" : "smooth" });
+                    }
+                }
+
+                if (!canAnimate) {
+                    section.classList.remove("is-open");
+                    panel.hidden = true;
+                    clearInline();
+                    return;
+                }
+
+                panel.style.height = `${startHeight}px`;
+                panel.style.overflow = "hidden";
+                panel.style.willChange = "height";
+                body.style.willChange = "opacity, transform";
+
+                const duration = Math.min(320, Math.max(180, Math.round(150 + startHeight * 0.12)));
+
+                const panelAnim = panel.animate(
+                    [{ height: `${startHeight}px` }, { height: "0px" }],
+                    { duration, easing }
+                );
+                const bodyAnim = body.animate(
+                    [
+                        { opacity: startOpacity, transform: "translateY(0)" },
+                        { opacity: 0, transform: "translateY(-4px)" }
+                    ],
+                    { duration: Math.max(140, duration - 40), easing, fill: "forwards" }
+                );
+
+                panel._anim = panelAnim;
+                body._anim = bodyAnim;
+
+                panelAnim.onfinish = () => {
+                    panel._anim = null;
+                    body._anim = null;
+                    section.classList.remove("is-open");
+                    panel.hidden = true;
+                    bodyAnim.cancel();
+                    clearInline();
+                };
+            }
+        }
+
+        /* 將所有羅馬數字 <h2> 區塊自動轉為預設收合、點擊展開，並於右下角加上收起按鈕 */
         function initCollapsibleSections(articleBody) {
             if (!articleBody) return;
             const h2List = Array.from(articleBody.querySelectorAll(":scope > h2"));
@@ -1340,6 +1461,7 @@
             h2List.forEach((h2, idx) => {
                 const section = document.createElement("section");
                 section.className = "chapter-section";
+                section.dataset.expanded = "false";
 
                 const panelId = `chapter-sec-panel-${idx + 1}`;
 
@@ -1356,20 +1478,13 @@
                 titleSpan.className = "section-title";
                 titleSpan.innerHTML = h2.innerHTML;
 
-                const iconSpan = document.createElement("span");
-                iconSpan.className = "section-icon";
-                iconSpan.setAttribute("aria-hidden", "true");
-
                 btn.appendChild(titleSpan);
-                btn.appendChild(iconSpan);
                 heading.appendChild(btn);
 
                 const panel = document.createElement("div");
                 panel.className = "section-panel";
                 panel.id = panelId;
-
-                const panelInner = document.createElement("div");
-                panelInner.className = "section-panel-inner";
+                panel.hidden = true;
 
                 const body = document.createElement("div");
                 body.className = "section-body";
@@ -1381,8 +1496,17 @@
                     body.appendChild(toMove);
                 }
 
-                panelInner.appendChild(body);
-                panel.appendChild(panelInner);
+                const footer = document.createElement("div");
+                footer.className = "section-footer";
+
+                const collapseBtn = document.createElement("button");
+                collapseBtn.type = "button";
+                collapseBtn.className = "section-collapse-btn";
+                collapseBtn.textContent = "收起小節 ↑";
+                footer.appendChild(collapseBtn);
+
+                body.appendChild(footer);
+                panel.appendChild(body);
 
                 h2.parentNode.insertBefore(section, h2);
                 section.appendChild(heading);
@@ -1390,8 +1514,11 @@
                 h2.remove();
 
                 btn.addEventListener("click", () => {
-                    const isOpen = section.classList.toggle("is-open");
-                    btn.setAttribute("aria-expanded", String(isOpen));
+                    setSectionOpen(section, section.dataset.expanded !== "true");
+                });
+
+                collapseBtn.addEventListener("click", () => {
+                    setSectionOpen(section, false, { scrollToHeading: true });
                 });
             });
         }
