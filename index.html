@@ -19,6 +19,9 @@
             --ink-secondary: #555555;
             --rule-line: #D8D6D0;
             --accent: #8B261D;
+            --marker-w: 1.4em;
+            --marker-gap: 0.35em;
+            --list-indent: calc(var(--marker-w) + var(--marker-gap));
         }
 
         /* 全域禁用圓角與陰影 */
@@ -162,7 +165,7 @@
             transform: translateX(0);
         }
 
-        /* 章節閱讀內文排版（統一所有行距與層級間距） */
+        /* 章節閱讀內文排版（統一所有行距與層級對齊） */
         .article-body {
             font-size: 16px;
             line-height: 1.8;
@@ -186,23 +189,123 @@
             font-size: 1.25rem;
             font-weight: 600;
             line-height: 1.5;
-            margin: 1.4em 0 0.5em;
+            margin: 1.35em 0 0.4em;
             color: var(--ink-primary);
         }
 
-        /* 自訂階層清單：統一每行上下間距 */
+        /* 羅馬數字標題可收合區塊 */
+        .chapter-section {
+            border-bottom: 1px solid var(--rule-line);
+        }
+        .article-body h2.section-heading {
+            margin: 0;
+            padding: 0;
+            border-bottom: none;
+        }
+        .section-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0.78em 0;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font: inherit;
+            color: var(--ink-primary);
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .section-toggle:hover {
+            color: var(--accent);
+        }
+        .section-toggle:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .chapter-section.is-open .section-toggle {
+            border-bottom: 1px solid var(--rule-line);
+        }
+        .section-title {
+            flex: 1;
+            min-width: 0;
+        }
+        .section-icon {
+            position: relative;
+            flex-shrink: 0;
+            width: 14px;
+            height: 14px;
+        }
+        .section-icon::before,
+        .section-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--ink-secondary);
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.15s ease;
+        }
+        .section-icon::before {
+            transform: translateY(-50%);
+        }
+        .section-icon::after {
+            transform: translateY(-50%) rotate(90deg);
+        }
+        .section-toggle:hover .section-icon::before,
+        .section-toggle:hover .section-icon::after,
+        .chapter-section.is-open .section-icon::before,
+        .chapter-section.is-open .section-icon::after {
+            background-color: var(--accent);
+        }
+        .chapter-section.is-open .section-icon::after {
+            transform: translateY(-50%) rotate(0deg);
+            opacity: 0;
+        }
+
+        .section-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease;
+        }
+        .section-panel-inner {
+            min-height: 0;
+            overflow: hidden;
+            visibility: hidden;
+            transition: visibility 0s linear 0.28s;
+        }
+        .chapter-section.is-open .section-panel {
+            grid-template-rows: 1fr;
+        }
+        .chapter-section.is-open .section-panel-inner {
+            visibility: visible;
+            transition: visibility 0s linear 0s;
+        }
+        .section-body {
+            padding: 1em 0 1.4em;
+        }
+        .section-body > :first-child {
+            margin-top: 0;
+        }
+        .section-body > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* 自訂階層清單：子層標號精準切齊父層文字起點，統一垂直節奏 0.4em */
         .outline-list {
-            padding-left: 1.6em;
-            margin-top: 0.35em;
+            padding-left: var(--list-indent);
+            margin-top: 0.4em;
         }
         .outline-list-root {
-            padding-left: 0.4em;
-            margin-top: 0.35em;
+            padding-left: 0;
+            margin-top: 0;
         }
         .outline-item {
             display: flex;
             align-items: flex-start;
-            gap: 0.5em;
+            gap: var(--marker-gap);
             line-height: 1.8;
             margin-bottom: 0.4em;
         }
@@ -212,24 +315,42 @@
         .outline-item:last-child {
             margin-bottom: 0;
         }
+        .outline-item-block {
+            margin-bottom: 0.4em;
+        }
+        .outline-item-block:last-child {
+            margin-bottom: 0;
+        }
+        .outline-item-block > .outline-item {
+            margin-bottom: 0;
+        }
+        .outline-continuation {
+            padding-left: var(--list-indent);
+            margin-top: 0.4em;
+            line-height: 1.8;
+        }
         .outline-marker {
             flex-shrink: 0;
-            min-width: 1.4em;
+            min-width: var(--marker-w);
             font-variant-numeric: tabular-nums;
             color: var(--ink-primary);
+        }
+        .outline-marker-dot {
+            min-width: 0.7em;
+            text-align: center;
         }
         .outline-text {
             flex: 1;
             min-width: 0;
         }
 
-        /* 靠左大括號群組：絕對定位精準貼合後方文字實際高度 */
+        /* 靠左大括號群組：絕對定位精準貼合後方文字實際高度，無多餘上下外距 */
         .brace-group {
             position: relative;
             display: inline-flex;
             align-items: center;
             padding-left: 20px;
-            margin: 0.25em 0;
+            margin: 0;
         }
         .brace-svg {
             position: absolute;
@@ -387,7 +508,7 @@
                             {
                                 num: "15", id: "ch-15", title: "The Lung", page: "612",
                                 content: `
-                                    <p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-6">
+                                    <p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">
                                         撰寫中｜最後更新：2026.12.23
                                     </p>
 
@@ -403,7 +524,7 @@
                                                 <div>→ 兩側肺芽（lung buds）</div>
                                                 <div>→ 分支為肺葉支氣管（lobar bronchi）</div>
                                                 <div class="flex items-center mt-1">
-                                                    <span class="mr-2">→</span>
+                                                    <span class="mr-1">→</span>
                                                     <div class="brace-group">
                                                         ${LEFT_BRACE_SVG}
                                                         <div class="brace-content">
@@ -416,7 +537,7 @@
                                         </div>
                                     </div>
 
-                                   <h3>B. 組織學概論</h3>
+                                    <h3>B. 組織學概論</h3>
                                     <div class="outline-list">
                                         <div class="outline-item">
                                             <span class="outline-marker">1.</span>
@@ -588,8 +709,8 @@
                                                                                                                     <div class="outline-text">
                                                                                                                         Type II pneumocytes：圓形，佔 5%
                                                                                                                         <div class="outline-list">
-                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">合成 surfactant</span></div>
-                                                                                                                            <div class="outline-item"><span class="outline-marker">•</span><span class="outline-text">肺泡受損時可增生並分化為 Type I</span></div>
+                                                                                                                            <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">合成 surfactant</span></div>
+                                                                                                                            <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">肺泡受損時可增生並分化為 Type I</span></div>
                                                                                                                         </div>
                                                                                                                     </div>
                                                                                                                 </div>
@@ -671,7 +792,7 @@
                                     <div class="outline-list">
                                         <div class="outline-item outline-item-center">
                                             <span class="outline-marker">1.</span>
-                                            <div class="outline-text flex items-center">
+                                            <div class="outline-text flex items-center flex-wrap">
                                                 <span class="mr-2">定義</span>
                                                 <div class="brace-group">
                                                     ${LEFT_BRACE_SVG}
@@ -847,10 +968,10 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="outline-item">
-                                            <span class="outline-marker">D.</span>
-                                            <div class="outline-text">
-                                                <div class="flex items-center flex-wrap">
+                                        <div class="outline-item-block">
+                                            <div class="outline-item outline-item-center">
+                                                <span class="outline-marker">D.</span>
+                                                <div class="outline-text flex items-center flex-wrap">
                                                     <span class="mr-2">機轉</span>
                                                     <div class="brace-group">
                                                         ${LEFT_BRACE_SVG}
@@ -860,8 +981,8 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="mt-1">→ 部分內皮直接受損；其餘增加表現 adhesion molecules、procoagulant proteins、chemokines</div>
                                             </div>
+                                            <div class="outline-continuation">→ 部分內皮直接受損；其餘增加表現 adhesion molecules、procoagulant proteins、chemokines</div>
                                         </div>
                                         <div class="outline-item">
                                             <span class="outline-marker">E.</span>
@@ -885,7 +1006,7 @@
                                                 <div class="outline-list">
                                                     <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">微血管滲漏 → 間質/肺泡水腫</span></div>
                                                     <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Type II pneumocytes 壞死 → surfactant 異常 → 氣體交換受損</span></div>
-                                                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">高蛋白水腫液 + 壞死上皮碎屑 形成 Hyaline membranes</span></div>
+                                                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">高蛋白水腫液 + 壞死上皮碎屑形成 Hyaline membranes</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -899,8 +1020,8 @@
                                                         <span class="outline-marker">2.</span>
                                                         <div class="outline-text">
                                                             <div>誘因排除後：巨噬細胞清除碎屑 → 釋放 TGF-β、PDGF</div>
-                                                            <div class="flex items-center flex-wrap gap-x-2 mt-1">
-                                                                <span class="inline-flex flex-col items-center leading-none align-middle mx-0.5" aria-label="促進">
+                                                            <div class="flex items-center flex-wrap gap-x-2 mt-1.5">
+                                                                <span class="inline-flex flex-col items-center leading-none align-middle" aria-label="促進">
                                                                     <span class="text-[11px] text-[#555555] leading-none mb-0.5">促進</span>
                                                                     <span class="inline-flex items-center">
                                                                         <span class="inline-block w-8 h-[1px] bg-[#111111]"></span>
@@ -946,7 +1067,7 @@
                                                             COPD
                                                             <div class="outline-list">
                                                                 <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：有害顆粒/氣體暴露 → 氣道或肺泡異常 → 持續呼吸道症狀與氣流受限</span></div>
-                                                                <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">流行病學：重度吸菸者 35 - 50% 罹患；約 80% 病例歸因於吸菸</span></div>
+                                                                <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">流行病學：重度吸菸者 35–50% 罹患；約 80% 病例歸因於吸菸</span></div>
                                                                 <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">表現：emphysema 與 chronic bronchitis</span></div>
                                                                 <div class="outline-item">
                                                                     <span class="outline-marker">d.</span>
@@ -1210,6 +1331,71 @@
             }
         }
 
+        /* 將所有羅馬數字 <h2> 區塊自動轉為預設收合、點擊展開 */
+        function initCollapsibleSections(articleBody) {
+            if (!articleBody) return;
+            const h2List = Array.from(articleBody.querySelectorAll(":scope > h2"));
+            if (h2List.length === 0) return;
+
+            h2List.forEach((h2, idx) => {
+                const section = document.createElement("section");
+                section.className = "chapter-section";
+
+                const panelId = `chapter-sec-panel-${idx + 1}`;
+
+                const heading = document.createElement("h2");
+                heading.className = "section-heading";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "section-toggle";
+                btn.setAttribute("aria-expanded", "false");
+                btn.setAttribute("aria-controls", panelId);
+
+                const titleSpan = document.createElement("span");
+                titleSpan.className = "section-title";
+                titleSpan.innerHTML = h2.innerHTML;
+
+                const iconSpan = document.createElement("span");
+                iconSpan.className = "section-icon";
+                iconSpan.setAttribute("aria-hidden", "true");
+
+                btn.appendChild(titleSpan);
+                btn.appendChild(iconSpan);
+                heading.appendChild(btn);
+
+                const panel = document.createElement("div");
+                panel.className = "section-panel";
+                panel.id = panelId;
+
+                const panelInner = document.createElement("div");
+                panelInner.className = "section-panel-inner";
+
+                const body = document.createElement("div");
+                body.className = "section-body";
+
+                let next = h2.nextSibling;
+                while (next && !(next.nodeType === 1 && next.tagName === "H2")) {
+                    const toMove = next;
+                    next = next.nextSibling;
+                    body.appendChild(toMove);
+                }
+
+                panelInner.appendChild(body);
+                panel.appendChild(panelInner);
+
+                h2.parentNode.insertBefore(section, h2);
+                section.appendChild(heading);
+                section.appendChild(panel);
+                h2.remove();
+
+                btn.addEventListener("click", () => {
+                    const isOpen = section.classList.toggle("is-open");
+                    btn.setAttribute("aria-expanded", String(isOpen));
+                });
+            });
+        }
+
         function renderChapter(bookId, chapterId) {
             const book = DATA.textbook.items.find(item => item.id === bookId);
             const chapter = book?.chapters?.find(ch => ch.id === chapterId);
@@ -1241,6 +1427,8 @@
                     ${chapter.content || ""}
                 </div>
             `;
+
+            initCollapsibleSections(container.querySelector(".article-body"));
         }
 
         function handleRoute() {
