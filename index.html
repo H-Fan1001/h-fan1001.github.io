@@ -460,6 +460,32 @@
                 heading: "教科書筆記",
                 items: [
                     {
+                        id: "tb-02",
+                        date: "2026.12.20",
+                        title: "Histology: A Text and Atlas: With Correlated Cell and Molecular Biology (IE)",
+                        summary: "2020 / 8th Edition",
+                        chapters: [
+                            { num: "1", id: "ch-1", title: "Overview", content: EMPTY_NOTE },
+                            { num: "2", id: "ch-2", title: "Epithelial Tissue", content: EMPTY_NOTE },
+                            { num: "3", id: "ch-3", title: "Connective Tissue", content: EMPTY_NOTE },
+                            { num: "4", id: "ch-4", title: "Cartilage and Bone", content: EMPTY_NOTE },
+                            { num: "5", id: "ch-5", title: "Adipose Tissue", content: EMPTY_NOTE },
+                            { num: "6", id: "ch-6", title: "Blood", content: EMPTY_NOTE },
+                            { num: "7", id: "ch-7", title: "Muscle Tissue", content: EMPTY_NOTE },
+                            { num: "8", id: "ch-8", title: "Nerve Tissue", content: EMPTY_NOTE },
+                            { num: "9", id: "ch-9", title: "Cardiovascular System", content: EMPTY_NOTE },
+                            { num: "10", id: "ch-10", title: "Immune System and Lymphatic Tissues and Organs", content: EMPTY_NOTE },
+                            { num: "11", id: "ch-11", title: "Integumentary System", content: EMPTY_NOTE },
+                            { num: "12", id: "ch-12", title: "Digestive System", content: EMPTY_NOTE },
+                            { num: "13", id: "ch-13", title: "Respiratory System", content: EMPTY_NOTE },
+                            { num: "14", id: "ch-14", title: "Urinary System", content: EMPTY_NOTE },
+                            { num: "15", id: "ch-15", title: "Endocrine System", content: EMPTY_NOTE },
+                            { num: "16", id: "ch-16", title: "Male Reproductive System", content: EMPTY_NOTE },
+                            { num: "17", id: "ch-17", title: "Female Reproductive System", content: EMPTY_NOTE },
+                            { num: "18", id: "ch-18", title: "Eye and Ear", content: EMPTY_NOTE }
+                        ]
+                    },
+                    {
                         id: "tb-01",
                         date: "2026.12.22",
                         title: "Robbins, Cotran & Kumar Pathologic Basis of Disease",
@@ -1340,7 +1366,8 @@
             const canAnimate = typeof panel.animate === "function" && !reduceMotion;
 
             const startHeight = panel.hidden ? 0 : panel.getBoundingClientRect().height;
-            const startOpacity = panel.hidden ? 0 : (parseFloat(getComputedStyle(body).opacity) || 1);
+            const parsedOpacity = panel.hidden ? 0 : parseFloat(getComputedStyle(body).opacity);
+            const startOpacity = Number.isNaN(parsedOpacity) ? 1 : parsedOpacity;
 
             if (panel._anim) {
                 panel._anim.cancel();
