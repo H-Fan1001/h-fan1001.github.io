@@ -331,11 +331,11 @@
             padding-left: 0;
             margin-top: 0;
         }
-        /* 階層字重：根層級（A. B. C.）啟用 500 字重與深墨色，子層與大括號內容維持 400 */
-        .outline-list-root > .outline-item > .outline-marker,
-        .outline-list-root > .outline-item-block > .outline-item > .outline-marker,
-        .outline-list-root > .outline-item > .outline-text,
-        .outline-list-root > .outline-item-block > .outline-item > .outline-text {
+        /* 階層字重：僅含子層或大括號群組的根層級標題啟用 500 字重與深墨色，單行項目維持 400 */
+        .outline-list-root > .outline-item:has(.outline-list, .brace-group) > .outline-marker,
+        .outline-list-root > .outline-item-block > .outline-item:has(.outline-list, .brace-group) > .outline-marker,
+        .outline-list-root > .outline-item:has(.outline-list, .brace-group) > .outline-text,
+        .outline-list-root > .outline-item-block > .outline-item:has(.outline-list, .brace-group) > .outline-text {
             font-weight: 500;
             color: var(--ink-primary);
         }
@@ -396,10 +396,6 @@
         .outline-list-root > .outline-item > .outline-marker,
         .outline-list-root > .outline-item-block > .outline-item > .outline-marker {
             text-align: left;
-        }
-        .outline-marker.outline-marker-dot {
-            min-width: 0.7em;
-            text-align: center;
         }
         .outline-text {
             flex: 1;
@@ -874,8 +870,8 @@
                                                                                                                                 <div class="outline-text">
                                                                                                                                     Type II pneumocytes：圓形，佔 5%
                                                                                                                                     <div class="outline-list">
-                                                                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">合成 surfactant</span></div>
-                                                                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">肺泡受損時可增生並分化為 Type I</span></div>
+                                                                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">合成 surfactant</span></div>
+                                                                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肺泡受損時可增生並分化為 Type I</span></div>
                                                                                                                                     </div>
                                                                                                                                 </div>
                                                                                                                             </div>
@@ -1684,7 +1680,7 @@
                                                                                 <div class="outline-text">
                                                                                     典型症狀：陣發性 wheezing、呼吸急促、胸悶、咳嗽（時間與強度多變）
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">支氣管收縮所致，夜間/清晨最易發作</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支氣管收縮所致，夜間/清晨最易發作</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1693,7 +1689,7 @@
                                                                                 <div class="outline-text">
                                                                                     急性重度氣喘｜少見
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">持續無法緩解的發作，可能致命（多見於長期氣喘病史者）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">持續無法緩解的發作，可能致命（多見於長期氣喘病史者）</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1718,7 +1714,7 @@
                                                                                             <div class="outline-text">
                                                                                                 誘因：環境過敏原
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">常與促發炎環境因子協同作用（最顯著：呼吸道病毒感染）</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">常與促發炎環境因子協同作用（最顯著：呼吸道病毒感染）</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -1828,7 +1824,7 @@
                                                                                             <div class="outline-text">
                                                                                                 早期相反應：支氣管收縮為主 + 黏液↑ + 不同程度血管擴張/通透性↑
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">支氣管收縮機轉：發炎介質 → 經中樞與局部反射直接刺激上皮下迷走神經（副交感）受器</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">支氣管收縮機轉：發炎介質 → 經中樞與局部反射直接刺激上皮下迷走神經（副交感）受器</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -1877,8 +1873,8 @@
                                                                                             <div class="outline-text">
                                                                                                 5q 易感基因座：鄰近 IL-3、IL-4、IL-5、IL-9、IL-13、IL-4R 基因群
                                                                                                 <div class="outline-list">
-                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">IL13 多型性：與氣喘/過敏關聯最強且最一致</span></div>
-                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">IL-4R 變異：相關於 atopy、血清總 IgE↑、氣喘</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">IL13 多型性：與氣喘/過敏關聯最強且最一致</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">IL-4R 變異：相關於 atopy、血清總 IgE↑、氣喘</span></div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -1928,7 +1924,7 @@
                                                                                                 可能由 Th17 對肺部慢性細菌定殖的反應所驅動
                                                                                                 <div class="outline-list">
                                                                                                     <div class="outline-item">
-                                                                                                        <span class="outline-marker outline-marker-dot">•</span>
+                                                                                                        <span class="outline-marker">i.</span>
                                                                                                         <div class="outline-text">
                                                                                                             <div>肺部長期有細菌棲息（未達急性感染）</div>
                                                                                                             <div>→ 免疫改走清菌的 Th17 路徑</div>
@@ -1955,7 +1951,7 @@
                                                                                 <div class="outline-text">
                                                                                     死於急性重度氣喘者：肺過度充氣 + 小區域肺塌陷
                                                                                     <div class="outline-list">
-                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">最顯著：支氣管/細支氣管被濃稠黏液栓塞（常含脫落上皮）阻塞</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">最顯著：支氣管/細支氣管被濃稠黏液栓塞（常含脫落上皮）阻塞</span></div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
