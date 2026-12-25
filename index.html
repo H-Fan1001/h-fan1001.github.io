@@ -18,6 +18,7 @@
             --ink-primary: #111111;
             --ink-secondary: #555555;
             --rule-line: #D8D6D0;
+            --guide-line: #E5E3DD;
             --accent: #8B261D;
             --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
             --font-serif: 'Noto Serif TC', Georgia, 'Times New Roman', 'Songti TC', 'Noto Serif CJK TC', 'PMingLiU', serif;
@@ -322,9 +323,32 @@
             padding-left: var(--list-indent);
             margin-top: 0.4em;
         }
+        /* 深層大綱淡灰垂直引導線（自第 3 層嵌套起顯示） */
+        .outline-list .outline-list .outline-list {
+            border-left: 1px solid var(--guide-line);
+        }
         .outline-list-root {
             padding-left: 0;
             margin-top: 0;
+        }
+        /* 階層字重：根層級（A. B. C.）啟用 500 字重與深墨色，子層與大括號內容維持 400 */
+        .outline-list-root > .outline-item > .outline-marker,
+        .outline-list-root > .outline-item-block > .outline-item > .outline-marker,
+        .outline-list-root > .outline-item > .outline-text,
+        .outline-list-root > .outline-item-block > .outline-item > .outline-text {
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+        .outline-list-root .outline-list,
+        .outline-list-root .outline-continuation,
+        .outline-list-root .brace-group {
+            font-weight: 400;
+            color: #1A1A1A;
+        }
+        /* 供深層核心病名與主要區塊標題使用的 500 字重標記 */
+        .outline-heading {
+            font-weight: 500;
+            color: var(--ink-primary);
         }
         .outline-item {
             display: flex;
@@ -1016,9 +1040,9 @@
                                                 分類
                                                 <div class="outline-list">
                                                     <div class="outline-item">
-                                                        <span class="outline-marker">1.</span>
+                                                        <span class="outline-marker outline-heading">1.</span>
                                                         <div class="outline-text">
-                                                            血流動力性肺水腫（Hemodynamic）｜以心因性為主、transudate
+                                                            <span class="outline-heading">血流動力性肺水腫（Hemodynamic）</span>｜以心因性為主、transudate
                                                             <div class="outline-list">
                                                                 <div class="outline-item">
                                                                     <span class="outline-marker">a.</span>
@@ -1079,9 +1103,9 @@
                                                         </div>
                                                     </div>
                                                     <div class="outline-item">
-                                                        <span class="outline-marker">2.</span>
+                                                        <span class="outline-marker outline-heading">2.</span>
                                                         <div class="outline-text">
-                                                            肺泡壁/微血管損傷性肺水腫｜非心因性、exudate
+                                                            <span class="outline-heading">肺泡壁/微血管損傷性肺水腫</span>｜非心因性、exudate
                                                             <div class="outline-list">
                                                                 <div class="outline-item">
                                                                     <span class="outline-marker">a.</span>
@@ -1220,17 +1244,17 @@
                                                     <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">氣道病變 → 呼氣阻力上升、用力呼氣最大流速下降</span></div>
                                                     <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">代表：COPD、asthma、bronchiectasis</span></div>
                                                     <div class="outline-item">
-                                                        <span class="outline-marker">3.</span>
+                                                        <span class="outline-marker outline-heading">3.</span>
                                                         <div class="outline-text">
-                                                            COPD
+                                                            <span class="outline-heading">COPD</span>
                                                             <div class="outline-list">
                                                                 <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：有害顆粒/氣體暴露 → 氣道或肺泡異常 → 持續呼吸道症狀與氣流受限</span></div>
                                                                 <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">流行病學：重度吸菸者 35–50% 罹患；約 80% 病例歸因於吸菸</span></div>
                                                                 <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">表現：emphysema 與 chronic bronchitis</span></div>
                                                                 <div class="outline-item">
-                                                                    <span class="outline-marker">d.</span>
+                                                                    <span class="outline-marker outline-heading">d.</span>
                                                                     <div class="outline-text">
-                                                                        Emphysema
+                                                                        <span class="outline-heading">Emphysema</span>
                                                                         <div class="outline-list">
                                                                             <div class="outline-item">
                                                                                 <span class="outline-marker">1.</span>
@@ -1335,9 +1359,9 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="outline-item">
-                                                                    <span class="outline-marker">e.</span>
+                                                                    <span class="outline-marker outline-heading">e.</span>
                                                                     <div class="outline-text">
-                                                                        Chronic Bronchitis｜持續咳嗽有痰 ≥3 個月/年、連續 ≥2 年（排除其他已知原因）
+                                                                        <span class="outline-heading">Chronic Bronchitis</span>｜持續咳嗽有痰 ≥3 個月/年、連續 ≥2 年（排除其他已知原因）
                                                                         <div class="outline-list">
                                                                             <div class="outline-item">
                                                                                 <span class="outline-marker">1.</span>
@@ -1469,179 +1493,736 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="outline-item">
-    <span class="outline-marker">f.</span>
-    <div class="outline-text">
-        COPD 臨床表現、治療與預後
-        <div class="outline-list">
-            <div class="outline-item">
-                <span class="outline-marker">1.</span>
-                <div class="outline-text">
-                    病史與診斷
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">多數具 ≥40 pack-years 吸菸史</span></div>
-                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">進展：逐漸加劇的運動性呼吸困難 + 慢性咳嗽有痰</span></div>
-                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">亦可因合併感染急性惡化就診（伴 wheezing，易與 asthma 混淆）</span></div>
-                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">症狀時好時壞，通常早晨較差</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">2.</span>
-                <div class="outline-text">
-                    兩臨床光譜
-                    <div class="outline-list">
-                        <div class="outline-item">
-                            <span class="outline-marker">a.</span>
-                            <div class="outline-text">
-                                Emphysema 為主｜Pink puffers
-                                <div class="outline-list">
-                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">年齡：50–75 歲</span></div>
-                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">外觀與呼吸：氧合良好、桶狀胸、呼吸困難（嚴重且早期出現）、呼氣明顯延長</span></div>
-                                    <div class="outline-item">
-                                        <span class="outline-marker">iii.</span>
-                                        <div class="outline-text">
-                                            症狀與併發症
-                                            <div class="outline-list">
-                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">咳嗽晚出現且痰少；感染偶發</span></div>
-                                                <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">體重減輕常見</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">
-                                Chronic bronchitis 為主｜Blue bloaters
-                                <div class="outline-list">
-                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">年齡：40–45 歲</span></div>
-                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">外觀：輕微發紺</span></div>
-                                    <div class="outline-item">
-                                        <span class="outline-marker">iii.</span>
-                                        <div class="outline-text">
-                                            症狀與併發症
-                                            <div class="outline-list">
-                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">呼吸困難較輕且晚出現；早期持續咳嗽且痰多；感染常見</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">生理指標：高碳酸血症、低血氧；氣道阻力上升</span></div>
-                                    <div class="outline-item"><span class="outline-marker">v.</span><span class="outline-text">胸部 X 光：肺血管顯著、心臟擴大</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">3.</span>
-                <div class="outline-text">
-                    治療｜預防吸菸與環境暴露為關鍵
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">戒菸、氧療、長效支氣管擴張劑合併吸入型類固醇</span></div>
-                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">手術：bullectomy</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">4.</span>
-                <div class="outline-text">
-                    主要死因與併發症
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肺高壓 → cor pulmonale → 心衰竭（尤見於合併 chronic bronchitis 者）</span></div>
-                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">合併急性感染 → 急性呼吸衰竭</span></div>
-                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Emphysema 之 subpleural blebs 破裂 → 致命氣胸</span></div>
-                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">黏液栓塞 → 全因死亡率上升</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="outline-item">
-    <span class="outline-marker">g.</span>
-    <div class="outline-text">
-        其他類型肺氣腫（Other Forms of Emphysema）｜肺過度充氣或局部變化
-        <div class="outline-list">
-            <div class="outline-item">
-                <span class="outline-marker">1.</span>
-                <div class="outline-text">
-                    Compensatory hyperinflation
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：他處肺實質流失 → 剩餘肺泡代償性擴大</span></div>
-                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">常見情境：肺癌切除整側肺或肺葉之後</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">2.</span>
-                <div class="outline-text">
-                    Obstructive overinflation｜氣體滯留致肺膨脹
-                    <div class="outline-list">
-                        <div class="outline-item">
-                            <span class="outline-marker">a.</span>
-                            <div class="outline-text">
-                                病因
-                                <div class="outline-list">
-                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">成人常見：腫瘤或異物致氣道不完全阻塞</span></div>
-                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">嬰兒：congenital lobar overinflation（多因支氣管軟骨發育不良）</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="outline-item outline-item-center">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text flex items-center flex-wrap gap-x-3 gap-y-1.5">
-                                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 min-w-0 max-w-full">
-                                    <span class="shrink-0 whitespace-nowrap">機轉</span>
-                                    <div class="brace-group">
-                                        ${LEFT_BRACE_SVG}
-                                        <div class="brace-content">
-                                            <div>ball valve 效應：吸氣可進、呼氣受阻</div>
-                                            <div>側枝通氣將氣體帶入阻塞處後方</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span>→ 氣體滯留、肺膨脹</span>
-                            </div>
-                        </div>
-                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">風險：過度膨脹壓迫鄰近正常肺組織 → 危及生命</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">3.</span>
-                <div class="outline-text">
-                    Bullous emphysema｜描述性名詞
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：大型 subpleural blebs 或 bullae（膨脹狀態下直徑 &gt;1 cm）</span></div>
-                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">分布：可出現於任何類型 emphysema，常位於肺尖</span></div>
-                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">併發症：bullae 破裂 → 氣胸</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="outline-item">
-                <span class="outline-marker">4.</span>
-                <div class="outline-text">
-                    Interstitial emphysema
-                    <div class="outline-list">
-                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：氣體進入肺結締組織間質、縱膈或皮下組織</span></div>
-                        <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">
-                                成因
-                                <div class="outline-list">
-                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">最常見：肺氣腫患者因暫時性肺泡內壓升高（如咳嗽）→ 肺泡撕裂</span></div>
-                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">較少見：胸部穿刺傷或肋骨骨折刺破肺部 → 氣體進入周圍軟組織</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+                                                                    <span class="outline-marker outline-heading">f.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">COPD 臨床表現、治療與預後</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    病史與診斷
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">多數具 ≥40 pack-years 吸菸史</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">進展：逐漸加劇的運動性呼吸困難 + 慢性咳嗽有痰</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">亦可因合併感染急性惡化就診（伴 wheezing，易與 asthma 混淆）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">症狀時好時壞，通常早晨較差</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    兩臨床光譜
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                Emphysema 為主｜Pink puffers
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">年齡：50–75 歲</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">外觀與呼吸：氧合良好、桶狀胸、呼吸困難（嚴重且早期出現）、呼氣明顯延長</span></div>
+                                                                                                    <div class="outline-item">
+                                                                                                        <span class="outline-marker">iii.</span>
+                                                                                                        <div class="outline-text">
+                                                                                                            症狀與併發症
+                                                                                                            <div class="outline-list">
+                                                                                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">咳嗽晚出現且痰少；感染偶發</span></div>
+                                                                                                                <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">體重減輕常見</span></div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                Chronic bronchitis 為主｜Blue bloaters
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">年齡：40–45 歲</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">外觀：輕微發紺</span></div>
+                                                                                                    <div class="outline-item">
+                                                                                                        <span class="outline-marker">iii.</span>
+                                                                                                        <div class="outline-text">
+                                                                                                            症狀與併發症
+                                                                                                            <div class="outline-list">
+                                                                                                                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">呼吸困難較輕且晚出現；早期持續咳嗽且痰多；感染常見</span></div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">生理指標：高碳酸血症、低血氧；氣道阻力上升</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">v.</span><span class="outline-text">胸部 X 光：肺血管顯著、心臟擴大</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    治療｜預防吸菸與環境暴露為關鍵
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">戒菸、氧療、長效支氣管擴張劑合併吸入型類固醇</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">手術：bullectomy</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    主要死因與併發症
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肺高壓 → cor pulmonale → 心衰竭（尤見於合併 chronic bronchitis 者）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">合併急性感染 → 急性呼吸衰竭</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Emphysema 之 subpleural blebs 破裂 → 致命氣胸</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">黏液栓塞 → 全因死亡率上升</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">g.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">其他類型肺氣腫（Other Forms of Emphysema）</span>｜肺過度充氣或局部變化
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    Compensatory hyperinflation
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：他處肺實質流失 → 剩餘肺泡代償性擴大</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">常見情境：肺癌切除整側肺或肺葉之後</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    Obstructive overinflation｜氣體滯留致肺膨脹
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                病因
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">成人常見：腫瘤或異物致氣道不完全阻塞</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">嬰兒：congenital lobar overinflation（多因支氣管軟骨發育不良）</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item outline-item-center">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text flex items-center flex-wrap gap-x-3 gap-y-1.5">
+                                                                                                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 min-w-0 max-w-full">
+                                                                                                    <span class="shrink-0 whitespace-nowrap">機轉</span>
+                                                                                                    <div class="brace-group">
+                                                                                                        ${LEFT_BRACE_SVG}
+                                                                                                        <div class="brace-content">
+                                                                                                            <div>ball valve 效應：吸氣可進、呼氣受阻</div>
+                                                                                                            <div>側枝通氣將氣體帶入阻塞處後方</div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <span>→ 氣體滯留、肺膨脹</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">風險：過度膨脹壓迫鄰近正常肺組織 → 危及生命</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    Bullous emphysema｜描述性名詞
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：大型 subpleural blebs 或 bullae（膨脹狀態下直徑 &gt;1 cm）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">分布：可出現於任何類型 emphysema，常位於肺尖</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">併發症：bullae 破裂 → 氣胸</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    Interstitial emphysema
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：氣體進入肺結締組織間質、縱膈或皮下組織</span></div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                成因
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">最常見：肺氣腫患者因暫時性肺泡內壓升高（如咳嗽）→ 肺泡撕裂</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">較少見：胸部穿刺傷或肋骨骨折刺破肺部 → 氣體進入周圍軟組織</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="outline-item">
+                                                        <span class="outline-marker outline-heading">4.</span>
+                                                        <div class="outline-text">
+                                                            <span class="outline-heading">Asthma</span>｜異質性疾病（慢性氣道發炎 + 可變性呼氣氣流阻塞）
+                                                            <div class="outline-list">
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">a.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">定義與概論</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    典型症狀：陣發性 wheezing、呼吸急促、胸悶、咳嗽（時間與強度多變）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">支氣管收縮所致，夜間/清晨最易發作</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    急性重度氣喘｜少見
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">持續無法緩解的發作，可能致命（多見於長期氣喘病史者）</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">誘發因子：呼吸道感染、刺激物（菸/煙霧）、冷空氣、壓力、運動</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">流行病學趨勢：西方近 40–50 年↑但已趨緩；低資源國家與部分原低盛行族群仍持續↑</span></div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">b.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">臨床分型</span>｜依誘發因子分類
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    Atopic asthma｜最常見、IgE 媒介之第 I 型過敏反應
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">臨床與背景：通常始於兒童期；常伴過敏性鼻炎/濕疹；常見家族史</span></div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                誘因：環境過敏原
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">常與促發炎環境因子協同作用（最顯著：呼吸道病毒感染）</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">c.</span>
+                                                                                            <div class="outline-text">
+                                                                                                檢查特徵
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">皮膚測試：立即 wheal-and-flare 反應</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">血清總 IgE↑</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">RAST：偵測針對特定過敏原之 IgE</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    Nonatopic asthma｜無過敏原致敏證據
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">檢查與背景：皮膚測試通常陰性；家族史較少見</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">常見誘因：病毒感染、空氣汙染物、冷空氣、運動</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    Drug-induced asthma｜代表：aspirin 敏感型氣喘（少見）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">臨床：常伴反覆性鼻炎、鼻息肉；極低劑量 aspirin/NSAIDs 即誘發蕁麻疹與氣喘</span></div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                <div>機轉：抑制 arachidonic acid 代謝之 COX 路徑</div>
+                                                                                                <div>→ PGE2 快速↓ → 解除對產生 leukotrienes 的抑制</div>
+                                                                                                <div>→ leukotrienes↑</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    Occupational asthma｜微量化學物、反覆暴露後誘發
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常見暴露：塑膠、有機/化學粉塵（木屑、棉花、白金）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">機轉：第 I 型過敏反應，直接釋放支氣管收縮物質</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">c.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">致病機轉</span>｜氣道發炎為核心（atopic asthma：遺傳易感者對環境過敏原產生過度 Th2 反應）
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    <div>Type 2 immunity：Th2 與 ILC2s</div>
+                                                                                    <div class="mt-1.5">
+                                                                                        <div class="brace-group">
+                                                                                            ${LEFT_BRACE_SVG}
+                                                                                            <div class="brace-content">
+                                                                                                <div>Th2 cells：具抗原受體，受過敏原活化</div>
+                                                                                                <div>ILC2s（group 2 innate lymphoid cells）：無抗原受體，受受損上皮分泌之細胞激素活化（參與啟動）</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="mt-1.5">→ 分泌相似細胞激素，放大第 2 型免疫反應</div>
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                關鍵細胞激素
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">IL-4：刺激 B 細胞產生 IgE</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">IL-5：活化局部招募之 eosinophils</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">IL-13：刺激支氣管 submucosal glands 分泌黏液 + 促進 B 細胞產生 IgE</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">T 細胞與上皮分泌 chemokines → 招募更多 T 細胞、eosinophils（加劇反應）</span></div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">c.</span>
+                                                                                            <div class="outline-text">
+                                                                                                <div>肥大細胞活化：IgE 結合黏膜下 mast cells 的 Fc receptors → 再次接觸過敏原</div>
+                                                                                                <div>→ 釋放顆粒、細胞激素與其他介質 → 誘發早期相與晚期相反應</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    雙相反應
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                早期相反應：支氣管收縮為主 + 黏液↑ + 不同程度血管擴張/通透性↑
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">支氣管收縮機轉：發炎介質 → 經中樞與局部反射直接刺激上皮下迷走神經（副交感）受器</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">晚期相反應：白血球招募為主</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    急性氣喘發炎介質｜依拮抗劑臨床療效分級
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                明確證實（拮抗劑具臨床療效）
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">LTC4、LTD4、LTE4：延長支氣管收縮、血管通透性↑、黏液分泌↑</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Acetylcholine：直接刺激 muscarinic receptors → 氣道平滑肌收縮</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">IL-5：拮抗劑有效治療合併周邊血 eosinophils↑ 之重度氣喘</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">Galectin-10（GAL10）：由 eosinophils 釋放 → 形成 Charcot-Leyden crystals → 強烈誘發發炎與黏液分泌</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                貢獻較次要（強效拮抗劑/合成抑制劑療效不明顯；部分慢性或非過敏型仍可能重要）
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Histamine（強效支氣管收縮）</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Prostaglandin D2（支氣管收縮、血管擴張）</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">Platelet-activating factor（血小板聚集並釋放 serotonin）</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    遺傳易感性｜多基因性；常伴過敏性鼻炎、濕疹
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                5q 易感基因座：鄰近 IL-3、IL-4、IL-5、IL-9、IL-13、IL-4R 基因群
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">IL13 多型性：與氣喘/過敏關聯最強且最一致</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">IL-4R 變異：相關於 atopy、血清總 IgE↑、氣喘</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">特定 HLA class II 等位基因：相關於特定抗原（如豚草花粉）之 IgE 產生</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">IL-33（IL-1 家族）與受體 ST2 基因變異：誘導產生 Th2 細胞激素</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">TSLP（上皮分泌細胞激素）基因變異</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">5.</span>
+                                                                                <div class="outline-text">
+                                                                                    環境因子
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                都市/高資源社會高盛行率假說
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">工業化空氣汙染物作為過敏原啟動 Th2 反應</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Hygiene hypothesis：幼兒早期接觸微生物抗原受限 → 失去對氣喘/過敏（及部分自體免疫疾病）的保護（機轉未明）</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                感染協同
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">已致敏幼兒 + 下呼吸道病毒感染（rhinovirus type C、RSV）→ 持續/重度氣喘風險↑ 10–30 倍</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">病毒/細菌感染皆相關於急性惡化</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">6.</span>
+                                                                                <div class="outline-text">
+                                                                                    嗜中性球為主亞型（少見）｜重度且常對 glucocorticoids 無效
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">浸潤以 neutrophils 為主</span></div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                可能由 Th17 對肺部慢性細菌定殖的反應所驅動
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item">
+                                                                                                        <span class="outline-marker outline-marker-dot">•</span>
+                                                                                                        <div class="outline-text">
+                                                                                                            <div>肺部長期有細菌棲息（未達急性感染）</div>
+                                                                                                            <div>→ 免疫改走清菌的 Th17 路徑</div>
+                                                                                                            <div>→ 招募 neutrophils 而非 eosinophils</div>
+                                                                                                            <div>→ 持續氣道發炎（對類固醇反應差）</div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">d.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">病理型態</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    死於急性重度氣喘者：肺過度充氣 + 小區域肺塌陷
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker outline-marker-dot">•</span><span class="outline-text">最顯著：支氣管/細支氣管被濃稠黏液栓塞（常含脫落上皮）阻塞</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    痰液/BAL 特徵（atopic asthma）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Curschmann spirals（可能源於黏膜下腺體導管或細支氣管擠出之黏液栓塞）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">大量 eosinophils</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Charcot-Leyden crystals（eosinophil 衍生蛋白 galectin-10 構成）</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    Airway remodeling｜反覆過敏發炎與局部生長因子分泌所致（→ 可造成慢性不可逆阻塞）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣道壁增厚</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">基底膜下纖維化（type I、III collagen 沉積）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">血管新生/增加</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">submucosal glands 增大、goblet cells 增加</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">支氣管壁平滑肌肥大與/或增生</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">上皮損傷</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">e.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">臨床表現、診斷與治療</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    病程
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">典型急性發作可持續數小時；部分患者長期維持低度症狀</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">急性重度氣喘：持續數天至數週 → 極端氣流阻塞、明顯發紺甚至死亡</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    診斷依據
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣流阻塞較基準值惡化；呼氣困難（呼氣延長、wheezing）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Atopic asthma：周邊血 eosinophils↑；痰液見 eosinophils、Curschmann spirals、Charcot-Leyden crystals</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    治療｜依嚴重度決定
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">標準核心：支氣管擴張劑、glucocorticoids、leukotriene antagonists</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">重度難治型（青少年/成人）：生物製劑標靶 IL-4R、IL-5、TSLP</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    預後
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">多數緩解</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">高達 50% 兒童氣喘於青春期緩解（但相當比例成人期復發）</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="outline-item">
+                                                        <span class="outline-marker outline-heading">5.</span>
+                                                        <div class="outline-text">
+                                                            <span class="outline-heading">Bronchiectasis</span>
+                                                            <div class="outline-list">
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">a.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">定義與概論</span>｜永久性支氣管/細支氣管擴張
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">機轉核心：持續或嚴重感染引發發炎 → 破壞平滑肌與彈性組織 → 氣道永久擴張</span></div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">b.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">病因</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    原發性：高達 50%
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">宿主對病原的免疫功能異常 → 慢性發炎</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">先天/遺傳性疾病：cystic fibrosis、intralobar sequestration、免疫缺陷、primary ciliary dyskinesia、Kartagener syndrome</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">嚴重壞死性肺炎</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">支氣管阻塞</span></div>
+                                                                            <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">免疫疾病：RA、SLE、IBD、移植後</span></div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">c.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">致病機轉</span>｜主因：氣道阻塞 + 感染（源於氣道清除缺陷，如阻塞致遠端分泌物鬱積）
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    Cystic fibrosis｜同時具阻塞與感染兩機轉（典型重度）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                <div>離子運輸缺陷 → 分泌物濃稠 → mucociliary clearance 受阻 + 氣道阻塞</div>
+                                                                                                <div>→ 慢性細菌感染 → 廣泛氣道壁損傷 → 破壞平滑肌與彈性組織</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                氣道變化
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">較大支氣管：明顯擴張</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">較小細支氣管：纖維化漸進閉鎖（bronchiolitis obliterans）</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    Primary ciliary dyskinesia｜體染色體隱性（1/10,000–20,000 新生兒）
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">a.</span>
+                                                                                            <div class="outline-text">
+                                                                                                <div>突變：纖毛馬達蛋白（如 dynein）→ 纖毛功能異常</div>
+                                                                                                <div>→ mucociliary clearance 受阻 → 反覆感染 → bronchiectasis</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="outline-item">
+                                                                                            <span class="outline-marker">b.</span>
+                                                                                            <div class="outline-text">
+                                                                                                胚胎期纖毛影響胸腹器官正常旋轉 → 約半數合併 Kartagener syndrome
+                                                                                                <div class="outline-list">
+                                                                                                    <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">三特徵：situs inversus + bronchiectasis + 鼻竇炎</span></div>
+                                                                                                    <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">男性精子活動力異常</span></div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    Allergic bronchopulmonary aspergillosis（ABPA）｜見於 asthma 或 cystic fibrosis
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">性質：對 Aspergillus fumigatus 的過度免疫反應</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">機轉：致敏 → Th2 活化 → 釋放細胞激素招募白血球</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">特徵：血清 IgE↑、抗 Aspergillus 抗體、強烈 eosinophils 氣道發炎、黏液栓塞（致 bronchiectasis 主因）</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">d.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">病理型態</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    分布
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">典型：影響兩側下葉，遠端支氣管與細支氣管最嚴重</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">阻塞：侷限於該處</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    巨觀
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣道擴張至正常 4 倍大，可一路追蹤至接近肋膜表面</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">切面：擴張支氣管呈囊狀，內含黏液膿性分泌物</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">3.</span>
+                                                                                <div class="outline-text">
+                                                                                    微觀
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">活動期：管壁內強烈急/慢性發炎 exudate + 上皮脫落 + 廣泛潰瘍</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">殘餘上皮：對慢性發炎產生 squamous metaplasia → mucociliary clearance 進一步惡化</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">壞死破壞管壁 → 可形成膿瘍</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">慢性期：管壁與細支氣管周圍纖維化 → 細支氣管管腔部分或完全閉鎖</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">ABPA：擴張肺節支氣管之黏液發炎物中，特殊染色可見菌絲；晚期可能侵犯管壁</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">4.</span>
+                                                                                <div class="outline-text">
+                                                                                    痰液培養菌種｜發炎、多黏液、有時厭氧的微環境，僅利於少數菌種定殖
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Haemophilus influenzae：約 50%</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Pseudomonas aeruginosa：12–30%</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="outline-item">
+                                                                    <span class="outline-marker outline-heading">e.</span>
+                                                                    <div class="outline-text">
+                                                                        <span class="outline-heading">臨床表現、治療與預後</span>
+                                                                        <div class="outline-list">
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">1.</span>
+                                                                                <div class="outline-text">
+                                                                                    典型症狀
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">嚴重持續咳嗽</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">惡臭痰（有時帶血）</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">嚴重時：呼吸困難、orthopnea</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">偶發 hemoptysis（可能大量）</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="outline-item">
+                                                                                <span class="outline-marker">2.</span>
+                                                                                <div class="outline-text">
+                                                                                    病程與誘發模式
+                                                                                    <div class="outline-list">
+                                                                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常呈陣發性；可由上呼吸道感染或新病原侵入誘發</span></div>
+                                                                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">晨起（姿勢改變）→ 積存膿液與分泌物引流至支氣管 → 陣發性咳嗽特別常見</span></div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
