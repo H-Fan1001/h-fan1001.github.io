@@ -457,6 +457,84 @@
             display: block;
             width: 100%;
             height: 8px;
+        }/* 共用極簡學術表格（無垂直線、首尾欄外緣切齊、支援手機橫向捲動） */
+        .article-body .table-title {
+            font-family: var(--font-serif);
+            font-size: 1.0625rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink-primary);
+            margin: 24px 0 0.5em;
+        }
+        .article-body .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+        @media (min-width: 768px) {
+            .article-body .table-title {
+                font-size: 1.125rem;
+                margin-top: 28px;
+            }
+            .article-body .table-wrap {
+                margin: 28px 0;
+            }
+        }
+        .article-body .outline-list .table-wrap {
+            margin: 0.6em 0 1em;
+        }
+        .article-body .table-title + .table-wrap {
+            margin-top: 0;
+        }
+        .article-body .table-wrap:last-child {
+            margin-bottom: 0;
+        }
+        .article-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.65;
+            color: #1A1A1A;
+            font-variant-numeric: tabular-nums;
+        }
+        .article-body th,
+        .article-body td {
+            padding: 11px 9px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .article-body th:first-child,
+        .article-body td:first-child {
+            padding-left: 0;
+        }
+        .article-body th:last-child,
+        .article-body td:last-child {
+            padding-right: 0;
+        }
+        .article-body th {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--ink-primary);
+            border-bottom: 1px solid var(--ink-secondary);
+        }
+        .article-body td {
+            border-bottom: 1px solid var(--guide-line);
+        }
+        .article-body tbody tr:last-child td {
+            border-bottom-color: var(--rule-line);
+        }
+        .article-body .col-nowrap {
+            white-space: nowrap;
+        }
+        .article-body .col-num {
+            text-align: right;
+            white-space: nowrap;
+        }
+        .article-body .col-wide {
+            min-width: 14em;
         }
     </style>
 </head>
@@ -4874,11 +4952,767 @@ ${EMPTY_NOTE}
                             {
                                 num: "9", id: "ch-9", title: "Pharyngeal Apparatus, Face, and Neck",
                                 content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2026.12.28</p>
+<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">撰寫中｜最後更新：2026.12.28</p>
 
 <h2>I. Pharyngeal Arches</h2>
-${EMPTY_NOTE}
-
+<div class="outline-list-root">
+  <div class="outline-item">
+    <span class="outline-marker">A.</span>
+    <div class="outline-text">咽弓形成時序
+      <div class="outline-list">
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">第 4 週早期：cranial neural crest cells 遷入未來頭頸部</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">第一咽弓最早出現，也稱 mandibular arch</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">第 4 週末：外觀可辨識前四對咽弓</span></div>
+        <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">第五咽弓通常缺如或短暫形成後退化</span></div>
+        <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">第六咽弓位於更尾側，外觀上不如前四弓明顯</span></div>
+        <div class="outline-item"><span class="outline-marker">6.</span><span class="outline-text">咽弓命運：由 neural crest、mesoderm、咽內胚層及周圍訊號共同建立</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">B.</span>
+    <div class="outline-text">Stomodeum（原始口腔）與 oropharyngeal membrane
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Stomodeum
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">表面 ectoderm 形成的淺凹</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">構成原始口腔的外側原基</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Oropharyngeal membrane｜分隔 stomodeum 與 primordial pharynx
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">外層：ectoderm</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">內層：endoderm</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">特徵：雙層上皮相接，中間沒有 mesoderm</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">d.</span>
+                <div class="outline-text">
+                  <div>約受精後第 26 天破裂</div>
+                  <div>→ Stomodeum 與 primordial pharynx 相通</div>
+                  <div>→ 原始口腔、咽及前腸與羊膜腔建立交通</div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">持續未破裂：可造成口咽通道形成異常</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">口腔上皮來源
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">主要來自 stomodeal ectoderm</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">C.</span>
+    <div class="outline-text">基本構造與細胞來源
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Typical pharyngeal arch｜mesenchyme 核心，外覆 ectoderm、內襯 endoderm
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">外層：ectoderm</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">內層：endoderm</span></div>
+              <div class="outline-item outline-item-center">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text flex items-center flex-wrap">
+                  <span class="mr-2">中間</span>
+                  <div class="brace-group">
+                    ${LEFT_BRACE_SVG}
+                    <div class="brace-content">
+                      <div>Mesoderm</div>
+                      <div>Neural crest-derived mesenchyme</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Mesenchyme
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">Mesoderm
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要形成咽弓肌肉</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">形成血管內皮及部分血管相關結構</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">Cranial neural crest cells
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要形成顱顏骨骼、軟骨、韌帶及結締組織</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">亦參與部分血管壁平滑肌及支持細胞的形成</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">肌肉原基
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">主要來自 cranial mesoderm，尤其 cranial paraxial mesoderm / somitomeres</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肌母細胞進入特定咽弓後，依該弓的區域身分分化</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">血管來源
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">血管內皮主要來自 mesoderm-derived angioblasts</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Neural crest cells 參與部分血管壁平滑肌及支持組織</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Second heart field 參與心臟流出道及部分咽弓動脈的發育</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">5.</span>
+          <div class="outline-text">咽內胚層的調控角色
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Pharyngeal endoderm 不只是內側襯裡，也透過訊號交互作用影響咽弓模式建立與器官分化</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Pharyngeal pouches 形成的空間分界，有助界定相鄰咽弓在咽部內側的邊界</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">D.</span>
+    <div class="outline-text">咽弓的四項典型內容物
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Artery
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">咽弓動脈連接腹側的 aortic sac 與背側的 dorsal aorta</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">Pharyngeal arch arteries 衍生物
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="col-nowrap">咽弓動脈</th>
+                          <th class="col-wide">主要衍生物</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="col-nowrap">第一弓</td>
+                          <td>Maxillary artery 的部分結構；其餘大多退化</td>
+                        </tr>
+                        <tr>
+                          <td class="col-nowrap">第二弓</td>
+                          <td>Stapedial artery、hyoid artery；後續大多退化</td>
+                        </tr>
+                        <tr>
+                          <td class="col-nowrap">第三弓</td>
+                          <td>Common carotid arteries、proximal internal carotid arteries</td>
+                        </tr>
+                        <tr>
+                          <td class="col-nowrap">第四弓</td>
+                          <td>左側：aortic arch 的部分；右側：proximal right subclavian artery</td>
+                        </tr>
+                        <tr>
+                          <td class="col-nowrap">第六弓</td>
+                          <td>Bilateral proximal pulmonary arteries；左側遠端形成 ductus arteriosus，右側遠端退化</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">第一、第二咽弓動脈大部分退化，僅保留部分衍生結構</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">第三咽弓動脈形成頸動脈系統的重要部分；external carotid arteries 由第三弓相關區域向腹側長出</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第四咽弓動脈左右側命運不同，是主動脈弓及右鎖骨下動脈的重要來源</span></div>
+              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">第六咽弓動脈與肺動脈及胎兒循環中的 ductus arteriosus 形成有關</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Cartilaginous element
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">形成該弓的軟骨 / 骨骼原基</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">Muscular component
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">分化為特定頭頸肌群</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">Associated cranial nerve
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支配該弓的肌肉，並提供相關區域的感覺支配</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">運動神經元細胞體位於腦幹神經核，源自 neural tube</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">感覺神經節的細胞來源涉及 neural crest cells 與 ectodermal placodes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">E.</span>
+    <div class="outline-text">咽弓身分與軸向模式建立
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Hox genes
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與第二至第六咽弓的前後軸區域身分（anterior-posterior identity）</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第一咽弓 neural crest population：Hox-negative</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Dlx gene family
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與第一咽弓背腹軸模式建立</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Dlx code 與上、下頜區域身分分化有關</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">SHH、BMP、FGF、WNT 等
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與咽弓、顱顏及頭頸器官的生長、模式建立與細胞分化</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">F.</span>
+    <div class="outline-text">第一咽弓分為兩個隆起
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Maxillary prominence｜第一弓背側部分
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Maxilla</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Zygomatic bone</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Squamous part of temporal bone</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">參與上唇外側與上頰形成</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Mandibular prominence｜第一弓腹側部分
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Mandible，主要由 intramembranous ossification 形成</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">參與下唇、下頜及下頰形成</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">G.</span>
+    <div class="outline-text">咽弓外形演變
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">
+            <div>第 5 週：第二咽弓快速增大並向尾側覆蓋第三、第四咽弓</div>
+            <div>→ 第二至第四咽溝陷入其覆蓋區，形成暫時性 cervical sinus</div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">
+            <div>第 7 週末左右：cervical sinus 及第二至第四咽溝逐漸閉合、消失</div>
+            <div>→ 頸部外形趨於平滑</div>
+          </div>
+        </div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">第一咽溝保留為 external acoustic meatus</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">H.</span>
+    <div class="outline-text">咽弓神經支配
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">咽弓與腦神經對應
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">第一弓：trigeminal n.（CN V），主要為 V2、V3</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第二弓：facial n.（CN VII）</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">第三弓：glossopharyngeal n.（CN IX）</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">第四弓：vagus n.（CN X）之 superior laryngeal branch 與 pharyngeal branch</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第六弓：vagus n.（CN X）之 recurrent laryngeal branch</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">神經纖維功能分類
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">SVE（special visceral efferent / branchial motor）
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">支配咽弓來源的骨骼肌</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">GSA（general somatic afferent）
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">一般體感，例如臉部皮膚及部分外耳感覺</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">GVA（general visceral afferent）
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">咽、喉及內臟相關的一般感覺</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">d.</span>
+                <div class="outline-text">SVA（special visceral afferent）
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">特殊內臟感覺，例如味覺</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">CN V 的重要定位
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">頭頸部主要一般感覺神經之一，並提供咀嚼肌運動支配</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第一弓相關感覺與運動主要經 V2、V3；V1 不支配第一弓肌肉或其典型弓衍生物</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">感覺範圍包括臉部、牙齒、鼻腔、齶、口腔及舌前 2/3 一般感覺</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">咽弓神經的重要感覺分布
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="col-nowrap">咽弓</th>
+                    <th class="col-nowrap">神經</th>
+                    <th class="col-wide">重要感覺分布</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-nowrap">第一弓</td>
+                    <td class="col-nowrap">CN V（主要 V2、V3）</td>
+                    <td>臉部、口腔及舌前 2/3 一般感覺</td>
+                  </tr>
+                  <tr>
+                    <td class="col-nowrap">第二弓</td>
+                    <td class="col-nowrap">CN VII</td>
+                    <td>舌前 2/3 味覺，經 chorda tympani 傳遞</td>
+                  </tr>
+                  <tr>
+                    <td class="col-nowrap">第三弓</td>
+                    <td class="col-nowrap">CN IX</td>
+                    <td>舌後 1/3 一般感覺及味覺、咽部感覺</td>
+                  </tr>
+                  <tr>
+                    <td class="col-nowrap">第四弓</td>
+                    <td class="col-nowrap">CN X</td>
+                    <td>咽部及喉部感覺；internal branch of superior laryngeal nerve 負責聲帶以上的重要感覺</td>
+                  </tr>
+                  <tr>
+                    <td class="col-nowrap">第六弓</td>
+                    <td class="col-nowrap">CN X</td>
+                    <td>喉部感覺；recurrent laryngeal nerve 負責聲帶以下的重要感覺</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">舌前 2/3 的一般感覺與味覺由不同腦神經負責
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">General sensation：CN V3（lingual nerve）</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Taste：CN VII（chorda tympani）</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">舌後 1/3 的一般感覺及味覺主要由 CN IX 負責</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">喉部感覺可依 vocal folds 區分
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Above vocal folds：internal branch of superior laryngeal nerve（CN X）</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Below vocal folds：recurrent laryngeal nerve（CN X）</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">注意：舌前 2/3 的味覺由 CN VII 傳遞，但其舌部主要發育來源仍與第一咽弓有關</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">I.</span>
+    <div class="outline-text">咽弓肌肉衍生物
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">第一弓｜CN V3
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">Muscles of mastication
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Temporalis</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Masseter</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Medial pterygoid</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Lateral pterygoid</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Mylohyoid</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Anterior belly of digastric</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Tensor tympani</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Tensor veli palatini</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">第二弓｜CN VII
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">Muscles of facial expression
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Buccinator</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Auricular muscles</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Frontalis</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Platysma</span></div>
+                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Orbicularis oris</span></div>
+                    <div class="outline-item"><span class="outline-marker">6.</span><span class="outline-text">Orbicularis oculi 等</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Stapedius</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Stylohyoid</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Posterior belly of digastric</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第二弓肌母細胞可遷移至顏面區域形成表情肌</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">第三弓｜CN IX
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Stylopharyngeus</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">第四弓｜CN X（vagus nerve）
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">
+                  <div>Cricothyroid</div>
+                  <div>→ External branch of superior laryngeal nerve</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">
+                  <div>Levator veli palatini</div>
+                  <div>→ Pharyngeal branch of vagus nerve，經 pharyngeal plexus 支配</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">
+                  <div>Pharyngeal constrictors 等咽肌</div>
+                  <div>→ Pharyngeal branch of vagus nerve，經 pharyngeal plexus 支配</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">5.</span>
+          <div class="outline-text">第六弓｜CN X（vagus nerve），recurrent laryngeal branch
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">大部分 intrinsic muscles of larynx
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Cricothyroid 為重要例外，由 external branch of superior laryngeal nerve 支配</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">J.</span>
+    <div class="outline-text">咽弓軟骨、骨骼與韌帶衍生物
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">第一弓軟骨（Meckel cartilage）
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">背側端
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Malleus</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Incus</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">
+                  <div>中段大部分退化，perichondrium 留存</div>
+                  <div>→ Anterior ligament of malleus</div>
+                  <div>→ Sphenomandibular ligament</div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">腹側部分形成馬蹄形暫時性軟骨骨架，提供 mandible 早期形態發生的支架</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">d.</span>
+                <div class="outline-text">Mandible
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">由 Meckel cartilage 外側的 mesenchyme 透過 intramembranous ossification 形成</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">並非直接由整條 Meckel cartilage 骨化而成</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Meckel cartilage 大部分隨後退化</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">f.</span>
+                <div class="outline-text">下頜形態調控延伸
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">TGF-β</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">BMP</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">PRRX1、PRRX2</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">FGF 等</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">第二弓軟骨（Reichert cartilage）
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">背側
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Stapes</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Styloid process of temporal bone</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">
+                  <div>中段退化，perichondrium 留存</div>
+                  <div>→ Stylohyoid ligament</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">腹側
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Lesser cornu of hyoid bone</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Upper part of hyoid body</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Stylohyoid ligament 或 styloid process 異常骨化 / 過長，可造成 Eagle syndrome，出現咽部、扁桃體區或頸部疼痛</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">第三弓軟骨
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Greater cornu of hyoid bone</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Lower part of hyoid body</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">較小角 / 上部與第二弓相關，較大角 / 下部與第三弓相關</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">第四與第六弓軟骨
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">共同參與 laryngeal cartilages 形成
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Thyroid cartilage</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Cricoid cartilage</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Arytenoid cartilages</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Corniculate cartilages</span></div>
+                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Cuneiform cartilages</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Epiglottis 源自 hypopharyngeal eminence 的尾側部分</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">5.</span>
+          <div class="outline-text">第五弓
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常缺如或短暫退化</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">K.</span>
+    <div class="outline-text">第一咽弓相關症候群
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">First arch syndrome｜第一弓成分發育異常
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">可能機轉
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Cranial neural crest cells 遷入、增殖或存活異常</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">影響第一弓顱顏間葉的正常發育</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">表現可涉及耳、眼眶周圍、顴骨、下頜、口角與齶</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">可能出現
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">耳廓畸形</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">耳前贅物</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Malar hypoplasia</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Micrognathia</span></div>
+                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Macrostomia</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">2.</span>
+          <div class="outline-text">Treacher Collins syndrome（mandibulofacial dysostosis）
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">發育異常主要涉及第一及第二咽弓相關的顱顏結構</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">多與 TCOF1 致病變異相關，亦有其他基因型</span></div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">TCOF1 編碼 treacle
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">參與 ribosome biogenesis / rRNA 生合成</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">異常可影響 cranial neural crest cells 的正常發育及存活</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">d.</span>
+                <div class="outline-text">典型表現
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Malar hypoplasia</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">下斜眼瞼裂（downslanting palpebral fissures）</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">下眼瞼 coloboma</span></div>
+                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">外耳畸形</span></div>
+                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">部分患者合併中耳傳導性聽損</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">3.</span>
+          <div class="outline-text">Pierre Robin sequence｜起始事件為 mandibular hypoplasia
+            <div class="outline-list">
+              <div class="outline-item-block">
+                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">發育機轉</span></div>
+                <div class="outline-continuation">
+                  <div>Micrognathia</div>
+                  <div>→ 舌位偏後（glossoptosis）</div>
+                  <div>→ Palatal shelves elevation / fusion 受阻</div>
+                  <div>→ 常形成 U-shaped cleft palate</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">核心表現（classic triad）
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Micrognathia</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Glossoptosis</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Upper airway obstruction</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">常見 cleft palate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <h2>II. Pharyngeal Pouches</h2>
 ${EMPTY_NOTE}
 
