@@ -606,6 +606,10 @@
         .article-body tbody tr:last-child td {
             border-bottom-color: var(--rule-line);
         }
+        /* 儲存格內分點：每點自成一行，點與點之間留間距 */
+        .article-body .cell-line + .cell-line {
+            margin-top: 0.45em;
+        }
         .article-body .col-nowrap {
             white-space: nowrap;
         }
@@ -6313,7 +6317,7 @@
           <div class="outline-text">病因
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">吸菸：約 80% 病例；與 squamous cell、small cell 關聯最強</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">職業／環境：asbestos、radon／鈾、砷、鉻、鎳；空氣汙染可能加成</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">職業／環境：asbestos、radon 等、空氣汙染</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Asbestos：單獨約 5 倍風險，合併吸菸約 55 倍</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">不吸菸者：女性較多，多為 adenocarcinoma；常有 EGFR、幾乎無 KRAS mutation</span></div>
             </div>
@@ -6337,7 +6341,7 @@
                 <thead>
                   <tr>
                     <th class="col-nowrap">類型</th>
-                    <th class="col-text">位置與特點</th>
+                    <th class="col-text" style="width: 25%">位置與特點</th>
                     <th class="col-text">組織學</th>
                     <th class="col-text">標記與基因</th>
                   </tr>
@@ -6345,26 +6349,62 @@
                 <tbody>
                   <tr>
                     <td class="col-nowrap">Adenocarcinoma<br>（50%）</td>
-                    <td>周邊；男女及不吸菸者皆最常見，與吸菸的關聯較弱</td>
-                    <td>腺體分化或 mucin（約 80% 含 mucin）；lepidic、acinar、papillary、micropapillary、solid</td>
-                    <td>多數 TTF-1 (+)、napsin A (+)；KRAS（約 30%）、EGFR（約 15%）、ALK、ROS1、MET、RET、BRAF</td>
+                    <td>
+                      <div class="cell-line">周邊</div>
+                      <div class="cell-line">男女及不吸菸者皆最常見</div>
+                      <div class="cell-line">與吸菸的關聯較弱</div>
+                    </td>
+                    <td>
+                      <div class="cell-line">腺體分化或 mucin（約 80% 含 mucin）</div>
+                      <div class="cell-line">型態：lepidic、acinar、papillary、micropapillary、solid</div>
+                    </td>
+                    <td>
+                      <div class="cell-line">標記：多數 TTF-1、napsin A (+)</div>
+                      <div class="cell-line">基因：KRAS（約 30%）、EGFR（約 15%）、ALK、ROS1、MET、RET、BRAF</div>
+                    </td>
                   </tr>
                   <tr>
                     <td class="col-nowrap">Squamous cell<br>carcinoma（20%）</td>
-                    <td>中央為主，周邊型增加中；可中央壞死形成空洞；男性，&gt; 90% 有長期吸菸史</td>
+                    <td>
+                      <div class="cell-line">中央為主，周邊型增加中</div>
+                      <div class="cell-line">可中央壞死形成空洞</div>
+                      <div class="cell-line">男性，&gt; 90% 有長期吸菸史</div>
+                    </td>
                     <td>Keratin pearls、intercellular bridges</td>
-                    <td>p40、p63 (+)；TP53、CDKN2A 失活；3p、9p、17p 缺失；FGFR1 amplification</td>
+                    <td>
+                      <div class="cell-line">標記：p40、p63 (+)</div>
+                      <div class="cell-line">基因：TP53、CDKN2A 失活</div>
+                      <div class="cell-line">3p、9p、17p 缺失</div>
+                      <div class="cell-line">FGFR1 amplification</div>
+                    </td>
                   </tr>
                   <tr>
                     <td class="col-nowrap">Small cell<br>carcinoma（15%）</td>
-                    <td>多為中央，亦可周邊；約 99% 與吸菸有關；最具侵襲性，早期廣泛轉移，無已知癌前病變</td>
-                    <td>小細胞、胞質少、salt-and-pepper chromatin、nuclear molding、大量 mitoses 與壞死、Azzopardi effect</td>
-                    <td>Synaptophysin、chromogranin、CD56 (+)；TP53、RB1 幾乎皆失活；3p 缺失；MYC family amplification</td>
+                    <td>
+                      <div class="cell-line">多為中央</div>
+                      <div class="cell-line">約 99% 與吸菸有關</div>
+                      <div class="cell-line">最具侵襲性，早期廣泛轉移</div>
+                      <div class="cell-line">無已知癌前病變</div>
+                    </td>
+                    <td>
+                      <div class="cell-line">小細胞、胞質少</div>
+                      <div class="cell-line">Salt-and-pepper chromatin、nuclear molding</div>
+                      <div class="cell-line">大量 mitoses 與壞死、Azzopardi effect</div>
+                    </td>
+                    <td>
+                      <div class="cell-line">標記：synaptophysin、chromogranin、CD56&nbsp;(+)</div>
+                      <div class="cell-line">基因：TP53、RB1 幾乎皆失活</div>
+                      <div class="cell-line">3p 缺失</div>
+                      <div class="cell-line">MYC family amplification</div>
+                    </td>
                   </tr>
                   <tr>
                     <td class="col-nowrap">Large cell<br>carcinoma（2%）</td>
                     <td>－</td>
-                    <td>未分化，排除性診斷；不同於 large cell neuroendocrine carcinoma</td>
+                    <td>
+                      <div class="cell-line">未分化，排除性診斷</div>
+                      <div class="cell-line">不同於 large cell neuroendocrine carcinoma</div>
+                    </td>
                     <td>－</td>
                   </tr>
                 </tbody>
@@ -6415,26 +6455,27 @@
           <span class="outline-marker">5.</span>
           <div class="outline-text">局部影響
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣道部分阻塞 → focal emphysema；完全阻塞 → atelectasis、肺炎、abscess</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣道部分阻塞 → focal emphysema</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">氣道完全阻塞 → atelectasis、肺炎、abscess</span></div>
               <div class="outline-item">
-                <span class="outline-marker outline-heading">b.</span>
+                <span class="outline-marker outline-heading">c.</span>
                 <div class="outline-text"><span class="outline-heading">SVC syndrome</span>：頭臂靜脈鬱血、水腫
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">多由右上葉腫瘤直接侵犯或壓迫造成</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">有呼吸道阻塞或腦水腫時須緊急處理；否則先取得組織診斷再治療</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">有呼吸道阻塞或腦水腫時須緊急處理</span></div>
                   </div>
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker outline-heading">c.</span>
+                <span class="outline-marker outline-heading">d.</span>
                 <div class="outline-text"><span class="outline-heading">Pancoast tumor</span>：肺尖腫瘤 → 尺神經分布疼痛 + Horner syndrome
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Horner syndrome：支配眼睛的交感神經受阻 → 瞳孔縮小、眼瞼下垂、半邊臉無汗</span></div>
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">神經侵犯：recurrent laryngeal nerve → 聲音沙啞；phrenic nerve → 橫膈麻痺</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">其他：食道 → 吞嚥困難；肋膜或心包膜 → 積液</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">神經侵犯：recurrent laryngeal nerve → 聲音沙啞；phrenic nerve → 橫膈麻痺</span></div>
+              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">其他：食道 → 吞嚥困難；肋膜或心包膜 → 積液</span></div>
             </div>
           </div>
         </div>
@@ -6664,28 +6705,28 @@
                   </tr>
                   <tr>
                     <td>比重<br>（約 1.012）</td>
-                    <td>較低</td>
-                    <td>較高</td>
+                    <td>&lt;</td>
+                    <td>&gt;</td>
                   </tr>
                   <tr>
                     <td>Protein<br>（約 2.5–3 g/dL）</td>
-                    <td>較低</td>
-                    <td>較高</td>
+                    <td>&lt;</td>
+                    <td>&gt;</td>
                   </tr>
                   <tr>
                     <td>積液/血清 LDH<br>（約 0.6）</td>
-                    <td>較低</td>
-                    <td>較高</td>
+                    <td>&lt;</td>
+                    <td>&gt;</td>
                   </tr>
                   <tr>
                     <td>Cholesterol<br>（約 45–60 mg/dL）</td>
-                    <td>較低</td>
-                    <td>較高</td>
+                    <td>&lt;</td>
+                    <td>&gt;</td>
                   </tr>
                   <tr>
                     <td>血清與積液 albumin 差<br>（約 1.2 g/dL）</td>
-                    <td>較大</td>
-                    <td>較小</td>
+                    <td>&gt;</td>
+                    <td>&lt;</td>
                   </tr>
                 </tbody>
               </table>
