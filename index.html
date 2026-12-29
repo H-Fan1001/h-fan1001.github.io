@@ -100,7 +100,7 @@
             bottom: -2px;
             width: 100%;
             height: 1px;
-            background-color: currentColor;
+            background-color: var(--accent);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.2s ease;
@@ -154,7 +154,7 @@
             background-color: #1F1F1F;
         }
 
-        /* 手機選單：左緣與內文對齊，子項目以欄位對齊表示層級 */
+        /* 手機選單：子項目以欄位對齊表示層級 */
         .mobile-menu-btn {
             min-width: 44px;
             min-height: 44px;
@@ -169,9 +169,7 @@
             border-top: 1px solid #2A2A2A;
         }
         .mobile-menu-inner {
-            width: 92%;
-            margin: 0 auto;
-            padding: 8px 0;
+            padding: 8px 24px;
         }
         .mobile-menu-link,
         .mobile-menu-label {
@@ -192,11 +190,12 @@
             border-bottom: 1px solid #2A2A2A;
         }
 
-        /* 章節頁上方的文字連結：可點範圍 44px，底線仍貼齊文字 */
+        /* 章節頁上方的文字連結：可點範圍 44px，負外距抵銷多出的高度，不影響版面位置 */
         .text-action {
             display: inline-flex;
             align-items: center;
             min-height: 44px;
+            margin: -12.5px 0;
         }
         .text-action > span {
             padding-bottom: 2px;
@@ -6315,7 +6314,7 @@ ${EMPTY_NOTE}
                     <li>
                         <a href="#textbook/${book.id}/${ch.id}"
                            onclick="closeDrawer({ restoreFocus: false })"
-                           class="flex items-baseline justify-between gap-4 py-3 text-[14px] text-[#111111] hover:text-[#8B261D] transition-colors">
+                           class="flex items-baseline justify-between gap-4 py-3 text-[14px] leading-normal text-[#111111] hover:text-[#8B261D] transition-colors">
                             <span class="flex items-baseline gap-3">
                                 <span class="text-[#555555] tabular-nums min-w-[22px]">${ch.num}</span>
                                 <span>${ch.title}</span>
@@ -6626,7 +6625,7 @@ ${EMPTY_NOTE}
             const container = document.getElementById("chapterContent");
             container.innerHTML = `
                 <div class="max-w-5xl">
-                    <div class="flex flex-wrap items-center gap-x-6 mb-5 text-xs tracking-[0.06em] text-[#555555]">
+                    <div class="flex flex-wrap items-center gap-6 mb-8 text-xs tracking-[0.06em] text-[#555555]">
                         <a href="#textbook" class="text-action hover:text-[#8B261D] transition-colors">
                             <span>← 返回教科書筆記</span>
                         </a>
