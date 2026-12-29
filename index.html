@@ -7,9 +7,7 @@
     <!-- 字體家族：思源宋體 (Noto Serif TC) 與思源黑體 (Noto Sans TC) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <style>
         /* Editorial Design 視覺系統變數 */
@@ -29,7 +27,7 @@
             --list-indent: var(--marker-offset);
         }
 
-        @media (max-width: 639px) {
+        @media (max-width: 767px) {
             :root {
                 --marker-w: 1.35em;
                 --marker-gap: 0.35em;
@@ -53,9 +51,26 @@
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
+        /* Tailwind 的 reset 載入順序在後，需較高優先權才能保留 1.8 行高 */
+        html body {
+            line-height: 1.8;
+        }
 
         body.drawer-locked {
             overflow: hidden;
+        }
+        /* 開啟目次時保留捲軸原本的寬度，避免頁面左右跳動 */
+        html.keep-scrollbar-gutter {
+            scrollbar-gutter: stable;
+        }
+
+        /* 全站統一的鍵盤焦點框 */
+        :focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .site-header :focus-visible {
+            outline-color: var(--bg-paper);
         }
 
         .font-serif-tc {
@@ -85,7 +100,7 @@
             bottom: -2px;
             width: 100%;
             height: 1px;
-            background-color: var(--accent);
+            background-color: currentColor;
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.2s ease;
@@ -137,6 +152,59 @@
         }
         .dropdown-item:hover {
             background-color: #1F1F1F;
+        }
+
+        /* 手機選單：左緣與內文對齊，子項目以欄位對齊表示層級 */
+        .mobile-menu-btn {
+            min-width: 44px;
+            min-height: 44px;
+            text-align: right;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+        }
+        .mobile-menu {
+            max-height: calc(100vh - 65px);
+            max-height: calc(100dvh - 65px);
+            overflow-y: auto;
+            border-top: 1px solid #2A2A2A;
+        }
+        .mobile-menu-inner {
+            width: 92%;
+            margin: 0 auto;
+            padding: 8px 0;
+        }
+        .mobile-menu-link,
+        .mobile-menu-label {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+        }
+        .mobile-menu-label {
+            color: var(--rule-line);
+        }
+        .mobile-menu-group {
+            display: grid;
+            grid-template-columns: 7em 1fr;
+            align-items: start;
+            border-top: 1px solid #2A2A2A;
+            border-bottom: 1px solid #2A2A2A;
+        }
+
+        /* 章節頁上方的文字連結：可點範圍 44px，底線仍貼齊文字 */
+        .text-action {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+        .text-action > span {
+            padding-bottom: 2px;
+            border-bottom: 1px solid var(--rule-line);
+            transition: border-color 0.15s ease;
+        }
+        .text-action:hover > span {
+            border-bottom-color: var(--accent);
         }
 
         /* 視圖切換控制與首頁垂直置中 */
@@ -205,7 +273,7 @@
             line-height: 1.8;
             color: #1A1A1A;
         }
-        :where(.article-body) p {
+        .article-body p:not([class]) {
             margin-bottom: 1em;
         }
         .article-body h2 {
@@ -239,7 +307,7 @@
             }
         }
 
-        /* 羅馬數字標題可收合區塊（無 + 號、右下角收起按鈕、平滑動畫） */
+        /* 羅馬數字標題可收合區塊（標題無額外提示、右下角收起按鈕、平滑動畫） */
         .chapter-section {
             border-bottom: 1px solid var(--rule-line);
         }
@@ -269,10 +337,6 @@
         .section-toggle:hover {
             color: var(--accent);
         }
-        .section-toggle:focus-visible {
-            outline: 1px solid var(--accent);
-            outline-offset: 2px;
-        }
         .chapter-section.is-open .section-toggle {
             border-bottom: 1px solid var(--rule-line);
         }
@@ -284,6 +348,7 @@
             display: none;
         }
         .section-body {
+            max-width: 64rem;
             padding: 1em 0 1.25em;
             contain: layout style;
         }
@@ -313,10 +378,6 @@
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
-        .section-collapse-btn:focus-visible {
-            outline: 1px solid var(--accent);
-            outline-offset: 2px;
-        }
 
         /* 自訂階層清單：子層標號精準切齊父層文字起點，統一垂直節奏 0.4em */
         .outline-list {
@@ -330,6 +391,12 @@
         .outline-list-root {
             padding-left: 0;
             margin-top: 0;
+        }
+        /* 窄螢幕：子清單退回父層標號下方，每層只縮排 0.9em，深層筆記才有足夠寬度 */
+        @media (max-width: 767px) {
+            .outline-text > .outline-list {
+                margin-left: calc(-1 * var(--marker-offset));
+            }
         }
         /* 階層字重：僅含子層或大括號群組的根層級標題啟用 500 字重與深墨色，單行項目維持 400 */
         .outline-list-root > .outline-item:has(.outline-list, .brace-group) > .outline-marker,
@@ -358,13 +425,11 @@
             line-height: 1.8;
             margin-bottom: 0.4em;
         }
+        /* 標號對齊標題文字的基線，大括號換行與否都不會錯位 */
         .outline-item-center {
-            align-items: center;
+            align-items: baseline;
         }
         @media (max-width: 767px) {
-            .outline-item-center {
-                align-items: flex-start;
-            }
             :where(.outline-item-center) > .outline-text {
                 row-gap: 0.25em;
             }
@@ -486,8 +551,22 @@
         .article-body .table-title + .table-wrap {
             margin-top: 0;
         }
-        .article-body .table-wrap:last-child {
-            margin-bottom: 0;
+        /* 補足父層項目的 0.4em 間距，讓表格下方固定為 1em */
+        .article-body .outline-list .table-wrap:last-child {
+            margin-bottom: 0.6em;
+        }
+        /* 表格超出欄寬時才顯示的滑動提示（由 initTableHints 判斷） */
+        .table-hint {
+            margin-top: 0.6em;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+        }
+        .table-hint[hidden] {
+            display: none;
+        }
+        .article-body .table-hint:not([hidden]) + .table-wrap {
+            margin-top: 0;
         }
         .article-body table {
             width: 100%;
@@ -536,12 +615,25 @@
         .article-body .col-wide {
             min-width: 14em;
         }
+        /* 手機：表格退回標號左緣並取消最小欄寬，讓整張表格盡量完整顯示 */
+        @media (max-width: 767px) {
+            .article-body .outline-text > .table-wrap,
+            .article-body .outline-text > .table-hint {
+                margin-left: calc(-1 * var(--marker-offset));
+                width: calc(100% + var(--marker-offset));
+            }
+            .article-body .col-wide {
+                min-width: 0;
+            }
+        }
     </style>
+    <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
+    <link href="tailwind.css" rel="stylesheet">
 </head>
 <body>
 
     <!-- 頂部深墨黑橫幅導覽列 -->
-    <header class="sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
+    <header class="site-header sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
         <div class="w-[92%] max-w-[1440px] mx-auto h-16 flex items-center justify-between">
             <!-- 左側：首頁 -->
             <a href="#home" class="font-serif-tc text-lg md:text-xl font-bold tracking-[0.12em] text-[#F9F8F6] hover:opacity-80 transition-opacity">
@@ -565,22 +657,24 @@
             </nav>
 
             <!-- 手機版選單按鈕 -->
-            <button id="mobileMenuBtn" type="button" aria-label="切換選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden text-xs tracking-[0.1em] text-[#F9F8F6] border border-[#555555] px-3 py-1.5">
+            <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="mobile-menu-btn md:hidden text-[#F9F8F6]">
                 選單
             </button>
         </div>
 
         <!-- 手機版展開選單 -->
-        <nav id="mobileMenu" aria-label="手機版導覽" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
-            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
-            <div class="py-3 border-b border-[#2A2A2A]">
-                <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
-                <div class="pl-4 flex flex-col gap-2 border-l border-[#555555]">
-                    <a href="#literature" class="text-sm text-[#F9F8F6] py-1">文獻閱讀</a>
-                    <a href="#textbook" class="text-sm text-[#F9F8F6] py-1">教科書筆記</a>
+        <nav id="mobileMenu" aria-label="手機版導覽" class="mobile-menu hidden md:hidden bg-[#111111] text-[#F9F8F6]">
+            <div class="mobile-menu-inner">
+                <a href="#about" class="mobile-menu-link">關於我們</a>
+                <div class="mobile-menu-group">
+                    <span class="mobile-menu-label">讀書紀錄</span>
+                    <div>
+                        <a href="#literature" class="mobile-menu-link">文獻閱讀</a>
+                        <a href="#textbook" class="mobile-menu-link">教科書筆記</a>
+                    </div>
                 </div>
+                <a href="#essays" class="mobile-menu-link">生活隨筆</a>
             </div>
-            <a href="#essays" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6]">生活隨筆</a>
         </nav>
     </header>
 
@@ -589,7 +683,8 @@
 
         <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
         <section id="view-home" class="page-view">
-            <span class="font-serif-tc text-4xl sm:text-5xl leading-none pl-[0.1em] text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
+            <h1 class="sr-only">首頁</h1>
+            <span role="img" class="font-serif-tc text-4xl sm:text-5xl leading-none pl-[0.1em] text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
                 :)
             </span>
         </section>
@@ -599,6 +694,7 @@
             <header class="pb-6 border-b border-[#D8D6D0]">
                 <h1 class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]">關於我們</h1>
             </header>
+            <p class="text-sm text-[#555555] pt-6">尚無內容</p>
         </section>
 
         <!-- 3. 列表視圖（共用：#literature、#textbook、#essays） -->
@@ -618,19 +714,19 @@
 
     <!-- 右拉式目次視窗 (Drawer) -->
     <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
-    <aside id="tocDrawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerBookTitle" aria-hidden="true" inert>
+    <div id="tocDrawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerBookTitle" aria-hidden="true" inert>
         <div class="flex items-start justify-between border-b border-[#D8D6D0] pb-4 mb-6">
             <div>
                 <div id="drawerBookTitle" class="font-serif-italic text-lg text-[#111111] leading-snug"></div>
                 <div id="drawerBookMeta" class="text-xs text-[#555555] mt-1"></div>
             </div>
-            <button id="drawerCloseBtn" type="button" onclick="closeDrawer()" aria-label="關閉目次" class="text-2xl leading-none text-[#555555] hover:text-[#8B261D] pl-4 transition-colors">
+            <button id="drawerCloseBtn" type="button" onclick="closeDrawer()" aria-label="關閉目次" class="shrink-0 w-11 h-11 -mt-2 -mr-3 text-2xl leading-none text-[#555555] hover:text-[#8B261D] transition-colors">
                 ×
             </button>
         </div>
         <div class="text-xs tracking-[0.12em] text-[#555555] mb-3">目次 / TABLE OF CONTENTS</div>
         <ul id="drawerTocList" class="divide-y divide-[#E5E3DD]"></ul>
-    </aside>
+    </div>
 
     <script>
         const EMPTY_NOTE = `<p class="text-sm text-[#555555]">尚無筆記內容</p>`;
@@ -6158,6 +6254,7 @@ ${EMPTY_NOTE}
         const tocDrawer = document.getElementById("tocDrawer");
         const readingDropdownWrapper = document.getElementById("readingDropdownWrapper");
         const readingMenuBtn = document.getElementById("readingMenuBtn");
+        const readingDropdown = document.getElementById("readingDropdown");
         const drawerCloseBtn = document.getElementById("drawerCloseBtn");
         let lastDrawerTrigger = null;
         let readingOpenedByHover = false;
@@ -6172,6 +6269,7 @@ ${EMPTY_NOTE}
         function setMobileMenuOpen(isOpen) {
             mobileMenu.classList.toggle("hidden", !isOpen);
             mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+            mobileMenuBtn.textContent = isOpen ? "關閉" : "選單";
         }
 
         function showView(viewKey) {
@@ -6233,6 +6331,8 @@ ${EMPTY_NOTE}
             tocDrawer.setAttribute("aria-hidden", "false");
             drawerOverlay.classList.add("is-open");
             tocDrawer.classList.add("is-open");
+            const hasScrollbar = window.innerWidth > document.documentElement.clientWidth;
+            document.documentElement.classList.toggle("keep-scrollbar-gutter", hasScrollbar);
             document.body.classList.add("drawer-locked");
             drawerCloseBtn.focus({ preventScroll: true });
         }
@@ -6255,6 +6355,7 @@ ${EMPTY_NOTE}
             tocDrawer.setAttribute("aria-hidden", "true");
             tocDrawer.inert = true;
             document.body.classList.remove("drawer-locked");
+            document.documentElement.classList.remove("keep-scrollbar-gutter");
         }
 
         function renderList(categoryKey) {
@@ -6488,6 +6589,32 @@ ${EMPTY_NOTE}
             });
         }
 
+        /* 表格比欄位寬時顯示滑動提示，並讓鍵盤也能捲動；小節展開或視窗改變大小時重新判斷 */
+        const tableObserver = new ResizeObserver(entries => {
+            entries.forEach(({ target: wrap }) => {
+                if (!wrap.clientWidth) return;
+                const isScrollable = wrap.scrollWidth > wrap.clientWidth + 1;
+                wrap.previousElementSibling.hidden = !isScrollable;
+                if (isScrollable) {
+                    wrap.tabIndex = 0;
+                } else {
+                    wrap.removeAttribute("tabindex");
+                }
+            });
+        });
+
+        function initTableHints(articleBody) {
+            tableObserver.disconnect();
+            articleBody.querySelectorAll(".table-wrap").forEach(wrap => {
+                const hint = document.createElement("div");
+                hint.className = "table-hint";
+                hint.textContent = "左右滑動可看完整表格 →";
+                hint.hidden = true;
+                wrap.before(hint);
+                tableObserver.observe(wrap);
+            });
+        }
+
         function renderChapter(bookId, chapterId) {
             const book = DATA.textbook.items.find(item => item.id === bookId);
             const chapter = book?.chapters?.find(ch => ch.id === chapterId);
@@ -6498,15 +6625,15 @@ ${EMPTY_NOTE}
             document.title = `${chapter.num} ${chapter.title} | ${book.title}`;
             const container = document.getElementById("chapterContent");
             container.innerHTML = `
-                <div class="max-w-5xl">
-                    <div class="flex flex-wrap items-center gap-6 mb-8 text-xs tracking-[0.06em] text-[#555555]">
-                        <a href="#textbook" class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
-                            ← 返回教科書筆記
+                <div>
+                    <div class="flex flex-wrap items-center gap-x-6 mb-5 text-xs tracking-[0.06em] text-[#555555]">
+                        <a href="#textbook" class="text-action hover:text-[#8B261D] transition-colors">
+                            <span>← 返回教科書筆記</span>
                         </a>
                         <button type="button"
                                 onclick="openBookDrawer('${book.id}')"
-                                class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
-                            開啟目次
+                                class="text-action hover:text-[#8B261D] transition-colors">
+                            <span>開啟目次</span>
                         </button>
                     </div>
                     <header class="pb-6 border-b border-[#D8D6D0] mb-8">
@@ -6521,7 +6648,9 @@ ${EMPTY_NOTE}
                 </div>
             `;
 
-            initCollapsibleSections(container.querySelector(".article-body"));
+            const articleBody = container.querySelector(".article-body");
+            initCollapsibleSections(articleBody);
+            initTableHints(articleBody);
             return true;
         }
 
@@ -6563,6 +6692,25 @@ ${EMPTY_NOTE}
             setMobileMenuOpen(isHidden);
         });
 
+        /* 點目前頁面的連結不會觸發 hashchange，所以由連結本身關閉選單 */
+        mobileMenu.addEventListener("click", (e) => {
+            if (!e.target.closest("a")) return;
+            mobileMenuBtn.focus({ preventScroll: true });
+            setMobileMenuOpen(false);
+        });
+
+        readingDropdown.addEventListener("click", (e) => {
+            if (!e.target.closest("a")) return;
+            readingMenuBtn.focus({ preventScroll: true });
+            setReadingMenuOpen(false);
+        });
+
+        readingDropdownWrapper.addEventListener("focusout", (e) => {
+            if (e.relatedTarget && !readingDropdownWrapper.contains(e.relatedTarget)) {
+                setReadingMenuOpen(false);
+            }
+        });
+
         readingMenuBtn.addEventListener("click", () => {
             if (readingOpenedByHover) {
                 readingOpenedByHover = false;
@@ -6588,6 +6736,9 @@ ${EMPTY_NOTE}
         document.addEventListener("click", (e) => {
             if (!readingDropdownWrapper.contains(e.target)) {
                 setReadingMenuOpen(false);
+            }
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                setMobileMenuOpen(false);
             }
         });
 
@@ -6620,6 +6771,7 @@ ${EMPTY_NOTE}
                     setReadingMenuOpen(false);
                     if (shouldRestore) readingMenuBtn.focus();
                 }
+                if (mobileMenu.contains(document.activeElement)) mobileMenuBtn.focus();
                 setMobileMenuOpen(false);
             }
         });

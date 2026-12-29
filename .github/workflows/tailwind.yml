@@ -1,0 +1,37 @@
+name: 更新 tailwind.css
+
+# index.html 用到新的 Tailwind class 時，自動重新產生 tailwind.css
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: tailwind
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 產生 tailwind.css
+        run: |
+          printf '@tailwind base;@tailwind components;@tailwind utilities;' > "$RUNNER_TEMP/in.css"
+          npx --yes tailwindcss@3.4.17 -i "$RUNNER_TEMP/in.css" -o tailwind.css --content index.html --minify
+      - name: 有變更時提交並重新發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add tailwind.css
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動更新 tailwind.css"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
+          # 由 workflow 推送的 commit 不會觸發 GitHub Pages，需另外要求發布
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
