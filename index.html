@@ -350,7 +350,6 @@
             display: none;
         }
         .section-body {
-            max-width: 64rem;
             padding: 1em 0 1.25em;
             contain: layout style;
         }
@@ -6626,7 +6625,7 @@ ${EMPTY_NOTE}
             document.title = `${chapter.num} ${chapter.title} | ${book.title}`;
             const container = document.getElementById("chapterContent");
             container.innerHTML = `
-                <div>
+                <div class="max-w-5xl">
                     <div class="flex flex-wrap items-center gap-x-6 mb-5 text-xs tracking-[0.06em] text-[#555555]">
                         <a href="#textbook" class="text-action hover:text-[#8B261D] transition-colors">
                             <span>← 返回教科書筆記</span>
