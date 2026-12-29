@@ -189,6 +189,7 @@
         .mobile-menu-group {
             display: grid;
             grid-template-columns: 7em 1fr;
+            align-items: start;
             border-top: 1px solid #2A2A2A;
             border-bottom: 1px solid #2A2A2A;
         }
@@ -637,8 +638,8 @@
         }
         /* 手機：表格退回標號左緣並取消最小欄寬，讓整張表格盡量完整顯示 */
         @media (max-width: 767px) {
-            .outline-text > .table-wrap,
-            .outline-text > .table-hint {
+            .article-body .outline-text > .table-wrap,
+            .article-body .outline-text > .table-hint {
                 margin-left: calc(-1 * var(--marker-offset));
                 width: calc(100% + var(--marker-offset));
             }
