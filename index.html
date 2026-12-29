@@ -49,19 +49,19 @@
             font-family: var(--font-sans);
             line-height: 1.8;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
         /* Tailwind 的 reset 載入順序在後，需較高優先權才能保留 1.8 行高 */
         html body {
             line-height: 1.8;
         }
 
-        body.drawer-locked {
-            overflow: hidden;
+        /* 捲軸固定顯示：長短頁面切換或開關目次時，畫面寬度不變，不會左右跳動 */
+        html {
+            overflow-x: hidden;
+            overflow-y: scroll;
         }
-        /* 開啟目次時保留捲軸原本的寬度，避免頁面左右跳動 */
-        html.keep-scrollbar-gutter {
-            scrollbar-gutter: stable;
+        html.drawer-locked {
+            overflow: hidden;
         }
 
         /* 全站統一的鍵盤焦點框 */
@@ -260,6 +260,8 @@
             display: flex;
             flex-direction: column;
             overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
         }
         .drawer-panel.is-open {
             transform: translateX(0);
@@ -6331,9 +6333,9 @@ ${EMPTY_NOTE}
             tocDrawer.setAttribute("aria-hidden", "false");
             drawerOverlay.classList.add("is-open");
             tocDrawer.classList.add("is-open");
+            /* 捲軸占寬度時不能隱藏它，否則畫面會跳動；背景捲動改由 wheel 事件擋下 */
             const hasScrollbar = window.innerWidth > document.documentElement.clientWidth;
-            document.documentElement.classList.toggle("keep-scrollbar-gutter", hasScrollbar);
-            document.body.classList.add("drawer-locked");
+            document.documentElement.classList.toggle("drawer-locked", !hasScrollbar);
             drawerCloseBtn.focus({ preventScroll: true });
         }
 
@@ -6354,8 +6356,7 @@ ${EMPTY_NOTE}
             tocDrawer.classList.remove("is-open");
             tocDrawer.setAttribute("aria-hidden", "true");
             tocDrawer.inert = true;
-            document.body.classList.remove("drawer-locked");
-            document.documentElement.classList.remove("keep-scrollbar-gutter");
+            document.documentElement.classList.remove("drawer-locked");
         }
 
         function renderList(categoryKey) {
@@ -6741,6 +6742,14 @@ ${EMPTY_NOTE}
                 setMobileMenuOpen(false);
             }
         });
+
+        /* 目次開啟時，滑鼠滾輪不捲動後方頁面 */
+        drawerOverlay.addEventListener("wheel", (e) => {
+            if (!e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+        tocDrawer.addEventListener("wheel", (e) => {
+            if (!e.ctrlKey && tocDrawer.scrollHeight <= tocDrawer.clientHeight) e.preventDefault();
+        }, { passive: false });
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Tab" && tocDrawer.classList.contains("is-open")) {
