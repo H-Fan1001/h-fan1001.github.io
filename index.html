@@ -7,7 +7,9 @@
     <!-- 字體家族：思源宋體 (Noto Serif TC) 與思源黑體 (Noto Sans TC) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         /* Editorial Design 視覺系統變數 */
@@ -27,7 +29,7 @@
             --list-indent: var(--marker-offset);
         }
 
-        @media (max-width: 767px) {
+        @media (max-width: 639px) {
             :root {
                 --marker-w: 1.35em;
                 --marker-gap: 0.35em;
@@ -49,28 +51,11 @@
             font-family: var(--font-sans);
             line-height: 1.8;
             -webkit-font-smoothing: antialiased;
-        }
-        /* Tailwind 的 reset 載入順序在後，需較高優先權才能保留 1.8 行高 */
-        html body {
-            line-height: 1.8;
-        }
-
-        /* 捲軸固定顯示：長短頁面切換或開關目次時，畫面寬度不變，不會左右跳動 */
-        html {
             overflow-x: hidden;
-            overflow-y: scroll;
-        }
-        html.drawer-locked {
-            overflow: hidden;
         }
 
-        /* 全站統一的鍵盤焦點框 */
-        :focus-visible {
-            outline: 1px solid var(--accent);
-            outline-offset: 2px;
-        }
-        .site-header :focus-visible {
-            outline-color: var(--bg-paper);
+        body.drawer-locked {
+            overflow: hidden;
         }
 
         .font-serif-tc {
@@ -100,7 +85,7 @@
             bottom: -2px;
             width: 100%;
             height: 1px;
-            background-color: currentColor;
+            background-color: var(--accent);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.2s ease;
@@ -152,59 +137,6 @@
         }
         .dropdown-item:hover {
             background-color: #1F1F1F;
-        }
-
-        /* 手機選單：左緣與內文對齊，子項目以欄位對齊表示層級 */
-        .mobile-menu-btn {
-            min-width: 44px;
-            min-height: 44px;
-            text-align: right;
-            font-size: 14px;
-            letter-spacing: 0.1em;
-        }
-        .mobile-menu {
-            max-height: calc(100vh - 65px);
-            max-height: calc(100dvh - 65px);
-            overflow-y: auto;
-            border-top: 1px solid #2A2A2A;
-        }
-        .mobile-menu-inner {
-            width: 92%;
-            margin: 0 auto;
-            padding: 8px 0;
-        }
-        .mobile-menu-link,
-        .mobile-menu-label {
-            display: flex;
-            align-items: center;
-            min-height: 44px;
-            font-size: 14px;
-            letter-spacing: 0.06em;
-        }
-        .mobile-menu-label {
-            color: var(--rule-line);
-        }
-        .mobile-menu-group {
-            display: grid;
-            grid-template-columns: 7em 1fr;
-            align-items: start;
-            border-top: 1px solid #2A2A2A;
-            border-bottom: 1px solid #2A2A2A;
-        }
-
-        /* 章節頁上方的文字連結：可點範圍 44px，底線仍貼齊文字 */
-        .text-action {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-        }
-        .text-action > span {
-            padding-bottom: 2px;
-            border-bottom: 1px solid var(--rule-line);
-            transition: border-color 0.15s ease;
-        }
-        .text-action:hover > span {
-            border-bottom-color: var(--accent);
         }
 
         /* 視圖切換控制與首頁垂直置中 */
@@ -260,8 +192,6 @@
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            overscroll-behavior: contain;
-            scrollbar-width: thin;
         }
         .drawer-panel.is-open {
             transform: translateX(0);
@@ -275,7 +205,7 @@
             line-height: 1.8;
             color: #1A1A1A;
         }
-        .article-body p:not([class]) {
+        :where(.article-body) p {
             margin-bottom: 1em;
         }
         .article-body h2 {
@@ -309,7 +239,7 @@
             }
         }
 
-        /* 羅馬數字標題可收合區塊（標題無額外提示、右下角收起按鈕、平滑動畫） */
+        /* 羅馬數字標題可收合區塊（無 + 號、右下角收起按鈕、平滑動畫） */
         .chapter-section {
             border-bottom: 1px solid var(--rule-line);
         }
@@ -338,6 +268,10 @@
         }
         .section-toggle:hover {
             color: var(--accent);
+        }
+        .section-toggle:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
         }
         .chapter-section.is-open .section-toggle {
             border-bottom: 1px solid var(--rule-line);
@@ -379,6 +313,10 @@
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
+        .section-collapse-btn:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
+        }
 
         /* 自訂階層清單：子層標號精準切齊父層文字起點，統一垂直節奏 0.4em */
         .outline-list {
@@ -392,12 +330,6 @@
         .outline-list-root {
             padding-left: 0;
             margin-top: 0;
-        }
-        /* 窄螢幕：子清單退回父層標號下方，每層只縮排 0.9em，深層筆記才有足夠寬度 */
-        @media (max-width: 767px) {
-            .outline-text > .outline-list {
-                margin-left: calc(-1 * var(--marker-offset));
-            }
         }
         /* 階層字重：僅含子層或大括號群組的根層級標題啟用 500 字重與深墨色，單行項目維持 400 */
         .outline-list-root > .outline-item:has(.outline-list, .brace-group) > .outline-marker,
@@ -426,11 +358,13 @@
             line-height: 1.8;
             margin-bottom: 0.4em;
         }
-        /* 標號對齊標題文字的基線，大括號換行與否都不會錯位 */
         .outline-item-center {
-            align-items: baseline;
+            align-items: center;
         }
         @media (max-width: 767px) {
+            .outline-item-center {
+                align-items: flex-start;
+            }
             :where(.outline-item-center) > .outline-text {
                 row-gap: 0.25em;
             }
@@ -523,118 +457,13 @@
             display: block;
             width: 100%;
             height: 8px;
-        }/* 共用極簡學術表格（無垂直線、首尾欄外緣切齊、支援手機橫向捲動） */
-        .article-body .table-title {
-            font-family: var(--font-serif);
-            font-size: 1.0625rem;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink-primary);
-            margin: 24px 0 0.5em;
-        }
-        .article-body .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            margin: 24px 0;
-        }
-        @media (min-width: 768px) {
-            .article-body .table-title {
-                font-size: 1.125rem;
-                margin-top: 28px;
-            }
-            .article-body .table-wrap {
-                margin: 28px 0;
-            }
-        }
-        .article-body .outline-list .table-wrap {
-            margin: 0.6em 0 1em;
-        }
-        .article-body .table-title + .table-wrap {
-            margin-top: 0;
-        }
-        /* 補足父層項目的 0.4em 間距，讓表格下方固定為 1em */
-        .article-body .outline-list .table-wrap:last-child {
-            margin-bottom: 0.6em;
-        }
-        /* 表格超出欄寬時才顯示的滑動提示（由 initTableHints 判斷） */
-        .table-hint {
-            margin-top: 0.6em;
-            font-size: 12px;
-            letter-spacing: 0.06em;
-            color: var(--ink-secondary);
-        }
-        .table-hint[hidden] {
-            display: none;
-        }
-        .article-body .table-hint:not([hidden]) + .table-wrap {
-            margin-top: 0;
-        }
-        .article-body table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: var(--font-sans);
-            font-size: 15px;
-            font-weight: 400;
-            line-height: 1.65;
-            color: #1A1A1A;
-            font-variant-numeric: tabular-nums;
-        }
-        .article-body th,
-        .article-body td {
-            padding: 11px 9px;
-            text-align: left;
-            vertical-align: top;
-        }
-        .article-body th:first-child,
-        .article-body td:first-child {
-            padding-left: 0;
-        }
-        .article-body th:last-child,
-        .article-body td:last-child {
-            padding-right: 0;
-        }
-        .article-body th {
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            color: var(--ink-primary);
-            border-bottom: 1px solid var(--ink-secondary);
-        }
-        .article-body td {
-            border-bottom: 1px solid var(--guide-line);
-        }
-        .article-body tbody tr:last-child td {
-            border-bottom-color: var(--rule-line);
-        }
-        .article-body .col-nowrap {
-            white-space: nowrap;
-        }
-        .article-body .col-num {
-            text-align: right;
-            white-space: nowrap;
-        }
-        .article-body .col-wide {
-            min-width: 14em;
-        }
-        /* 手機：表格退回標號左緣並取消最小欄寬，讓整張表格盡量完整顯示 */
-        @media (max-width: 767px) {
-            .article-body .outline-text > .table-wrap,
-            .article-body .outline-text > .table-hint {
-                margin-left: calc(-1 * var(--marker-offset));
-                width: calc(100% + var(--marker-offset));
-            }
-            .article-body .col-wide {
-                min-width: 0;
-            }
         }
     </style>
-    <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
-    <link href="tailwind.css" rel="stylesheet">
 </head>
 <body>
 
     <!-- 頂部深墨黑橫幅導覽列 -->
-    <header class="site-header sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
+    <header class="sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
         <div class="w-[92%] max-w-[1440px] mx-auto h-16 flex items-center justify-between">
             <!-- 左側：首頁 -->
             <a href="#home" class="font-serif-tc text-lg md:text-xl font-bold tracking-[0.12em] text-[#F9F8F6] hover:opacity-80 transition-opacity">
@@ -658,24 +487,22 @@
             </nav>
 
             <!-- 手機版選單按鈕 -->
-            <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="mobile-menu-btn md:hidden text-[#F9F8F6]">
+            <button id="mobileMenuBtn" type="button" aria-label="切換選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden text-xs tracking-[0.1em] text-[#F9F8F6] border border-[#555555] px-3 py-1.5">
                 選單
             </button>
         </div>
 
         <!-- 手機版展開選單 -->
-        <nav id="mobileMenu" aria-label="手機版導覽" class="mobile-menu hidden md:hidden bg-[#111111] text-[#F9F8F6]">
-            <div class="mobile-menu-inner">
-                <a href="#about" class="mobile-menu-link">關於我們</a>
-                <div class="mobile-menu-group">
-                    <span class="mobile-menu-label">讀書紀錄</span>
-                    <div>
-                        <a href="#literature" class="mobile-menu-link">文獻閱讀</a>
-                        <a href="#textbook" class="mobile-menu-link">教科書筆記</a>
-                    </div>
+        <nav id="mobileMenu" aria-label="手機版導覽" class="hidden md:hidden bg-[#111111] border-t border-[#2A2A2A] px-6 py-4">
+            <a href="#about" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6] border-b border-[#2A2A2A]">關於我們</a>
+            <div class="py-3 border-b border-[#2A2A2A]">
+                <span class="block text-sm tracking-[0.06em] text-[#D8D6D0] mb-2">讀書紀錄</span>
+                <div class="pl-4 flex flex-col gap-2 border-l border-[#555555]">
+                    <a href="#literature" class="text-sm text-[#F9F8F6] py-1">文獻閱讀</a>
+                    <a href="#textbook" class="text-sm text-[#F9F8F6] py-1">教科書筆記</a>
                 </div>
-                <a href="#essays" class="mobile-menu-link">生活隨筆</a>
             </div>
+            <a href="#essays" class="block py-3 text-sm tracking-[0.06em] text-[#F9F8F6]">生活隨筆</a>
         </nav>
     </header>
 
@@ -684,8 +511,7 @@
 
         <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
         <section id="view-home" class="page-view">
-            <h1 class="sr-only">首頁</h1>
-            <span role="img" class="font-serif-tc text-4xl sm:text-5xl leading-none pl-[0.1em] text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
+            <span class="font-serif-tc text-4xl sm:text-5xl leading-none pl-[0.1em] text-[#111111] tracking-[0.1em] select-none" aria-label="微笑符號">
                 :)
             </span>
         </section>
@@ -695,7 +521,6 @@
             <header class="pb-6 border-b border-[#D8D6D0]">
                 <h1 class="font-serif-tc text-3xl md:text-4xl font-bold text-[#111111]">關於我們</h1>
             </header>
-            <p class="text-sm text-[#555555] pt-6">尚無內容</p>
         </section>
 
         <!-- 3. 列表視圖（共用：#literature、#textbook、#essays） -->
@@ -715,19 +540,19 @@
 
     <!-- 右拉式目次視窗 (Drawer) -->
     <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
-    <div id="tocDrawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerBookTitle" aria-hidden="true" inert>
+    <aside id="tocDrawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerBookTitle" aria-hidden="true" inert>
         <div class="flex items-start justify-between border-b border-[#D8D6D0] pb-4 mb-6">
             <div>
                 <div id="drawerBookTitle" class="font-serif-italic text-lg text-[#111111] leading-snug"></div>
                 <div id="drawerBookMeta" class="text-xs text-[#555555] mt-1"></div>
             </div>
-            <button id="drawerCloseBtn" type="button" onclick="closeDrawer()" aria-label="關閉目次" class="shrink-0 w-11 h-11 -mt-2 -mr-3 text-2xl leading-none text-[#555555] hover:text-[#8B261D] transition-colors">
+            <button id="drawerCloseBtn" type="button" onclick="closeDrawer()" aria-label="關閉目次" class="text-2xl leading-none text-[#555555] hover:text-[#8B261D] pl-4 transition-colors">
                 ×
             </button>
         </div>
         <div class="text-xs tracking-[0.12em] text-[#555555] mb-3">目次 / TABLE OF CONTENTS</div>
         <ul id="drawerTocList" class="divide-y divide-[#E5E3DD]"></ul>
-    </div>
+    </aside>
 
     <script>
         const EMPTY_NOTE = `<p class="text-sm text-[#555555]">尚無筆記內容</p>`;
@@ -778,7 +603,7 @@
     <span class="outline-marker">A.</span>
     <div class="outline-text">組成與功能
       <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">組成：成對 lungs + branching airways</span></div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">構造組成：成對 lungs + branching airways</span></div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
           <div class="outline-text">主要功能
@@ -805,7 +630,7 @@
                 </div>
               </div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">免疫防禦</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">酸鹼平衡：調節 CO₂ 排出參與血液 pH 調控</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">酸鹼平衡：藉調節 CO₂ 排出參與血液 pH 調控</span></div>
             </div>
           </div>
         </div>
@@ -826,7 +651,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Nasal cavities：表面 ectoderm</span></div>
                     <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Paranasal sinuses：鼻腔黏膜向周圍骨骼延伸形成</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Nasopharynx 與 oropharynx：主要上皮源自 foregut endoderm</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Nasopharynx / oropharynx：主要上皮源自 foregut endoderm</span></div>
                     <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Oral cavity anterior region：主要上皮源自 ectoderm</span></div>
                   </div>
                 </div>
@@ -838,10 +663,10 @@
                     <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">第 4–5 週：frontonasal prominence 表面 ectoderm 增厚形成 bilateral nasal placodes</span></div>
                     <div class="outline-item">
                       <span class="outline-marker">2.</span>
-                      <div class="outline-text">第 5 週：bilateral nasal placodes 向內凹陷形成 bilateral nasal pits，每個周圍的間葉組織隆起，各自形成：
+                      <div class="outline-text">第 5 週：nasal placodes 向內凹陷形成 nasal pits，周圍形成：
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Medial nasal prominence（左右各一）</span></div>
-                          <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Lateral nasal prominence（左右各一）</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Medial nasal prominences</span></div>
+                          <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Lateral nasal prominences</span></div>
                         </div>
                       </div>
                     </div>
@@ -3561,7 +3386,7 @@
                             {
                                 num: "15", id: "ch-15", title: "The Lung",
                                 content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">撰寫中｜最後更新：2026.12.28</p>
+<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">撰寫中｜最後更新：2026.12.25</p>
 
 <h2>I. Overview</h2>
 <div class="outline-list-root">
@@ -3895,7 +3720,7 @@
 
 <h2>IV. Pulmonary Edema</h2>
 <div class="outline-list-root">
-  <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：液體積聚於間質／肺泡</span></div>
+  <div class="outline-item"><span class="outline-marker">A.</span><span class="outline-text">定義：液體積聚於間質/肺泡</span></div>
   <div class="outline-item"><span class="outline-marker">B.</span><span class="outline-text">外觀：重且濕</span></div>
   <div class="outline-item">
     <span class="outline-marker">C.</span>
@@ -3960,7 +3785,7 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker outline-heading">2.</span>
-          <div class="outline-text"><span class="outline-heading">肺泡壁／微血管損傷性肺水腫</span>｜非心因性、exudate
+          <div class="outline-text"><span class="outline-heading">肺泡壁/微血管損傷性肺水腫</span>｜非心因性、exudate
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
@@ -4012,7 +3837,7 @@
           ${LEFT_BRACE_SVG}
           <div class="brace-content">
             <div>間接：上皮受損 → 肺泡巨噬細胞釋放 TNF 等介質 → 活化鄰近內皮</div>
-            <div>直接：嚴重創傷／敗血症時，循環發炎介質直接活化肺內皮</div>
+            <div>直接：嚴重創傷/敗血症時，循環發炎介質直接活化肺內皮</div>
           </div>
         </div>
       </div>
@@ -4026,7 +3851,7 @@
         <div class="outline-item">
           <span class="outline-marker">1.</span>
           <div class="outline-text">
-            <div>移入間質／肺泡 → 釋放蛋白酶、ROS、細胞激素、NETs</div>
+            <div>移入間質/肺泡 → 釋放蛋白酶、ROS、細胞激素、NETs</div>
             <div>→ 加劇內皮與肺損傷（回饋）</div>
           </div>
         </div>
@@ -4037,7 +3862,7 @@
     <span class="outline-marker">F.</span>
     <div class="outline-text">肺泡積液與 hyaline membranes
       <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">微血管滲漏 → 間質／肺泡水腫</span></div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">微血管滲漏 → 間質/肺泡水腫</span></div>
         <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Type II pneumocytes 壞死 → surfactant 異常 → 氣體交換受損</span></div>
         <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">高蛋白水腫液 + 壞死上皮碎屑形成 Hyaline membranes</span></div>
       </div>
@@ -4096,7 +3921,7 @@
           <span class="outline-marker outline-heading">3.</span>
           <div class="outline-text"><span class="outline-heading">COPD</span>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：有害顆粒／氣體暴露 → 氣道或肺泡異常 → 持續呼吸道症狀與氣流受限</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：有害顆粒/氣體暴露 → 氣道或肺泡異常 → 持續呼吸道症狀與氣流受限</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">流行病學：重度吸菸者 35–50% 罹患；約 80% 病例歸因於吸菸</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">表現：emphysema 與 chronic bronchitis</span></div>
               <div class="outline-item">
@@ -4117,7 +3942,7 @@
                         <div class="outline-list">
                           <div class="outline-item">
                             <span class="outline-marker">a.</span>
-                            <div class="outline-text">Centriacinar｜&gt; 95%、重度吸菸者
+                            <div class="outline-text">Centriacinar｜&gt;95%、重度吸菸者
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">acinus 中央或近端受影響</span></div>
                                 <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">好發：上葉，尤其肺尖</span></div>
@@ -4156,7 +3981,7 @@
                           <div class="outline-item">
                             <span class="outline-marker">a.</span>
                             <div class="outline-text">
-                              <div>菸／有害物損傷上皮 → 上皮細胞與 macrophages 釋放介質</div>
+                              <div>菸/有害物損傷上皮 → 上皮細胞與 macrophages 釋放介質</div>
                               <div>→ 趨化發炎細胞、誘發生長因子改變結構</div>
                             </div>
                           </div>
@@ -4198,7 +4023,7 @@
               </div>
               <div class="outline-item">
                 <span class="outline-marker outline-heading">e.</span>
-                <div class="outline-text"><span class="outline-heading">Chronic Bronchitis</span>｜持續咳嗽有痰 ≥ 3 個月／年、連續 ≥ 2 年（排除其他已知原因）
+                <div class="outline-text"><span class="outline-heading">Chronic Bronchitis</span>｜持續咳嗽有痰 ≥3 個月/年、連續 ≥2 年（排除其他已知原因）
                   <div class="outline-list">
                     <div class="outline-item">
                       <span class="outline-marker">1.</span>
@@ -4213,13 +4038,13 @@
                         <div class="outline-list">
                           <div class="outline-item">
                             <span class="outline-marker">a.</span>
-                            <div class="outline-text">黏液過度分泌：原為對菸霧／汙染物的保護性反應
+                            <div class="outline-text">黏液過度分泌：原為對菸霧/汙染物的保護性反應
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">大氣道：submucosal glands 增大（最早特徵）</span></div>
                                 <div class="outline-item">
                                   <span class="outline-marker">ii.</span>
                                   <div class="outline-text">
-                                    <div>小氣道（小支氣管／細支氣管）：隨時間進展 → goblet cells 顯著增加</div>
+                                    <div>小氣道（小支氣管/細支氣管）：隨時間進展 → goblet cells 顯著增加</div>
                                     <div>→ 黏液過多 → 阻塞</div>
                                   </div>
                                 </div>
@@ -4277,7 +4102,7 @@
                             <div class="outline-text">巨觀
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">黏膜充血、腫脹、水腫</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">常伴大量黏液性／黏液膿性分泌物</span></div>
+                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">常伴大量黏液性/黏液膿性分泌物</span></div>
                               </div>
                             </div>
                           </div>
@@ -4297,7 +4122,7 @@
                                 <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">Goblet cell hyperplasia</span></div>
                                 <div class="outline-item">
                                   <span class="outline-marker">iv.</span>
-                                  <div class="outline-text">氣管／支氣管黏液分泌腺體增大（最顯著變化）
+                                  <div class="outline-text">氣管/支氣管黏液分泌腺體增大（最顯著變化）
                                     <div class="outline-list">
                                       <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">評估：Reid index = 黏液腺層厚度 / 上皮至軟骨間管壁厚度</span></div>
                                       <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">正常 0.4；本病上升</span></div>
@@ -4328,7 +4153,7 @@
                       <span class="outline-marker">1.</span>
                       <div class="outline-text">病史與診斷
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">多數具 ≥ 40 pack-years 吸菸史</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">多數具 ≥40 pack-years 吸菸史</span></div>
                           <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">進展：逐漸加劇的運動性呼吸困難 + 慢性咳嗽有痰</span></div>
                           <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">亦可因合併感染急性惡化就診（伴 wheezing，易與 asthma 混淆）</span></div>
                           <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">症狀時好時壞，通常早晨較差</span></div>
@@ -4452,7 +4277,7 @@
                       <span class="outline-marker">3.</span>
                       <div class="outline-text">Bullous emphysema｜描述性名詞
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：大型 subpleural blebs 或 bullae（膨脹狀態下直徑 &gt; 1 cm）</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">定義：大型 subpleural blebs 或 bullae（膨脹狀態下直徑 &gt;1 cm）</span></div>
                           <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">分布：可出現於任何類型 emphysema，常位於肺尖</span></div>
                           <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">併發症：bullae 破裂 → 氣胸</span></div>
                         </div>
@@ -4493,7 +4318,7 @@
                       <span class="outline-marker">1.</span>
                       <div class="outline-text">典型症狀：陣發性 wheezing、呼吸急促、胸悶、咳嗽（時間與強度多變）
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支氣管收縮所致，夜間／清晨最易發作</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支氣管收縮所致，夜間/清晨最易發作</span></div>
                         </div>
                       </div>
                     </div>
@@ -4505,7 +4330,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">誘發因子：呼吸道感染、刺激物（菸／煙霧）、冷空氣、壓力、運動</span></div>
+                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">誘發因子：呼吸道感染、刺激物（菸/煙霧）、冷空氣、壓力、運動</span></div>
                     <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">流行病學趨勢：西方近 40–50 年↑但已趨緩；低資源國家與部分原低盛行族群仍持續↑</span></div>
                   </div>
                 </div>
@@ -4518,7 +4343,7 @@
                       <span class="outline-marker">1.</span>
                       <div class="outline-text">Atopic asthma｜最常見、IgE 媒介之第 I 型過敏反應
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">臨床與背景：通常始於兒童期；常伴過敏性鼻炎／濕疹；常見家族史</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">臨床與背景：通常始於兒童期；常伴過敏性鼻炎/濕疹；常見家族史</span></div>
                           <div class="outline-item">
                             <span class="outline-marker">b.</span>
                             <div class="outline-text">誘因：環境過敏原
@@ -4569,7 +4394,7 @@
                       <span class="outline-marker">4.</span>
                       <div class="outline-text">Occupational asthma｜微量化學物、反覆暴露後誘發
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常見暴露：塑膠、化學粉塵（木屑、棉花、白金）</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常見暴露：塑膠、有機/化學粉塵（木屑、棉花、白金）</span></div>
                           <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">機轉：第 I 型過敏反應，直接釋放支氣管收縮物質</span></div>
                         </div>
                       </div>
@@ -4623,7 +4448,7 @@
                         <div class="outline-list">
                           <div class="outline-item">
                             <span class="outline-marker">a.</span>
-                            <div class="outline-text">早期相反應：支氣管收縮為主 + 黏液↑ + 不同程度血管擴張／通透性↑
+                            <div class="outline-text">早期相反應：支氣管收縮為主 + 黏液↑ + 不同程度血管擴張/通透性↑
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">支氣管收縮機轉：發炎介質 → 經中樞與局部反射直接刺激上皮下迷走神經（副交感）受器</span></div>
                               </div>
@@ -4650,7 +4475,7 @@
                           </div>
                           <div class="outline-item">
                             <span class="outline-marker">b.</span>
-                            <div class="outline-text">貢獻較次要（強效拮抗劑／合成抑制劑療效不明顯；部分慢性或非過敏型仍可能重要）
+                            <div class="outline-text">貢獻較次要（強效拮抗劑/合成抑制劑療效不明顯；部分慢性或非過敏型仍可能重要）
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Histamine（強效支氣管收縮）</span></div>
                                 <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Prostaglandin D2（支氣管收縮、血管擴張）</span></div>
@@ -4669,7 +4494,7 @@
                             <span class="outline-marker">a.</span>
                             <div class="outline-text">5q 易感基因座：鄰近 IL-3、IL-4、IL-5、IL-9、IL-13、IL-4R 基因群
                               <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">IL13 多型性：與氣喘／過敏關聯最強且最一致</span></div>
+                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">IL13 多型性：與氣喘/過敏關聯最強且最一致</span></div>
                                 <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">IL-4R 變異：相關於 atopy、血清總 IgE↑、氣喘</span></div>
                               </div>
                             </div>
@@ -4686,10 +4511,10 @@
                         <div class="outline-list">
                           <div class="outline-item">
                             <span class="outline-marker">a.</span>
-                            <div class="outline-text">都市／高資源社會高盛行率假說
+                            <div class="outline-text">都市/高資源社會高盛行率假說
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">工業化空氣汙染物作為過敏原啟動 Th2 反應</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Hygiene hypothesis：幼兒早期接觸微生物抗原受限 → 失去對氣喘／過敏（及部分自體免疫疾病）的保護（機轉未明）</span></div>
+                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">Hygiene hypothesis：幼兒早期接觸微生物抗原受限 → 失去對氣喘/過敏（及部分自體免疫疾病）的保護（機轉未明）</span></div>
                               </div>
                             </div>
                           </div>
@@ -4698,7 +4523,7 @@
                             <div class="outline-text">感染協同
                               <div class="outline-list">
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">已致敏幼兒 + 下呼吸道病毒感染（rhinovirus type C、RSV）→ 持續/重度氣喘風險↑ 10–30 倍</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">病毒／細菌感染相關於急性惡化</span></div>
+                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">病毒/細菌感染皆相關於急性惡化</span></div>
                               </div>
                             </div>
                           </div>
@@ -4740,7 +4565,7 @@
                       <span class="outline-marker">1.</span>
                       <div class="outline-text">死於急性重度氣喘者：肺過度充氣 + 小區域肺塌陷
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">最顯著：支氣管／細支氣管被濃稠黏液栓塞（常含脫落上皮）阻塞</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">最顯著：支氣管/細支氣管被濃稠黏液栓塞（常含脫落上皮）阻塞</span></div>
                         </div>
                       </div>
                     </div>
@@ -4760,9 +4585,9 @@
                         <div class="outline-list">
                           <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">氣道壁增厚</span></div>
                           <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">基底膜下纖維化（type I、III collagen 沉積）</span></div>
-                          <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">血管新生</span></div>
+                          <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">血管新生/增加</span></div>
                           <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">submucosal glands 增大、goblet cells 增加</span></div>
-                          <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">支氣管壁平滑肌肥大／增生</span></div>
+                          <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">支氣管壁平滑肌肥大與/或增生</span></div>
                           <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">上皮損傷</span></div>
                         </div>
                       </div>
@@ -4797,7 +4622,7 @@
                       <div class="outline-text">治療｜依嚴重度決定
                         <div class="outline-list">
                           <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">標準核心：支氣管擴張劑、glucocorticoids、leukotriene antagonists</span></div>
-                          <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">重度難治型（青少年／成人）：生物製劑標靶 IL-4R、IL-5、TSLP</span></div>
+                          <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">重度難治型（青少年/成人）：生物製劑標靶 IL-4R、IL-5、TSLP</span></div>
                         </div>
                       </div>
                     </div>
@@ -4840,7 +4665,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">先天／遺傳性疾病：cystic fibrosis、intralobar sequestration、免疫缺陷、primary ciliary dyskinesia、Kartagener syndrome</span></div>
+                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">先天/遺傳性疾病：cystic fibrosis、intralobar sequestration、免疫缺陷、primary ciliary dyskinesia、Kartagener syndrome</span></div>
                     <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">嚴重壞死性肺炎</span></div>
                     <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">支氣管阻塞</span></div>
                     <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">免疫疾病：RA、SLE、IBD、移植後</span></div>
@@ -4936,7 +4761,7 @@
                       <span class="outline-marker">3.</span>
                       <div class="outline-text">微觀
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">活動期：管壁內強烈急／慢性發炎 exudate + 上皮脫落 + 廣泛潰瘍</span></div>
+                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">活動期：管壁內強烈急/慢性發炎 exudate + 上皮脫落 + 廣泛潰瘍</span></div>
                           <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">殘餘上皮：對慢性發炎產生 squamous metaplasia → mucociliary clearance 進一步惡化</span></div>
                           <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">壞死破壞管壁 → 可形成膿瘍</span></div>
                           <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">慢性期：管壁與細支氣管周圍纖維化 → 細支氣管管腔部分或完全閉鎖</span></div>
@@ -4993,367 +4818,8 @@
     <span class="outline-marker">C.</span>
     <div class="outline-text">Restrictive<span class="outline-sub">｜肺實質擴張↓、TLC↓</span>
       <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">胸壁疾病：嚴重肥胖、肋膜疾病、Kyphoscoliosis、神經肌肉疾病</span></div>
-<div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">慢性間質性與浸潤性疾病：塵肺症（pneumoconioses）、間質性纖維化
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">概論｜主要為肺間質發炎與纖維化，肺功能呈限制性變化
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">分類：依組織學與臨床特徵（因多數病因與機轉不明）</span></div>
-                    <div class="outline-item">
-                      <span class="outline-marker">2.</span>
-                      <div class="outline-text">臨床表現：呼吸困難、呼吸急促、End-inspiratory crackles
-                        <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">無 wheezing 或氣道阻塞證據</span></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">肺功能異常：擴散能力↓、肺容積↓、Compliance↓</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">胸部 X 光：雙側小結節、不規則線條或毛玻璃樣陰影（纖維化）</span></div>
-                    <div class="outline-item">
-                      <span class="outline-marker">5.</span>
-                      <div class="outline-text">病程
-                        <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">病程晚期往往會呈現瀰漫性疤痕化 → End-stage lung / honeycomb lung，難以區分型態</span></div>
-                          <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">繼發性肺高壓 → 右心衰竭</span></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">纖維化疾病
-                  <div class="outline-list">
-                    <div class="outline-item">
-                      <span class="outline-marker">1.</span>
-                      <div class="outline-text">Idiopathic Pulmonary Fibrosis（IPF）｜漸進性間質纖維化 + 呼吸衰竭
-                        <div class="outline-list">
-                          <div class="outline-item">
-                            <span class="outline-marker">a.</span>
-                            <div class="outline-text">組織學型態：usual interstitial pneumonia（UIP）
-                              <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">常可憑 CT 特徵診斷</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">需鑑別：亦可呈 UIP 型態的結締組織疾病、慢性過敏性肺炎、asbestosis</span></div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">致病機轉｜遺傳易感者對反覆肺泡上皮損傷產生異常修復
-                              <div class="outline-list">
-                                <div class="outline-item-block">
-                                  <div class="outline-item">
-                                    <span class="outline-marker">i.</span>
-                                    <div class="outline-text">環境因子
-                                      <div class="outline-list">
-                                        <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">抽菸</span></div>
-                                        <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">其他暴露：空氣汙染等</span></div>
-                                        <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">相關職業</span></div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div class="outline-continuation">→ 推測造成反覆肺泡上皮細胞損傷</div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">遺傳因子
-                                    <div class="outline-list">
-                                      <div class="outline-item">
-                                        <span class="outline-marker">a.</span>
-                                        <div class="outline-text">Telomere 維持基因突變（TERT、TERC、PARN、RTEL1；正常可防細胞老化）
-                                          <div class="outline-list">
-                                            <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">家族性 IPF：高達 15% 具遺傳缺陷</span></div>
-                                            <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">散發性 IPF：高達 25% 周邊血 lymphocytes 出現異常 telomere 縮短</span></div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                      <div class="outline-item">
-                                        <span class="outline-marker">b.</span>
-                                        <div class="outline-text">
-                                          <div>Surfactant 組成基因突變</div>
-                                          <div>→ 蛋白摺疊缺陷</div>
-                                          <div>→ 活化 type II pneumocytes 之 unfolded protein response</div>
-                                          <div>→ 環境傷害更敏感 → 細胞異常與損傷</div>
-                                        </div>
-                                      </div>
-                                      <div class="outline-item">
-                                        <span class="outline-marker">c.</span>
-                                        <div class="outline-text">
-                                          <div>MUC5B 啟動子 SNP（約佔 1/3 IPF 病例）</div>
-                                          <div>→ MUC5B 分泌大幅↑</div>
-                                          <div>→ 可能改變黏液纖毛清除</div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">年齡：極少於 50 歲前發病</span></div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">iv.</span>
-                                  <div class="outline-text">
-                                    <div>上皮損傷 → 纖維化假說</div>
-                                    <div class="brace-group">
-                                      ${LEFT_BRACE_SVG}
-                                      <div class="brace-content">
-                                        <div>模型 1：受損上皮細胞分泌促纖維化因子（如 TGF-β）</div>
-                                        <div>模型 2：先天／適應性免疫細胞（如 alternatively activated macrophages）因應損傷分泌促纖維化因子</div>
-                                      </div>
-                                    </div>
-                                    <div>→ 促進間質纖維化</div>
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">其他：纖維母細胞本身出現異常</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">c.</span>
-                            <div class="outline-text">病理型態
-                              <div class="outline-list">
-                                <div class="outline-item">
-                                  <span class="outline-marker">i.</span>
-                                  <div class="outline-text">巨觀
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肋膜面呈鵝卵石狀（沿 interlobular septa 疤痕回縮所致）</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">切面：硬且具彈性的白色纖維化區域</span></div>
-                                      <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">好發：下葉、肋膜下區域、沿 interlobular septa</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">微觀
-                                    <div class="outline-list">
-                                      <div class="outline-item">
-                                        <span class="outline-marker">a.</span>
-                                        <div class="outline-text">特徵：斑片狀間質纖維化
-                                          <div class="outline-list">
-                                            <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Spatial heterogeneity（低倍鏡）：正常的肺區緊鄰結構破壞區</span></div>
-                                            <div class="outline-item">
-                                              <span class="outline-marker">ii.</span>
-                                              <div class="outline-text">Temporal heterogeneity：早期與晚期病灶並存
-                                                <div class="outline-list">
-                                                  <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">早期：fibroblastic foci（纖維母細胞過度增生）</span></div>
-                                                  <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">晚期：細胞減少、纖維化更顯著</span></div>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                      <div class="outline-item">
-                                        <span class="outline-marker">b.</span>
-                                        <div class="outline-text">結構破壞 → Honeycomb fibrosis（緻密纖維化形成囊狀腔隙，內襯增生之 type II pneumocytes 或細支氣管上皮）
-                                          <div class="outline-list">
-                                            <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">採樣充足時，即使晚期 IPF 仍可辨識緻密纖維化 + fibroblastic foci</span></div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                      <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">位於纖維化區的輕、中度發炎</span></div>
-                                      <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">其他特徵：squamous metaplasia、平滑肌增生、肺動脈高壓</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">d.</span>
-                            <div class="outline-text">臨床表現、治療與預後
-                              <div class="outline-list">
-                                <div class="outline-item">
-                                  <span class="outline-marker">i.</span>
-                                  <div class="outline-text">隱匿起病：漸進性活動時呼吸困難 + 乾咳（多數 55 歲後就診）
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">晚期表現：低血氧、發紺、clubbing</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">病程與預後：個別差異大、難預測
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常緩慢進展為呼吸衰竭</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">但診斷後中位存活約 3.8 年</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">iii.</span>
-                                  <div class="outline-text">治療
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">唯一根治：肺移植</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">減緩進展：tyrosine kinase inhibitor、TGF-β antagonist</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="outline-item">
-                      <span class="outline-marker">2.</span>
-                      <div class="outline-text">Nonspecific Interstitial Pneumonia（NSIP）｜預後顯著優於 UIP
-                        <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">病因關聯：多與結締組織疾病或其他病因有關</span></div>
-                          <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">病理型態｜分為兩型
-                              <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">細胞型：輕至中度慢性間質發炎</span></div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">纖維化型：瀰漫或斑片狀間質纖維化
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">鑑別（vs. UIP）：此病病灶外觀與病程時期大致一致</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">關鍵陰性特徵：無 fibroblastic foci、honeycombing、hyaline membranes、granulomas</span></div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">c.</span>
-                            <div class="outline-text">臨床表現、治療與預後
-                              <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">症狀：持續數月的呼吸困難與咳嗽，常見於 50 多歲非吸菸女性</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">影像：雙側對稱、下葉為主之網狀陰影</span></div>
-                                <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">分型差異：細胞型發病年齡較輕、預後較纖維化型佳</span></div>
-                                <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">治療：免疫抑制劑可能有效（vs. UIP）</span></div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="outline-item">
-                      <span class="outline-marker">3.</span>
-                      <div class="outline-text">Cryptogenic Organizing Pneumonia（COP）｜排除所有已知病因後，才能診斷為 COP
-                        <div class="outline-list">
-                          <div class="outline-item">
-                            <span class="outline-marker">a.</span>
-                            <div class="outline-text">定義與病因關聯
-                              <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">病理本質（OP）：Organizing pneumonia 是肺泡受損後的「非特異性修復型態」，常見於感染、藥物、吸入性傷害、結締組織疾病或移植後（GVHD）等次發性原因</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">診斷條件（COP）：病理切片呈現 OP 型態，且臨床排除上述所有已知病因時，始診斷為 COP</span></div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">臨床與影像
-                              <div class="outline-list">
-                                <div class="outline-item">
-                                  <span class="outline-marker">i.</span>
-                                  <div class="outline-text">症狀：咳嗽、呼吸困難
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">少數臨床表現類似急性 ARDS</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">影像：斑片狀肋膜下或支氣管周圍實質化</span></div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">c.</span>
-                            <div class="outline-text">病理型態
-                              <div class="outline-list">
-                                <div class="outline-item">
-                                  <span class="outline-marker">i.</span>
-                                  <div class="outline-text">特徵：Masson bodies 位於 alveolar ducts、alveoli
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">纖維母細胞、發炎細胞與疏鬆結締組織構成的團塊形成「息肉狀」突起，塞住遠端小氣道</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">鑑別
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">病灶病程時期一致</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">原有肺組織結構正常；無間質纖維化、無 honeycomb lung</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="outline-item">
-                            <span class="outline-marker">d.</span>
-                            <div class="outline-text">治療與預後
-                              <div class="outline-list">
-                                <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">少數自癒；多數需口服類固醇治療 ≥ 6 個月以完全恢復</span></div>
-                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">長期預後取決於潛在疾病</span></div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="outline-item">
-                      <span class="outline-marker">4.</span>
-                      <div class="outline-text">自體免疫疾病之肺部侵犯
-                        <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常見病理型態：NSIP、UIP、organizing pneumonia、bronchiolitis</span></div>
-                          <div class="outline-item">
-                            <span class="outline-marker">b.</span>
-                            <div class="outline-text">常見代表疾病
-                              <div class="outline-list">
-                                <div class="outline-item">
-                                  <span class="outline-marker">i.</span>
-                                  <div class="outline-text">Rheumatoid arthritis｜30–40% 患者具肺部侵犯
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">慢性肋膜炎</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">瀰漫性間質性肺炎與纖維化</span></div>
-                                      <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">肺內 rheumatoid nodules</span></div>
-                                      <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Follicular bronchiolitis</span></div>
-                                      <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">肺高壓</span></div>
-                                      <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">Caplan syndrome：RA 合併 pneumoconiosis 時出現的肺部病變</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">ii.</span>
-                                  <div class="outline-text">Systemic sclerosis（scleroderma）
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">瀰漫性間質纖維化（NSIP 較 UIP 常見）</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肋膜侵犯</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="outline-item">
-                                  <span class="outline-marker">iii.</span>
-                                  <div class="outline-text">Systemic lupus erythematosus
-                                    <div class="outline-list">
-                                      <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">斑片狀、短暫性肺實質浸潤</span></div>
-                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">偶發重度 lupus pneumonitis</span></div>
-                                      <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">肋膜炎與肋膜積液</span></div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">胸壁疾病：嚴重肥胖、肋膜疾病、kyphoscoliosis、神經肌肉疾病</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">慢性間質性與浸潤性疾病：塵肺症（pneumoconioses）、間質性纖維化</span></div>
       </div>
     </div>
   </div>
@@ -5405,822 +4871,8 @@ ${EMPTY_NOTE}
                             { num: "6", id: "ch-6", title: "Fetal Period: Ninth Week to Birth", content: EMPTY_NOTE },
                             { num: "7", id: "ch-7", title: "Placenta and Fetal Membranes", content: EMPTY_NOTE },
                             { num: "8", id: "ch-8", title: "Body Cavities, Mesenteries, and Diaphragm", content: EMPTY_NOTE },
-                            {
-                                num: "9", id: "ch-9", title: "Pharyngeal Apparatus, Face, and Neck",
-                                content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">撰寫中｜最後更新：2026.12.28</p>
-
-<h2>I. Pharyngeal Arches</h2>
-<div class="outline-list-root">
-  <div class="outline-item">
-    <span class="outline-marker">A.</span>
-    <div class="outline-text">咽弓形成時序
-      <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">第 4 週早期：cranial neural crest cells 遷入未來頭頸部</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">第一咽弓最早出現，也稱 mandibular arch</span></div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">第 4 週末：外觀可辨識前四對咽弓</span></div>
-        <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">第五咽弓通常缺如或短暫形成後退化</span></div>
-        <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">第六咽弓位於更尾側，外觀上不如前四弓明顯</span></div>
-        <div class="outline-item"><span class="outline-marker">6.</span><span class="outline-text">咽弓命運：由 neural crest、mesoderm、咽內胚層及周圍訊號共同建立</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">B.</span>
-    <div class="outline-text">Stomodeum（原始口腔）與 oropharyngeal membrane
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Stomodeum
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">表面 ectoderm 形成的淺凹</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">構成原始口腔的外側原基</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Oropharyngeal membrane｜分隔 stomodeum 與 primordial pharynx
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">外層：ectoderm</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">內層：endoderm</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">特徵：雙層上皮相接，中間沒有 mesoderm</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">d.</span>
-                <div class="outline-text">
-                  <div>約受精後第 26 天破裂</div>
-                  <div>→ Stomodeum 與 primordial pharynx 相通</div>
-                  <div>→ 原始口腔、咽及前腸與羊膜腔建立交通</div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">持續未破裂：可造成口咽通道形成異常</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">口腔上皮來源
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">主要來自 stomodeal ectoderm</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">C.</span>
-    <div class="outline-text">基本構造與細胞來源
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Typical pharyngeal arch｜mesenchyme 核心，外覆 ectoderm、內襯 endoderm
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">外層：ectoderm</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">內層：endoderm</span></div>
-              <div class="outline-item outline-item-center">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text flex items-center flex-wrap">
-                  <span class="mr-2">中間</span>
-                  <div class="brace-group">
-                    ${LEFT_BRACE_SVG}
-                    <div class="brace-content">
-                      <div>Mesoderm</div>
-                      <div>Neural crest-derived mesenchyme</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Mesenchyme
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">Mesoderm
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要形成咽弓肌肉</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">形成血管內皮及部分血管相關結構</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">Cranial neural crest cells
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要形成顱顏骨骼、軟骨、韌帶及結締組織</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">亦參與部分血管壁平滑肌及支持細胞的形成</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">肌肉原基
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">主要來自 cranial mesoderm，尤其 cranial paraxial mesoderm / somitomeres</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肌母細胞進入特定咽弓後，依該弓的區域身分分化</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">血管來源
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">血管內皮主要來自 mesoderm-derived angioblasts</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Neural crest cells 參與部分血管壁平滑肌及支持組織</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Second heart field 參與心臟流出道及部分咽弓動脈的發育</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">5.</span>
-          <div class="outline-text">咽內胚層的調控角色
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Pharyngeal endoderm 不只是內側襯裡，也透過訊號交互作用影響咽弓模式建立與器官分化</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Pharyngeal pouches 形成的空間分界，有助界定相鄰咽弓在咽部內側的邊界</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">D.</span>
-    <div class="outline-text">咽弓的四項典型內容物
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Artery
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">咽弓動脈連接腹側的 aortic sac 與背側的 dorsal aorta</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">Pharyngeal arch arteries 衍生物
-                  <div class="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th class="col-nowrap">咽弓動脈</th>
-                          <th class="col-wide">主要衍生物</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td class="col-nowrap">第一弓</td>
-                          <td>Maxillary artery 的部分結構；其餘大多退化</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">第二弓</td>
-                          <td>Stapedial artery、hyoid artery；後續大多退化</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">第三弓</td>
-                          <td>Common carotid arteries、proximal internal carotid arteries</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">第四弓</td>
-                          <td>左側：aortic arch 的部分；右側：proximal right subclavian artery</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">第六弓</td>
-                          <td>Bilateral proximal pulmonary arteries；左側遠端形成 ductus arteriosus，右側遠端退化</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">第一、第二咽弓動脈大部分退化，僅保留部分衍生結構</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">第三咽弓動脈形成頸動脈系統的重要部分；external carotid arteries 由第三弓相關區域向腹側長出</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第四咽弓動脈左右側命運不同，是主動脈弓及右鎖骨下動脈的重要來源</span></div>
-              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">第六咽弓動脈與肺動脈及胎兒循環中的 ductus arteriosus 形成有關</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Cartilaginous element
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">形成該弓的軟骨／骨骼原基</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">Muscular component
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">分化為特定頭頸肌群</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">Associated cranial nerve
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支配該弓的肌肉，並提供相關區域的感覺支配</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">運動神經元細胞體位於腦幹神經核，源自 neural tube</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">感覺神經節的細胞來源涉及 neural crest cells 與 ectodermal placodes</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">E.</span>
-    <div class="outline-text">咽弓身分與軸向模式建立
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Hox genes
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與第二至第六咽弓的前後軸區域身分（anterior-posterior identity）</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第一咽弓 neural crest population：Hox-negative</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Dlx gene family
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與第一咽弓背腹軸模式建立</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Dlx code 與上、下頜區域身分分化有關</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">SHH、BMP、FGF、WNT 等
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">參與咽弓、顱顏及頭頸器官的生長、模式建立與細胞分化</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">F.</span>
-    <div class="outline-text">第一咽弓分為兩個隆起
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Maxillary prominence｜第一弓背側部分
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Maxilla</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Zygomatic bone</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Squamous part of temporal bone</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">參與上唇外側與上頰形成</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Mandibular prominence｜第一弓腹側部分
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Mandible，主要由 intramembranous ossification 形成</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">參與下唇、下頜及下頰形成</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">G.</span>
-    <div class="outline-text">咽弓外形演變
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">
-            <div>第 5 週：第二咽弓快速增大並向尾側覆蓋第三、第四咽弓</div>
-            <div>→ 第二至第四咽溝陷入其覆蓋區，形成暫時性 cervical sinus</div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">
-            <div>第 7 週末左右：cervical sinus 及第二至第四咽溝逐漸閉合、消失</div>
-            <div>→ 頸部外形趨於平滑</div>
-          </div>
-        </div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">第一咽溝保留為 external acoustic meatus</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">H.</span>
-    <div class="outline-text">咽弓神經支配
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">咽弓與腦神經對應
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">第一弓：trigeminal n.（CN V），主要為 V2、V3</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第二弓：facial n.（CN VII）</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">第三弓：glossopharyngeal n.（CN IX）</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">第四弓：vagus n.（CN X）之 superior laryngeal branch 與 pharyngeal branch</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第六弓：vagus n.（CN X）之 recurrent laryngeal branch</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">神經纖維功能分類
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">SVE（special visceral efferent / branchial motor）
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">支配咽弓來源的骨骼肌</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">GSA（general somatic afferent）
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">一般體感，例如臉部皮膚及部分外耳感覺</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">GVA（general visceral afferent）
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">咽、喉及內臟相關的一般感覺</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">d.</span>
-                <div class="outline-text">SVA（special visceral afferent）
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">特殊內臟感覺，例如味覺</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">CN V 的重要定位
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">頭頸部主要一般感覺神經之一，並提供咀嚼肌運動支配</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">第一弓相關感覺與運動主要經 V2、V3；V1 不支配第一弓肌肉或其典型弓衍生物</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">感覺範圍包括臉部、牙齒、鼻腔、齶、口腔及舌前 2/3 一般感覺</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">咽弓神經的重要感覺分布
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap">咽弓</th>
-                    <th class="col-nowrap">神經</th>
-                    <th class="col-wide">重要感覺分布</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">第一弓</td>
-                    <td class="col-nowrap">CN V（主要 V2、V3）</td>
-                    <td>臉部、口腔及舌前 2/3 一般感覺</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">第二弓</td>
-                    <td class="col-nowrap">CN VII</td>
-                    <td>舌前 2/3 味覺，經 chorda tympani 傳遞</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">第三弓</td>
-                    <td class="col-nowrap">CN IX</td>
-                    <td>舌後 1/3 一般感覺及味覺、咽部感覺</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">第四弓</td>
-                    <td class="col-nowrap">CN X</td>
-                    <td>咽部及喉部感覺；internal branch of superior laryngeal nerve 負責聲帶以上的重要感覺</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">第六弓</td>
-                    <td class="col-nowrap">CN X</td>
-                    <td>喉部感覺；recurrent laryngeal nerve 負責聲帶以下的重要感覺</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">舌前 2/3 的一般感覺與味覺由不同腦神經負責
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">General sensation：CN V3（lingual nerve）</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Taste：CN VII（chorda tympani）</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">舌後 1/3 的一般感覺及味覺主要由 CN IX 負責</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">喉部感覺可依 vocal folds 區分
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Above vocal folds：internal branch of superior laryngeal nerve（CN X）</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Below vocal folds：recurrent laryngeal nerve（CN X）</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">注意：舌前 2/3 的味覺由 CN VII 傳遞，但其舌部主要發育來源仍與第一咽弓有關</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">I.</span>
-    <div class="outline-text">咽弓肌肉衍生物
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">第一弓｜CN V3
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">Muscles of mastication
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Temporalis</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Masseter</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Medial pterygoid</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Lateral pterygoid</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Mylohyoid</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Anterior belly of digastric</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Tensor tympani</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Tensor veli palatini</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">第二弓｜CN VII
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">Muscles of facial expression
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Buccinator</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Auricular muscles</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Frontalis</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Platysma</span></div>
-                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Orbicularis oris</span></div>
-                    <div class="outline-item"><span class="outline-marker">6.</span><span class="outline-text">Orbicularis oculi 等</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Stapedius</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Stylohyoid</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Posterior belly of digastric</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">第二弓肌母細胞可遷移至顏面區域形成表情肌</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">第三弓｜CN IX
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Stylopharyngeus</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">第四弓｜CN X（vagus nerve）
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">
-                  <div>Cricothyroid</div>
-                  <div>→ External branch of superior laryngeal nerve</div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">
-                  <div>Levator veli palatini</div>
-                  <div>→ Pharyngeal branch of vagus nerve，經 pharyngeal plexus 支配</div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">
-                  <div>Pharyngeal constrictors 等咽肌</div>
-                  <div>→ Pharyngeal branch of vagus nerve，經 pharyngeal plexus 支配</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">5.</span>
-          <div class="outline-text">第六弓｜CN X（vagus nerve），recurrent laryngeal branch
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">大部分 intrinsic muscles of larynx
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Cricothyroid 為重要例外，由 external branch of superior laryngeal nerve 支配</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">J.</span>
-    <div class="outline-text">咽弓軟骨、骨骼與韌帶衍生物
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">第一弓軟骨（Meckel cartilage）
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">背側端
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Malleus</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Incus</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">
-                  <div>中段大部分退化，perichondrium 留存</div>
-                  <div>→ Anterior ligament of malleus</div>
-                  <div>→ Sphenomandibular ligament</div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">腹側部分形成馬蹄形暫時性軟骨骨架，提供 mandible 早期形態發生的支架</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">d.</span>
-                <div class="outline-text">Mandible
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">由 Meckel cartilage 外側的 mesenchyme 透過 intramembranous ossification 形成</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">並非直接由整條 Meckel cartilage 骨化而成</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Meckel cartilage 大部分隨後退化</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">f.</span>
-                <div class="outline-text">下頜形態調控延伸
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">TGF-β</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">BMP</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">PRRX1、PRRX2</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">FGF 等</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">第二弓軟骨（Reichert cartilage）
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">背側
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Stapes</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Styloid process of temporal bone</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">
-                  <div>中段退化，perichondrium 留存</div>
-                  <div>→ Stylohyoid ligament</div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">腹側
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Lesser cornu of hyoid bone</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Upper part of hyoid body</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Stylohyoid ligament 或 styloid process 異常骨化 / 過長，可造成 Eagle syndrome，出現咽部、扁桃體區或頸部疼痛</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">第三弓軟骨
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Greater cornu of hyoid bone</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Lower part of hyoid body</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">較小角 / 上部與第二弓相關，較大角 / 下部與第三弓相關</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">第四與第六弓軟骨
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">共同參與 laryngeal cartilages 形成
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Thyroid cartilage</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Cricoid cartilage</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Arytenoid cartilages</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Corniculate cartilages</span></div>
-                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Cuneiform cartilages</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Epiglottis 源自 hypopharyngeal eminence 的尾側部分</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">5.</span>
-          <div class="outline-text">第五弓
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常缺如或短暫退化</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">K.</span>
-    <div class="outline-text">第一咽弓相關症候群
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">First arch syndrome｜第一弓成分發育異常
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">可能機轉
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Cranial neural crest cells 遷入、增殖或存活異常</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">影響第一弓顱顏間葉的正常發育</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">表現可涉及耳、眼眶周圍、顴骨、下頜、口角與齶</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">可能出現
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">耳廓畸形</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">耳前贅物</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Malar hypoplasia</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">Micrognathia</span></div>
-                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">Macrostomia</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Treacher Collins syndrome（mandibulofacial dysostosis）
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">發育異常主要涉及第一及第二咽弓相關的顱顏結構</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">多與 TCOF1 致病變異相關，亦有其他基因型</span></div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">TCOF1 編碼 treacle
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">參與 ribosome biogenesis / rRNA 生合成</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">異常可影響 cranial neural crest cells 的正常發育及存活</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">d.</span>
-                <div class="outline-text">典型表現
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Malar hypoplasia</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">下斜眼瞼裂（downslanting palpebral fissures）</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">下眼瞼 coloboma</span></div>
-                    <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">外耳畸形</span></div>
-                    <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">部分患者合併中耳傳導性聽損</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">Pierre Robin sequence｜起始事件為 mandibular hypoplasia
-            <div class="outline-list">
-              <div class="outline-item-block">
-                <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">發育機轉</span></div>
-                <div class="outline-continuation">
-                  <div>Micrognathia</div>
-                  <div>→ 舌位偏後（glossoptosis）</div>
-                  <div>→ Palatal shelves elevation / fusion 受阻</div>
-                  <div>→ 常形成 U-shaped cleft palate</div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">核心表現（classic triad）
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Micrognathia</span></div>
-                    <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Glossoptosis</span></div>
-                    <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Upper airway obstruction</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">常見 cleft palate</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<h2>II. Pharyngeal Pouches</h2>
-${EMPTY_NOTE}
-
-<h2>III. Pharyngeal Grooves</h2>
-${EMPTY_NOTE}
-
-<h2>IV. Pharyngeal Membranes</h2>
-${EMPTY_NOTE}
-
-<h2>V. Development of Thyroid Gland</h2>
-${EMPTY_NOTE}
-
-<h2>VI. Development of Tongue</h2>
-${EMPTY_NOTE}
-
-<h2>VII. Development of Salivary Glands</h2>
-${EMPTY_NOTE}
-
-<h2>VIII. Development of Face</h2>
-${EMPTY_NOTE}
-
-<h2>IX. Development of Nasal Cavities</h2>
-${EMPTY_NOTE}
-
-<h2>X. Development of Palate</h2>
-${EMPTY_NOTE}
-
-<h2>XI. Summary of Pharyngeal Apparatus, Face, and Neck</h2>
-${EMPTY_NOTE}
-                                `
-                            },
-                            {
-                                num: "10", id: "ch-10", title: "Respiratory System",
-                                content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2026.12.28</p>
-
-<h2>I. Respiratory Primordium</h2>
-${EMPTY_NOTE}
-
-<h2>II. Development of Larynx</h2>
-${EMPTY_NOTE}
-
-<h2>III. Development of Trachea</h2>
-${EMPTY_NOTE}
-
-<h2>IV. Development of Bronchi and Lungs</h2>
-${EMPTY_NOTE}
-
-<h2>V. Summary of Respiratory System</h2>
-${EMPTY_NOTE}
-                                `
-                            },
+                            { num: "9", id: "ch-9", title: "Pharyngeal Apparatus, Face, and Neck", content: EMPTY_NOTE },
+                            { num: "10", id: "ch-10", title: "Respiratory System", content: EMPTY_NOTE },
                             { num: "11", id: "ch-11", title: "Alimentary System", content: EMPTY_NOTE },
                             { num: "12", id: "ch-12", title: "Urogenital System", content: EMPTY_NOTE },
                             { num: "13", id: "ch-13", title: "Cardiovascular System", content: EMPTY_NOTE },
@@ -6255,7 +4907,6 @@ ${EMPTY_NOTE}
         const tocDrawer = document.getElementById("tocDrawer");
         const readingDropdownWrapper = document.getElementById("readingDropdownWrapper");
         const readingMenuBtn = document.getElementById("readingMenuBtn");
-        const readingDropdown = document.getElementById("readingDropdown");
         const drawerCloseBtn = document.getElementById("drawerCloseBtn");
         let lastDrawerTrigger = null;
         let readingOpenedByHover = false;
@@ -6270,7 +4921,6 @@ ${EMPTY_NOTE}
         function setMobileMenuOpen(isOpen) {
             mobileMenu.classList.toggle("hidden", !isOpen);
             mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-            mobileMenuBtn.textContent = isOpen ? "關閉" : "選單";
         }
 
         function showView(viewKey) {
@@ -6332,9 +4982,7 @@ ${EMPTY_NOTE}
             tocDrawer.setAttribute("aria-hidden", "false");
             drawerOverlay.classList.add("is-open");
             tocDrawer.classList.add("is-open");
-            /* 捲軸占寬度時不能隱藏它，否則畫面會跳動；背景捲動改由 wheel 事件擋下 */
-            const hasScrollbar = window.innerWidth > document.documentElement.clientWidth;
-            document.documentElement.classList.toggle("drawer-locked", !hasScrollbar);
+            document.body.classList.add("drawer-locked");
             drawerCloseBtn.focus({ preventScroll: true });
         }
 
@@ -6355,7 +5003,7 @@ ${EMPTY_NOTE}
             tocDrawer.classList.remove("is-open");
             tocDrawer.setAttribute("aria-hidden", "true");
             tocDrawer.inert = true;
-            document.documentElement.classList.remove("drawer-locked");
+            document.body.classList.remove("drawer-locked");
         }
 
         function renderList(categoryKey) {
@@ -6589,32 +5237,6 @@ ${EMPTY_NOTE}
             });
         }
 
-        /* 表格比欄位寬時顯示滑動提示，並讓鍵盤也能捲動；小節展開或視窗改變大小時重新判斷 */
-        const tableObserver = new ResizeObserver(entries => {
-            entries.forEach(({ target: wrap }) => {
-                if (!wrap.clientWidth) return;
-                const isScrollable = wrap.scrollWidth > wrap.clientWidth + 1;
-                wrap.previousElementSibling.hidden = !isScrollable;
-                if (isScrollable) {
-                    wrap.tabIndex = 0;
-                } else {
-                    wrap.removeAttribute("tabindex");
-                }
-            });
-        });
-
-        function initTableHints(articleBody) {
-            tableObserver.disconnect();
-            articleBody.querySelectorAll(".table-wrap").forEach(wrap => {
-                const hint = document.createElement("div");
-                hint.className = "table-hint";
-                hint.textContent = "左右滑動可看完整表格 →";
-                hint.hidden = true;
-                wrap.before(hint);
-                tableObserver.observe(wrap);
-            });
-        }
-
         function renderChapter(bookId, chapterId) {
             const book = DATA.textbook.items.find(item => item.id === bookId);
             const chapter = book?.chapters?.find(ch => ch.id === chapterId);
@@ -6626,14 +5248,14 @@ ${EMPTY_NOTE}
             const container = document.getElementById("chapterContent");
             container.innerHTML = `
                 <div class="max-w-5xl">
-                    <div class="flex flex-wrap items-center gap-x-6 mb-5 text-xs tracking-[0.06em] text-[#555555]">
-                        <a href="#textbook" class="text-action hover:text-[#8B261D] transition-colors">
-                            <span>← 返回教科書筆記</span>
+                    <div class="flex flex-wrap items-center gap-6 mb-8 text-xs tracking-[0.06em] text-[#555555]">
+                        <a href="#textbook" class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
+                            ← 返回教科書筆記
                         </a>
                         <button type="button"
                                 onclick="openBookDrawer('${book.id}')"
-                                class="text-action hover:text-[#8B261D] transition-colors">
-                            <span>開啟目次</span>
+                                class="border-b border-[#D8D6D0] hover:text-[#8B261D] hover:border-[#8B261D] transition-colors pb-0.5">
+                            開啟目次
                         </button>
                     </div>
                     <header class="pb-6 border-b border-[#D8D6D0] mb-8">
@@ -6648,9 +5270,7 @@ ${EMPTY_NOTE}
                 </div>
             `;
 
-            const articleBody = container.querySelector(".article-body");
-            initCollapsibleSections(articleBody);
-            initTableHints(articleBody);
+            initCollapsibleSections(container.querySelector(".article-body"));
             return true;
         }
 
@@ -6692,25 +5312,6 @@ ${EMPTY_NOTE}
             setMobileMenuOpen(isHidden);
         });
 
-        /* 點目前頁面的連結不會觸發 hashchange，所以由連結本身關閉選單 */
-        mobileMenu.addEventListener("click", (e) => {
-            if (!e.target.closest("a")) return;
-            mobileMenuBtn.focus({ preventScroll: true });
-            setMobileMenuOpen(false);
-        });
-
-        readingDropdown.addEventListener("click", (e) => {
-            if (!e.target.closest("a")) return;
-            readingMenuBtn.focus({ preventScroll: true });
-            setReadingMenuOpen(false);
-        });
-
-        readingDropdownWrapper.addEventListener("focusout", (e) => {
-            if (e.relatedTarget && !readingDropdownWrapper.contains(e.relatedTarget)) {
-                setReadingMenuOpen(false);
-            }
-        });
-
         readingMenuBtn.addEventListener("click", () => {
             if (readingOpenedByHover) {
                 readingOpenedByHover = false;
@@ -6737,18 +5338,7 @@ ${EMPTY_NOTE}
             if (!readingDropdownWrapper.contains(e.target)) {
                 setReadingMenuOpen(false);
             }
-            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-                setMobileMenuOpen(false);
-            }
         });
-
-        /* 目次開啟時，滑鼠滾輪不捲動後方頁面 */
-        drawerOverlay.addEventListener("wheel", (e) => {
-            if (!e.ctrlKey) e.preventDefault();
-        }, { passive: false });
-        tocDrawer.addEventListener("wheel", (e) => {
-            if (!e.ctrlKey && tocDrawer.scrollHeight <= tocDrawer.clientHeight) e.preventDefault();
-        }, { passive: false });
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Tab" && tocDrawer.classList.contains("is-open")) {
@@ -6779,7 +5369,6 @@ ${EMPTY_NOTE}
                     setReadingMenuOpen(false);
                     if (shouldRestore) readingMenuBtn.focus();
                 }
-                if (mobileMenu.contains(document.activeElement)) mobileMenuBtn.focus();
                 setMobileMenuOpen(false);
             }
         });
