@@ -307,7 +307,7 @@
             }
         }
 
-        /* 羅馬數字標題可收合區塊（右側以文字標示展開／收起、右下角收起按鈕、平滑動畫） */
+        /* 羅馬數字標題可收合區塊（標題無額外提示、右下角收起按鈕、平滑動畫） */
         .chapter-section {
             border-bottom: 1px solid var(--rule-line);
         }
@@ -319,8 +319,7 @@
         .section-toggle {
             width: 100%;
             display: flex;
-            align-items: baseline;
-            gap: 1.5rem;
+            align-items: center;
             padding: 0.625em 0;
             background: transparent;
             border: none;
@@ -344,24 +343,6 @@
         .section-title {
             flex: 1;
             min-width: 0;
-        }
-        .section-state {
-            flex-shrink: 0;
-            font-family: var(--font-sans);
-            font-size: 12px;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            color: var(--ink-secondary);
-            transition: color 0.15s ease;
-        }
-        .section-state::before {
-            content: "展開";
-        }
-        .section-toggle[aria-expanded="true"] .section-state::before {
-            content: "收起";
-        }
-        .section-toggle:hover .section-state {
-            color: var(--accent);
         }
         .section-panel[hidden] {
             display: none;
@@ -6563,12 +6544,7 @@ ${EMPTY_NOTE}
                 titleSpan.className = "section-title";
                 titleSpan.innerHTML = h2.innerHTML;
 
-                const stateSpan = document.createElement("span");
-                stateSpan.className = "section-state";
-                stateSpan.setAttribute("aria-hidden", "true");
-
                 btn.appendChild(titleSpan);
-                btn.appendChild(stateSpan);
                 heading.appendChild(btn);
 
                 const panel = document.createElement("div");
