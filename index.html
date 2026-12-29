@@ -64,6 +64,23 @@
             overflow: hidden;
         }
 
+        /* 全站內容寬度：視窗的 92%，最寬 1440px */
+        .page-frame {
+            width: 92%;
+            max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* 把捲軸寬度（--scrollbar-w，由下方 script 量測）加回來計算，固定顯示的捲軸就不會縮短橫線 */
+        @media (min-width: 400px) {
+            .page-frame {
+                --full-w: calc(100% + var(--scrollbar-w, 0px));
+                width: calc(var(--full-w) * 0.92);
+                margin-left: max(calc(var(--full-w) * 0.04), calc((var(--full-w) - 1440px) / 2));
+                margin-right: 0;
+            }
+        }
+
         /* 全站統一的鍵盤焦點框 */
         :focus-visible {
             outline: 1px solid var(--accent);
@@ -260,7 +277,6 @@
             flex-direction: column;
             overflow-y: auto;
             overscroll-behavior: contain;
-            scrollbar-width: thin;
         }
         .drawer-panel.is-open {
             transform: translateX(0);
@@ -627,6 +643,15 @@
             }
         }
     </style>
+    <script>
+        /* 量測捲軸寬度，供 .page-frame 使用（手機等捲軸不占寬度時為 0） */
+        function updateScrollbarWidth() {
+            const root = document.documentElement;
+            root.style.setProperty("--scrollbar-w", `${window.innerWidth - root.clientWidth}px`);
+        }
+        updateScrollbarWidth();
+        window.addEventListener("resize", updateScrollbarWidth);
+    </script>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
 </head>
@@ -634,7 +659,7 @@
 
     <!-- 頂部深墨黑橫幅導覽列 -->
     <header class="site-header sticky top-0 z-40 w-full bg-[#111111] text-[#F9F8F6] border-b border-[#111111]">
-        <div class="w-[92%] max-w-[1440px] mx-auto h-16 flex items-center justify-between">
+        <div class="page-frame h-16 flex items-center justify-between">
             <!-- 左側：首頁 -->
             <a href="#home" class="font-serif-tc text-lg md:text-xl font-bold tracking-[0.12em] text-[#F9F8F6] hover:opacity-80 transition-opacity">
                 首頁
@@ -679,7 +704,7 @@
     </header>
 
     <!-- 主要內容區域 -->
-    <main class="main-shell w-[92%] max-w-[1440px] mx-auto py-12 md:py-16">
+    <main class="main-shell page-frame py-12 md:py-16">
 
         <!-- 1. 首頁 (#home)：純淨暖白留白 + 中央微笑符號 -->
         <section id="view-home" class="page-view">
