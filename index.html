@@ -5,11 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首頁</title>
     <!-- 字體家族：思源宋體 (Noto Serif TC) 與思源黑體 (Noto Sans TC) -->
+    <!-- 選單與標題用字放在 fonts/，優先載入，避免第一次開啟時逐字換字體；其他字仍由 Google Fonts 提供 -->
+    <link rel="preload" href="fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <style>
+        /* 選單與標題用字的小型字體檔。unicode-range 是檔案內含的字；標題用到清單外的新字時，會自動改用 Google Fonts。
+           全形標點刻意不放進來：標點擠壓需要相鄰標點來自同一個檔案 */
+        @font-face {
+            font-family: 'Noto Serif TC';
+            font-weight: 700;
+            font-display: block;
+            src: url('fonts/noto-serif-tc.woff2') format('woff2');
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5011, U+6211, U+6559, U+6587, U+65BC, U+66F8, U+6D3B, U+737B, U+751F, U+79D1, U+7B46, U+8A18, U+8B80, U+95B1, U+95DC, U+96A8, U+9801, U+9996;
+        }
+        @font-face {
+            font-family: 'Noto Serif TC';
+            font-weight: 400;
+            font-display: block;
+            src: url('fonts/noto-serif-tc.woff2') format('woff2');
+            unicode-range: U+20-7E, U+A0-FF, U+2013;
+        }
+        @font-face {
+            font-family: 'Noto Sans TC';
+            font-weight: 400;
+            font-display: block;
+            src: url('fonts/noto-sans-tc.woff2') format('woff2');
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+2190-2192, U+5011, U+5167, U+52D5, U+53EF, U+53F3, U+555F, U+55AE, U+56DE, U+5B8C, U+5BB9, U+5C0F, U+5C1A, U+5DE6, U+6211, U+6536, U+6559, U+6574, U+6587, U+65BC, U+66F8, U+683C, U+6B21, U+6D3B, U+6ED1, U+7121, U+737B, U+751F, U+76EE, U+770B, U+79D1, U+7B46, U+7BC0, U+7D00, U+8868, U+8A18, U+8B80, U+8D77, U+8FD4, U+9078, U+9304, U+9589, U+958B, U+95B1, U+95DC, U+96A8, U+9801, U+9996;
+        }
+
         /* Editorial Design 視覺系統變數 */
         :root {
             --bg-paper: #F9F8F6;
