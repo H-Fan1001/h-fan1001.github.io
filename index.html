@@ -702,6 +702,243 @@
                 min-width: 0;
             }
         }
+        /* ── 讀書元件：對比、路徑、時間條、階梯、選藥、情境 ── */
+        .article-body .study {
+            margin: 0.7em 0 1.2em;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #1A1A1A;
+            font-variant-numeric: tabular-nums;
+        }
+        /* 兩欄對比 */
+        .article-body .vs {
+            table-layout: fixed;
+        }
+        .article-body .vs th,
+        .article-body .vs td {
+            padding: 10px 12px 10px 0;
+            font-size: 15px;
+            letter-spacing: 0;
+            border-bottom: 1px solid var(--guide-line);
+        }
+        .article-body .vs thead th {
+            font-weight: 500;
+            border-bottom-color: var(--rule-line);
+        }
+        .article-body .vs thead td {
+            width: 10em;
+            border-bottom-color: var(--rule-line);
+        }
+        .article-body .vs tbody th {
+            font-weight: 400;
+            color: var(--ink-secondary);
+        }
+        /* 機轉路徑：左邊是發炎步驟，右邊是擋住它的藥 */
+        .path-stage {
+            position: relative;
+            padding: 12px 0 10px 22px;
+        }
+        .path-stage::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--rule-line);
+        }
+        .path-stage:first-child::before {
+            top: 24px;
+        }
+        .path-stage:last-child::before {
+            bottom: auto;
+            height: 24px;
+        }
+        .path-stage::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 20px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .path-label {
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+        .path-row,
+        .path-span {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+            padding: 6px 0;
+        }
+        .path-row + .path-row {
+            border-top: 1px solid var(--guide-line);
+        }
+        .path-span {
+            padding: 12px 0 12px 22px;
+            border-top: 1px solid var(--rule-line);
+            border-bottom: 1px solid var(--rule-line);
+        }
+        /* 作用時間條 */
+        .bars-group {
+            margin-top: 14px;
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+        .bar-row {
+            display: grid;
+            grid-template-columns: 210px minmax(0, 1fr) 90px;
+            gap: 14px;
+            align-items: center;
+            padding: 5px 0;
+        }
+        .bar-track {
+            position: relative;
+            height: 12px;
+            background: linear-gradient(var(--rule-line), var(--rule-line)) 50% 0 / 1px 100% no-repeat, var(--guide-line);
+        }
+        .bar-fill,
+        .bar-range {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            background: var(--ink-secondary);
+        }
+        .bar-range {
+            opacity: 0.45;
+        }
+        .is-acute .bar-fill,
+        .is-acute .bar-range {
+            background: var(--accent);
+        }
+        .bar-axis {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 104px 0 224px;
+            font-size: 13px;
+            color: var(--ink-secondary);
+        }
+        /* 濃度階梯：顏色愈深，濃度愈高 */
+        .ladder li {
+            display: grid;
+            grid-template-columns: 11em minmax(0, 1fr);
+            gap: 14px;
+            margin-top: 8px;
+            padding: 6px 0 6px 14px;
+            border-left: 6px solid #DDB9B4;
+        }
+        .ladder li:nth-child(2) {
+            border-left-color: #B5665E;
+        }
+        .ladder li:nth-child(3) {
+            border-left-color: var(--accent);
+        }
+        /* 依線索選藥 */
+        .article-body .pick th,
+        .article-body .pick td {
+            padding: 9px 12px 9px 0;
+            font-size: 15px;
+            letter-spacing: 0;
+        }
+        .article-body .pick thead th {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--ink-secondary);
+            border-bottom: 0;
+        }
+        .article-body .pick tbody tr:last-child td {
+            border-bottom-color: var(--guide-line);
+        }
+        .article-body .pick .pick-clue {
+            padding-top: 14px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--rule-line);
+        }
+        .pick td {
+            width: 33.3%;
+        }
+        .pick-sub {
+            color: var(--ink-secondary);
+        }
+        /* 情境複習 */
+        .case-group {
+            margin-top: 18px;
+            padding-bottom: 6px;
+            font-weight: 500;
+            color: var(--ink-primary);
+            border-bottom: 1px solid var(--rule-line);
+        }
+        .case li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+            gap: 16px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--guide-line);
+        }
+        .case-note {
+            display: block;
+            color: var(--ink-secondary);
+        }
+        @media (max-width: 767px) {
+            .article-body .outline-text > .study {
+                margin-left: calc(-1 * var(--marker-offset));
+                width: calc(100% + var(--marker-offset));
+            }
+            /* 手機只並排兩欄，項目名稱移到上方 */
+            .article-body .vs thead td {
+                display: none;
+            }
+            .article-body .vs tr {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                column-gap: 14px;
+                border-bottom: 1px solid var(--guide-line);
+            }
+            .article-body .vs th,
+            .article-body .vs td,
+            .article-body .vs tbody th {
+                width: auto;
+                padding: 0 0 10px;
+                border-bottom: 0;
+            }
+            .article-body .vs thead th {
+                padding-top: 10px;
+            }
+            .article-body .vs tbody th {
+                grid-column: 1 / -1;
+                padding: 9px 0 2px;
+                font-size: 13px;
+            }
+            .bar-row {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 3px 12px;
+                padding: 7px 0;
+            }
+            .bar-track {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+            .bar-axis {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .ladder li {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2px;
+            }
+            .case li {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 6px;
+            }
+        }
     </style>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
@@ -7921,70 +8158,27 @@ ${EMPTY_NOTE}
 <div class="outline-list-root">
   <div class="outline-item">
     <span class="outline-marker">A.</span>
-    <div class="outline-text">致病機轉與藥物作用點
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">作用點</th>
-              <th>在氣喘中的角色</th>
-              <th>對應藥物</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">TSLP</td>
-              <td>上皮受刺激後釋放，啟動 type 2 發炎</td>
-              <td>Tezepelumab</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">IL-4 / IL-13</td>
-              <td>IgE 產生、黏液分泌</td>
-              <td>Dupilumab（阻斷共用的 IL-4Rα）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">IL-5</td>
-              <td>招募並活化 eosinophils</td>
-              <td>
-                <div class="cell-line">Mepolizumab、reslizumab（IL-5）</div>
-                <div class="cell-line">Benralizumab（IL-5 receptor）</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">IgE</td>
-              <td>附著於 mast cells 的 FcεRI，遇過敏原交聯 → degranulation</td>
-              <td>Omalizumab</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Mast cells</td>
-              <td>釋放 histamine、tryptase、leukotrienes、PGD₂</td>
-              <td>Cromolyn、nedocromil、β agonists</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">LTC₄ / LTD₄</td>
-              <td>支氣管收縮、黏膜水腫、黏液分泌</td>
-              <td>
-                <div class="cell-line">Zileuton（抑制合成）</div>
-                <div class="cell-line">Montelukast、zafirlukast（阻斷受體）</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Acetylcholine</td>
-              <td>迷走反射 → 平滑肌收縮、黏液分泌</td>
-              <td>Ipratropium、tiotropium</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">平滑肌 cAMP</td>
-              <td>cAMP↑ → 平滑肌放鬆</td>
-              <td>β agonists、theophylline</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">發炎基因轉錄</td>
-              <td>細胞激素產生、發炎細胞浸潤</td>
-              <td>Corticosteroids</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="outline-text">作用階段
+      <div class="study">
+        <ol class="path">
+          <li class="path-stage"><div class="path-label">1　上皮活化</div>
+            <div class="path-row"><div>釋放 TSLP</div><div>Tezepelumab</div></div>
+          </li>
+          <li class="path-stage"><div class="path-label">2　Type 2 發炎</div>
+            <div class="path-row"><div>IL-4、IL-13 → IgE 與黏液↑</div><div>Dupilumab</div></div>
+            <div class="path-row"><div>IL-5 → 招募 eosinophils</div><div>Mepolizumab、reslizumab、benralizumab</div></div>
+          </li>
+          <li class="path-stage"><div class="path-label">3　Mast cells 活化</div>
+            <div class="path-row"><div>IgE 附著於 mast cells</div><div>Omalizumab</div></div>
+            <div class="path-row"><div>Degranulation，釋放介質</div><div>Cromolyn、β₂ agonists</div></div>
+          </li>
+          <li class="path-stage"><div class="path-label">4　氣道收縮</div>
+            <div class="path-row"><div>Leukotrienes</div><div>Zileuton、montelukast、zafirlukast</div></div>
+            <div class="path-row"><div>Acetylcholine（迷走反射）</div><div>Ipratropium、tiotropium</div></div>
+            <div class="path-row"><div>平滑肌收縮（cAMP↑ 可放鬆）</div><div>β₂ agonists、theophylline</div></div>
+          </li>
+        </ol>
+        <div class="path-span"><div>1–3 的發炎基因轉錄</div><div>Corticosteroids</div></div>
       </div>
       <div class="outline-list">
         <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Histamine、PGD₂、PAF 對急性氣喘的貢獻較次要 → antihistamines 不是主要用藥</span></div>
@@ -7994,31 +8188,14 @@ ${EMPTY_NOTE}
   <div class="outline-item">
     <span class="outline-marker">B.</span>
     <div class="outline-text">雙相反應與用藥
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">項目</th>
-              <th class="col-text">Early response</th>
-              <th class="col-text">Late response</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">時間</td>
-              <td>暴露後立即發生</td>
-              <td>3–6 小時後，持續較久</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">主要變化</td>
-              <td>Mast cells 釋放介質 → 平滑肌收縮、血管滲漏</td>
-              <td>細胞激素招募 eosinophils 與 neutrophils → 水腫、黏液↑、bronchial reactivity↑</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">對應用藥</td>
-              <td>支氣管擴張劑：緩解收縮</td>
-              <td>Corticosteroids：抑制發炎</td>
-            </tr>
+      <div class="study">
+        <table class="vs" role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Early response</th><th role="columnheader">Late response</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">時間</th><td role="cell">立即</td><td role="cell">3–6 小時後，較持久</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">主要細胞</th><td role="cell">Mast cells</td><td role="cell">Eosinophils、neutrophils</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">結果</th><td role="cell">平滑肌收縮</td><td role="cell">水腫、黏液↑、bronchial reactivity↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">使用</th><td role="cell">支氣管擴張劑</td><td role="cell">Corticosteroids</td></tr>
           </tbody>
         </table>
       </div>
@@ -8102,49 +8279,21 @@ ${EMPTY_NOTE}
     </div>
   </div>
   <div class="outline-item">
-    <span class="outline-marker outline-heading">C.</span>
-    <div class="outline-text"><span class="outline-heading">Nonselective agonists</span><span class="outline-sub">｜在氣喘已大多被 β₂-selective agonists 取代</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">藥物</th>
-              <th class="col-nowrap">受體</th>
-              <th class="col-text">特性</th>
-              <th class="col-text">限制與現況</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">Epinephrine</td>
-              <td class="col-nowrap">α、β₁、β₂</td>
-              <td>
-                <div class="cell-line">皮下注射（1 mg/mL 溶液 0.4 mL）或吸入（每 puff 125 mcg）</div>
-                <div class="cell-line">吸入後 15 分鐘內達最大擴張，維持 60–90 分鐘</div>
-              </td>
-              <td>
-                <div class="cell-line">Tachycardia、arrhythmias、angina 惡化</div>
-                <div class="cell-line">現主要用於 anaphylaxis</div>
-                <div class="cell-line">美國唯一的 OTC 氣喘吸入劑，主要指引不建議使用：療效較差，且會延誤就醫與抗發炎治療</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Isoproterenol</td>
-              <td class="col-nowrap">β₁、β₂</td>
-              <td>
-                <div class="cell-line">吸入 80–120 mcg</div>
-                <div class="cell-line">5 分鐘內達最大擴張，維持 60–90 分鐘</div>
-              </td>
-              <td>高劑量吸入 → arrhythmias，曾使氣喘死亡率↑</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Ephedrine</td>
-              <td class="col-nowrap">－</td>
-              <td>與 epinephrine 相比：作用較久、可口服、中樞作用較明顯、效價低很多</td>
-              <td>現已少用於氣喘</td>
-            </tr>
-          </tbody>
-        </table>
+    <span class="outline-marker">C.</span>
+    <div class="outline-text">Nonselective agonists<span class="outline-sub">｜在氣喘已大多被 β₂-selective agonists 取代</span>
+      <div class="outline-list">
+        <div class="outline-item">
+          <span class="outline-marker">1.</span>
+          <div class="outline-text">Epinephrine（α + β₁ + β₂）
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">現主要用於 anaphylaxis</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Tachycardia、arrhythmias、angina 惡化</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">美國有 OTC 吸入劑，但指引不建議用於氣喘</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Isoproterenol（β₁ + β₂）：高劑量吸入 → arrhythmias，曾使氣喘死亡率↑</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">Ephedrine：可口服、作用較久，但中樞作用較明顯</span></div>
       </div>
     </div>
   </div>
@@ -8154,42 +8303,20 @@ ${EMPTY_NOTE}
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
-          <div class="outline-text">三類比較
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap">類別</th>
-                    <th class="col-text">代表藥</th>
-                    <th class="col-text">作用時間</th>
-                    <th class="col-text">氣喘</th>
-                    <th class="col-text">COPD</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">SABA</td>
-                    <td>Albuterol（salbutamol）、levalbuterol、terbutaline、metaproterenol、pirbuterol</td>
-                    <td>15 分鐘內達最大擴張，維持 3–4 小時</td>
-                    <td>需要時緩解症狀</td>
-                    <td>需要時緩解症狀</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">LABA</td>
-                    <td>Salmeterol、formoterol</td>
-                    <td>約 12 小時</td>
-                    <td>須與 ICS 併用</td>
-                    <td>可作為維持治療</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Ultra-LABA</td>
-                    <td>Indacaterol、olodaterol、vilanterol、bambuterol</td>
-                    <td>每日一次</td>
-                    <td>須與 ICS 併用</td>
-                    <td>可單獨使用</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="outline-text">作用時間
+            <div class="study">
+              <div class="bars">
+                <div class="bars-group">急性緩解</div>
+                <div class="bar-row"><div class="bar-name">Epinephrine、isoproterenol</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:4.17%"></span><span class="bar-range" style="left:4.17%;width:2.08%"></span></div><div class="bar-val">60–90 分鐘</div></div>
+                <div class="bar-row"><div class="bar-name">SABA</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:12.50%"></span><span class="bar-range" style="left:12.50%;width:4.17%"></span></div><div class="bar-val">3–4 小時</div></div>
+                <div class="bars-group">規律維持</div>
+                <div class="bar-row"><div class="bar-name">Theophylline（口服）</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:33.33%"></span><span class="bar-range" style="left:33.33%;width:16.67%"></span></div><div class="bar-val">8–12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">LABA</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div class="bar-val">12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Aclidinium</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div class="bar-val">12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Tiotropium、umeclidinium</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div class="bar-val">24 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Ultra-LABA</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div class="bar-val">每日一次</div></div>
+                <div class="bar-axis" aria-hidden="true"><span>0</span><span>12</span><span>24 小時</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -8197,10 +8324,11 @@ ${EMPTY_NOTE}
           <span class="outline-marker outline-heading">2.</span>
           <div class="outline-text"><span class="outline-heading">Short-acting β₂ agonists（SABA）</span>｜急性支氣管收縮最常用
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">結構：與 epinephrine 相比，amino group 的取代基較大，芳香環上 hydroxyl groups 的位置不同</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">與吸入 epinephrine 相比：更有效、作用更久</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">代表：albuterol（salbutamol）、levalbuterol、terbutaline、metaproterenol、pirbuterol</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">結構：與 epinephrine 相比，amino group 的取代基較大，芳香環上 hydroxyl groups 的位置不同</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">與吸入 epinephrine 相比：更有效、作用更久</span></div>
               <div class="outline-item">
-                <span class="outline-marker">c.</span>
+                <span class="outline-marker">d.</span>
                 <div class="outline-text">Levalbuterol：albuterol 的純 R isomer
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">只有 R isomer 能活化 β receptor</span></div>
@@ -8210,7 +8338,7 @@ ${EMPTY_NOTE}
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">d.</span>
+                <span class="outline-marker">e.</span>
                 <div class="outline-text">口服 albuterol / terbutaline
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">起效較慢，tremor、緊張、偶發無力較明顯</span></div>
@@ -8219,7 +8347,7 @@ ${EMPTY_NOTE}
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">e.</span>
+                <span class="outline-marker">f.</span>
                 <div class="outline-text">皮下 terbutaline（0.25 mg）
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">用於重度氣喘需緊急治療，而霧化治療無法取得或無效時</span></div>
@@ -8235,12 +8363,13 @@ ${EMPTY_NOTE}
           <span class="outline-marker outline-heading">3.</span>
           <div class="outline-text"><span class="outline-heading">Long-acting β₂ agonists（LABA）</span>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">長效原因：脂溶性高 → 高濃度溶入平滑肌細胞膜，或附著於受體附近的 mooring molecules</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">與 ICS 併用可改善氣喘控制</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">沒有抗發炎作用 → 氣喘不可單獨使用</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Formoterol 起效快，可同時作為 reliever（見 XI）</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">代表：salmeterol、formoterol</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">長效原因：脂溶性高 → 高濃度溶入平滑肌細胞膜，或附著於受體附近的 mooring molecules</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">與 ICS 併用可改善氣喘控制</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">沒有抗發炎作用 → 氣喘不可單獨使用</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Formoterol 起效快，可同時作為 reliever（見 XI）</span></div>
               <div class="outline-item">
-                <span class="outline-marker">e.</span>
+                <span class="outline-marker">f.</span>
                 <div class="outline-text">Salmeterol 起效慢，以預防為主
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nirmatrelvir / ritonavir（Paxlovid）可能提高其血中濃度，不應併用</span></div>
@@ -8254,8 +8383,9 @@ ${EMPTY_NOTE}
           <span class="outline-marker outline-heading">4.</span>
           <div class="outline-text"><span class="outline-heading">Ultra-long-acting β₂ agonists</span>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">長時間擴張會掩蓋支氣管發炎的症狀 → 氣喘只能與 ICS 併用</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">COPD 可單獨使用</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">代表：indacaterol、olodaterol、vilanterol、bambuterol</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">長時間擴張會掩蓋支氣管發炎的症狀 → 氣喘只能與 ICS 併用</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">COPD 可單獨使用</span></div>
             </div>
           </div>
         </div>
@@ -8397,67 +8527,19 @@ ${EMPTY_NOTE}
     </div>
   </div>
   <div class="outline-item">
-    <span class="outline-marker outline-heading">C.</span>
-    <div class="outline-text"><span class="outline-heading">藥效學</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">系統</th>
-              <th class="col-wide">作用</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">中樞神經</td>
-              <td>
-                <div class="cell-line">輕度皮質喚醒、警覺↑、疲勞延後，以 caffeine 最明顯</div>
-                <div class="cell-line">一杯咖啡約含 caffeine 100 mg：敏感者可出現緊張、失眠，氣喘病人可有輕微支氣管擴張</div>
-                <div class="cell-line">達有效支氣管擴張的較高劑量：緊張、tremor</div>
-                <div class="cell-line">極高劑量：medullary stimulation、convulsions，甚至死亡</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">心血管</td>
-              <td>
-                <div class="cell-line">Positive chronotropic 與 inotropic effects</div>
-                <div class="cell-line">低濃度：抑制交感神經 presynaptic adenosine receptors → catecholamine 釋放↑</div>
-                <div class="cell-line">較高濃度（&gt; 10 μmol/L）：PDE 抑制、cAMP↑ → calcium influx 可能↑</div>
-                <div class="cell-line">極高濃度（&gt; 100 μmol/L）：sarcoplasmic reticulum 回收 calcium 受損</div>
-                <div class="cell-line">一般飲用量：輕微 tachycardia、cardiac output↑、周邊阻力↑，敏感者可發生 arrhythmias</div>
-                <div class="cell-line">高劑量：放鬆血管平滑肌，但腦血管收縮</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">胃腸道</td>
-              <td>
-                <div class="cell-line">胃酸與消化酶分泌↑</div>
-                <div class="cell-line">去咖啡因咖啡仍強烈刺激分泌 → 咖啡的主要促泌物不是 caffeine</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">腎臟</td>
-              <td>
-                <div class="cell-line">弱利尿作用，以 theophylline 較明顯：GFR↑、腎小管 sodium 再吸收↓</div>
-                <div class="cell-line">無治療價值，但可部分抵銷血壓上升</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">平滑肌</td>
-              <td>
-                <div class="cell-line">支氣管擴張：主要治療作用，不產生 tolerance，但劑量受 CNS 副作用限制</div>
-                <div class="cell-line">足夠濃度下可抑制抗原引起的 histamine 釋放</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">骨骼肌</td>
-              <td>
-                <div class="cell-line">收縮力↑，並可逆轉 COPD 病人的 diaphragm 疲勞</div>
-                <div class="cell-line">改善對 hypoxia 的通氣反應、減輕 dyspnea，即使氣流阻塞不可逆</div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <span class="outline-marker">C.</span>
+    <div class="outline-text">藥效學
+      <div class="study">
+        <ol class="ladder">
+          <li><div>低濃度（約一杯咖啡）</div><div>警覺↑、疲勞延後，敏感者緊張、失眠</div></li>
+          <li><div>支氣管擴張濃度</div><div>支氣管擴張，同時出現緊張、tremor</div></li>
+          <li><div>更高濃度</div><div>Arrhythmias、convulsions，甚至死亡</div></li>
+        </ol>
+      </div>
+      <div class="outline-list">
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">心臟：心跳與收縮力↑，敏感者可出現 arrhythmias</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Diaphragm：收縮力↑、疲勞↓ → 減輕 COPD 的 dyspnea</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">其他：弱利尿作用、胃酸分泌↑</span></div>
       </div>
     </div>
   </div>
@@ -8575,34 +8657,10 @@ ${EMPTY_NOTE}
         </div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
-          <div class="outline-text">單次吸入劑量與作用時間
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap">藥物</th>
-                    <th class="col-nowrap">劑量</th>
-                    <th class="col-nowrap">作用時間</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">Tiotropium</td>
-                    <td class="col-nowrap">18 mcg</td>
-                    <td class="col-nowrap">24 小時</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Umeclidinium</td>
-                    <td class="col-nowrap">62.5 mcg</td>
-                    <td class="col-nowrap">24 小時</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Aclidinium</td>
-                    <td class="col-nowrap">400 mcg</td>
-                    <td class="col-nowrap">12 小時，每日兩次</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="outline-text">作用時間
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Tiotropium、umeclidinium：24 小時，每日一次</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Aclidinium：12 小時，每日兩次</span></div>
             </div>
           </div>
         </div>
@@ -8853,45 +8911,13 @@ ${EMPTY_NOTE}
   <div class="outline-item">
     <span class="outline-marker outline-heading">B.</span>
     <div class="outline-text"><span class="outline-heading">藥物比較</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">項目</th>
-              <th class="col-text">Zileuton</th>
-              <th class="col-text">Zafirlukast</th>
-              <th class="col-text">Montelukast</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">機轉</td>
-              <td>抑制 5-lipoxygenase → leukotrienes 合成↓</td>
-              <td>CysLT₁（LTD₄ receptor）antagonist</td>
-              <td>CysLT₁（LTD₄ receptor）antagonist</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">口服劑量</td>
-              <td>1200 mg（sustained-release），每日兩次</td>
-              <td>20 mg，每日兩次</td>
-              <td>
-                <div class="cell-line">成人 10 mg，每日一次</div>
-                <div class="cell-line">兒童 4–5 mg，每日一次</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">特點</td>
-              <td>
-                <div class="cell-line">療效略優於 montelukast</div>
-                <div class="cell-line">須定期監測肝功能</div>
-              </td>
-              <td>－</td>
-              <td>
-                <div class="cell-line">最常處方</div>
-                <div class="cell-line">不受進食影響、不需監測肝功能</div>
-                <div class="cell-line">核准用於 12 個月以上兒童</div>
-              </td>
-            </tr>
+      <div class="study">
+        <table class="vs" role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Zileuton</th><th role="columnheader">Montelukast / zafirlukast</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">作用點</th><td role="cell">抑制 5-lipoxygenase → leukotrienes 合成↓</td><td role="cell">阻斷 CysLT₁ receptor</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">服用次數</th><td role="cell">每日兩次</td><td role="cell">Montelukast 每日一次、zafirlukast 每日兩次</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">注意事項</th><td role="cell">定期監測肝功能</td><td role="cell">Montelukast：neuropsychiatric events（boxed warning）</td></tr>
           </tbody>
         </table>
       </div>
@@ -8987,78 +9013,26 @@ ${EMPTY_NOTE}
   <div class="outline-item">
     <span class="outline-marker outline-heading">B.</span>
     <div class="outline-text"><span class="outline-heading">藥物比較</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">藥物</th>
-              <th class="col-nowrap">標靶</th>
-              <th class="col-nowrap">Isotype</th>
-              <th class="col-nowrap">給藥</th>
-              <th class="col-text">氣喘適用對象</th>
-            </tr>
-          </thead>
+      <div class="study">
+        <table class="pick">
+          <thead><tr><th scope="col">藥物</th><th scope="col">標靶</th><th scope="col">給藥</th></tr></thead>
           <tbody>
-            <tr>
-              <td class="col-nowrap">Omalizumab</td>
-              <td class="col-nowrap">IgE</td>
-              <td class="col-nowrap">Humanized IgG1</td>
-              <td class="col-nowrap">
-                <div class="cell-line">SC</div>
-                <div class="cell-line">每 2–4 週</div>
-              </td>
-              <td>Moderate to severe，具 perennial 過敏原致敏（≥ 6 歲）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Mepolizumab</td>
-              <td class="col-nowrap">IL-5</td>
-              <td class="col-nowrap">Humanized IgG1</td>
-              <td class="col-nowrap">
-                <div class="cell-line">SC</div>
-                <div class="cell-line">每 4 週</div>
-              </td>
-              <td>Severe eosinophilic（≥ 6 歲）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Reslizumab</td>
-              <td class="col-nowrap">IL-5</td>
-              <td class="col-nowrap">Humanized IgG4</td>
-              <td class="col-nowrap">
-                <div class="cell-line">IV</div>
-                <div class="cell-line">每 4 週</div>
-              </td>
-              <td>Severe eosinophilic（≥ 18 歲）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Benralizumab</td>
-              <td class="col-nowrap">IL-5 receptor</td>
-              <td class="col-nowrap">Humanized IgG1</td>
-              <td class="col-nowrap">
-                <div class="cell-line">SC</div>
-                <div class="cell-line">每 4–8 週</div>
-              </td>
-              <td>Severe eosinophilic（≥ 12 歲）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Dupilumab</td>
-              <td class="col-nowrap">IL-4Rα</td>
-              <td class="col-nowrap">Human IgG4</td>
-              <td class="col-nowrap">
-                <div class="cell-line">SC</div>
-                <div class="cell-line">每 2 週</div>
-              </td>
-              <td>Moderate to severe eosinophilic，或 corticosteroid-dependent（≥ 6 歲）</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Tezepelumab</td>
-              <td class="col-nowrap">TSLP</td>
-              <td class="col-nowrap">Human IgG2</td>
-              <td class="col-nowrap">
-                <div class="cell-line">SC</div>
-                <div class="cell-line">每 4 週</div>
-              </td>
-              <td>Severe（≥ 12 歲）</td>
-            </tr>
+            <tr><th class="pick-clue" colspan="3" scope="rowgroup">Perennial 過敏原致敏</th></tr>
+            <tr><td>Omalizumab</td><td>IgE</td><td>每 2–4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th class="pick-clue" colspan="3" scope="rowgroup">Eosinophils↑</th></tr>
+            <tr><td>Mepolizumab</td><td>IL-5</td><td>每 4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+            <tr><td>Reslizumab</td><td>IL-5</td><td>每 4 週（IV）<div class="pick-sub">≥ 18 歲</div></td></tr>
+            <tr><td>Benralizumab</td><td>IL-5 receptor</td><td>每 4–8 週<div class="pick-sub">≥ 12 歲</div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th class="pick-clue" colspan="3" scope="rowgroup">Eosinophils↑，或依賴口服 corticosteroid</th></tr>
+            <tr><td>Dupilumab</td><td>IL-4Rα（IL-4 + IL-13）</td><td>每 2 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th class="pick-clue" colspan="3" scope="rowgroup">不需 biomarker</th></tr>
+            <tr><td>Tezepelumab</td><td>TSLP</td><td>每 4 週<div class="pick-sub">≥ 12 歲</div></td></tr>
           </tbody>
         </table>
       </div>
@@ -9215,36 +9189,14 @@ ${EMPTY_NOTE}
   <div class="outline-item">
     <span class="outline-marker">A.</span>
     <div class="outline-text">T2-high 與 T2-low asthma<span class="outline-sub">｜約各佔一半</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">項目</th>
-              <th class="col-text">T2-high</th>
-              <th class="col-text">T2-low（non-T2）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">氣道上皮基因</td>
-              <td>IL-13 誘導的 periostin、CLCA1、serpinB2 過度表現</td>
-              <td>無過度表現</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">特徵</td>
-              <td>痰液與血液 eosinophilia、skin test 陽性、IgE↑、特定 mucin genes 表現↑</td>
-              <td>上述特徵較不明顯</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">ICS 8 週後的 FEV₁</td>
-              <td>改善</td>
-              <td>未改善</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Mometasone 與<br>tiotropium 比較</td>
-              <td>Mometasone 反應較佳</td>
-              <td>兩者無差異</td>
-            </tr>
+      <div class="study">
+        <table class="vs" role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">T2-high</th><th role="columnheader">T2-low</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">特徵</th><td role="cell">痰液與血液 eosinophils↑、IgE↑、skin test 陽性</td><td role="cell">不明顯</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">IL-13 誘導基因</th><td role="cell">表現↑</td><td role="cell">未增加</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">ICS 8 週後 FEV₁</th><td role="cell">改善</td><td role="cell">未改善</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">ICS 與 tiotropium 比較</th><td role="cell">ICS 較佳</td><td role="cell">無差異</td></tr>
           </tbody>
         </table>
       </div>
@@ -9274,15 +9226,6 @@ ${EMPTY_NOTE}
       </div>
     </div>
   </div>
-  <div class="outline-item">
-    <span class="outline-marker">D.</span>
-    <div class="outline-text">初級預防
-      <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">嬰兒期嚴格避免抗原：已證實無效</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Probiotics / prebiotics：仍在研究</span></div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <h2>XI. Clinical Management of Asthma</h2>
@@ -9290,46 +9233,13 @@ ${EMPTY_NOTE}
   <div class="outline-item">
     <span class="outline-marker">A.</span>
     <div class="outline-text">評估<span class="outline-sub">｜兩個時間面向</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">項目</th>
-              <th class="col-text">現在：impairment</th>
-              <th class="col-text">未來：risk</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">內容</td>
-              <td>咳嗽、夜間醒來、呼吸急促，影響運動與日常活動</td>
-              <td>Exacerbation、肺功能漸進性喪失</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">評估方式</td>
-              <td>
-                <div class="cell-line">症狀頻率與嚴重度</div>
-                <div class="cell-line">β agonist 急救使用頻率</div>
-                <div class="cell-line">夜間醒來頻率</div>
-                <div class="cell-line">運動能力</div>
-                <div class="cell-line">Spirometry</div>
-              </td>
-              <td>
-                <div class="cell-line">最佳預測因子：過去 exacerbation 的頻率與嚴重度</div>
-                <div class="cell-line">FEV₁↓</div>
-                <div class="cell-line">肺功能不穩定（每次回診差異大、對支氣管擴張劑反應大）</div>
-                <div class="cell-line">極度 bronchial reactivity</div>
-                <div class="cell-line">血液或痰液 eosinophils↑、exhaled nitric oxide↑</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">治療重點</td>
-              <td>
-                <div class="cell-line">輕症：需要時使用支氣管擴張劑</div>
-                <div class="cell-line">較重者：長期 controller，如 ICS</div>
-              </td>
-              <td>依危險因子加強治療，預防 exacerbation</td>
-            </tr>
+      <div class="study">
+        <table class="vs" role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Impairment</th><th role="columnheader">Risk</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">內容</th><td role="cell">目前症狀與活動受限</td><td role="cell">未來 exacerbation 與肺功能喪失</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">評估</th><td role="cell">症狀、夜間醒來、急救用藥頻率、活動能力、spirometry</td><td role="cell">過去的 exacerbation（最佳預測因子）、FEV₁ 低或不穩定、eosinophils↑、exhaled nitric oxide↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">治療</th><td role="cell">輕症需要時使用支氣管擴張劑，較重者加長期 controller</td><td role="cell">依危險因子加強治療</td></tr>
           </tbody>
         </table>
       </div>
@@ -9472,40 +9382,21 @@ ${EMPTY_NOTE}
 <h2>XII. Treatment of COPD</h2>
 <div class="outline-list-root">
   <div class="outline-item">
-    <span class="outline-marker outline-heading">A.</span>
-    <div class="outline-text"><span class="outline-heading">與氣喘的差異</span><span class="outline-sub">｜影響用藥選擇</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">項目</th>
-              <th class="col-text">Asthma</th>
-              <th class="col-text">COPD</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">主要發炎細胞</td>
-              <td>Eosinophils</td>
-              <td>Neutrophils</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">氣流阻塞</td>
-              <td>可逆</td>
-              <td>治療後無法完全恢復</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">ICS 反應</td>
-              <td>佳，為主要 controller</td>
-              <td>差，即使高劑量</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">肺功能</td>
-              <td>－</td>
-              <td>隨時間漸進性喪失，持續吸菸者尤其明顯</td>
-            </tr>
+    <span class="outline-marker">A.</span>
+    <div class="outline-text">與氣喘的差異<span class="outline-sub">｜影響用藥選擇</span>
+      <div class="study">
+        <table class="vs" role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Asthma</th><th role="columnheader">COPD</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">主要發炎細胞</th><td role="cell">Eosinophils</td><td role="cell">Neutrophils</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">氣流阻塞</th><td role="cell">可逆</td><td role="cell">無法完全恢復</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">ICS 反應</th><td role="cell">佳</td><td role="cell">差，且細菌性肺炎風險↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">維持治療</th><td role="cell">ICS 為主</td><td role="cell">LABA、LAMA 為主</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="outline-list">
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">COPD 的肺功能會漸進性喪失，持續吸菸者尤其明顯</span></div>
       </div>
     </div>
   </div>
@@ -9571,112 +9462,33 @@ ${EMPTY_NOTE}
   </div>
 </div>
 
-<h2>XIII. Summary</h2>
+<h2>XIII. Review</h2>
 <div class="outline-list-root">
   <div class="outline-item">
     <span class="outline-marker outline-heading">A.</span>
-    <div class="outline-text"><span class="outline-heading">藥物總表</span>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">類別</th>
-              <th class="col-text">代表藥</th>
-              <th class="col-text">機轉</th>
-              <th class="col-text">臨床定位</th>
-              <th class="col-text">毒性</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">SABA</td>
-              <td>Albuterol</td>
-              <td>選擇性 β₂ agonist → cAMP↑</td>
-              <td>急性氣喘支氣管痙攣首選、COPD</td>
-              <td>
-                <div class="cell-line">Tremor、tachycardia</div>
-                <div class="cell-line">過量：arrhythmias</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">LABA</td>
-              <td>Salmeterol、formoterol、vilanterol</td>
-              <td>同上，作用 12–24 小時</td>
-              <td>預防 exacerbation，可增強 corticosteroids 作用</td>
-              <td>
-                <div class="cell-line">Tremor、tachycardia</div>
-                <div class="cell-line">過量：arrhythmias</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Nonselective<br>agonists</td>
-              <td>Epinephrine、isoproterenol</td>
-              <td>α + β 或 β₁ + β₂ agonist</td>
-              <td>Epinephrine 用於 anaphylaxis，氣喘少用</td>
-              <td>心血管作用明顯</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Antimuscarinics</td>
-              <td>Ipratropium、tiotropium</td>
-              <td>競爭性阻斷 muscarinic receptors</td>
-              <td>COPD 維持治療、氣喘附加治療</td>
-              <td>Dry mouth、urinary retention</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">ICS</td>
-              <td>Fluticasone、budesonide、beclomethasone</td>
-              <td>改變基因表現 → 發炎介質↓</td>
-              <td>Persistent asthma 的 controller、COPD 輔助、鼻炎（鼻用）</td>
-              <td>口咽 candidiasis、聲帶變化</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Systemic<br>corticosteroids</td>
-              <td>Prednisone（口服）、methylprednisolone（注射）</td>
-              <td>同 ICS，作用 12–24 小時</td>
-              <td>重度 exacerbation</td>
-              <td>多系統毒性</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Mast cell<br>stabilizers</td>
-              <td>Cromolyn、nedocromil</td>
-              <td>抑制 mast cells 與發炎細胞活化</td>
-              <td>預防過敏原誘發的 bronchospasm</td>
-              <td>咳嗽</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Methylxanthines</td>
-              <td>Theophylline</td>
-              <td>未確定：PDE 抑制、adenosine receptor 拮抗</td>
-              <td>氣喘與 COPD，現已少用</td>
-              <td>Therapeutic index 窄，nausea、tremor、arrhythmias</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">PDE4 inhibitor</td>
-              <td>Roflumilast</td>
-              <td>選擇性抑制 PDE4</td>
-              <td>COPD</td>
-              <td>Therapeutic ratio 優於 theophylline</td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Leukotriene<br>inhibitors</td>
-              <td>Montelukast、zafirlukast、zileuton</td>
-              <td>阻斷 LTD₄ receptor，或抑制 5-lipoxygenase</td>
-              <td>氣喘預防，尤其兒童與 aspirin-induced asthma</td>
-              <td>
-                <div class="cell-line">整體低</div>
-                <div class="cell-line">Montelukast：neuropsychiatric events</div>
-                <div class="cell-line">Zileuton：須監測肝功能</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="col-nowrap">Monoclonal<br>antibodies</td>
-              <td>見 IX</td>
-              <td>阻斷 IgE、IL-5、IL-4Rα 或 TSLP</td>
-              <td>控制不佳的 moderate to severe asthma</td>
-              <td>注射部位反應、少見 anaphylaxis</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="outline-text"><span class="outline-heading">情境選藥</span>
+      <div class="study">
+        <div class="case-group">急性發作</div>
+        <ul class="case">
+          <li><div>急性 wheezing、呼吸急促</div><div>SABA（albuterol）<span class="case-note">15 分鐘內達最大擴張，注意 tremor、tachycardia</span></div></li>
+          <li><div>急診的嚴重氣流阻塞</div><div>SABA + ipratropium<span class="case-note">併用可降低住院率</span></div></li>
+          <li><div>使用支氣管擴張劑後改善不足</div><div>全身性 corticosteroids<span class="case-note">短期使用，多數 5–10 天停用</span></div></li>
+        </ul>
+        <div class="case-group">氣喘長期控制</div>
+        <ul class="case">
+          <li><div>急救用藥 &gt; 2 次/週</div><div>低劑量 ICS<span class="case-note">吸藥後漱口，預防 oral candidiasis</span></div></li>
+          <li><div>使用 ICS 仍控制不佳</div><div>加 LABA<span class="case-note">無抗發炎作用，不可單獨使用</span></div></li>
+          <li><div>單一吸入器兼具控制與急救</div><div>ICS / formoterol（SMART）<span class="case-note">Formoterol 起效快</span></div></li>
+          <li><div>不願使用 ICS，合併 allergic rhinitis</div><div>Montelukast<span class="case-note">注意 neuropsychiatric events</span></div></li>
+          <li><div>AERD</div><div>Leukotriene pathway inhibitors<span class="case-note">COX-1 受抑制後，代謝轉向 leukotrienes</span></div></li>
+          <li><div>ICS + LABA 仍控制不佳</div><div>加 tiotropium 或 monoclonal antibody<span class="case-note">依 eosinophils、IgE 等選擇</span></div></li>
+        </ul>
+        <div class="case-group">COPD</div>
+        <ul class="case">
+          <li><div>持續運動性 dyspnea</div><div>LABA、LAMA 或併用<span class="case-note">規律使用</span></div></li>
+          <li><div>每年 exacerbation ≥ 2 次</div><div>每日 ICS<span class="case-note">注意細菌性肺炎風險↑</span></div></li>
+          <li><div>Acute exacerbation</div><div>處置同氣喘 + antibiotics<span class="case-note">常合併下呼吸道細菌感染</span></div></li>
+        </ul>
       </div>
     </div>
   </div>
