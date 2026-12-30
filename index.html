@@ -625,6 +625,58 @@
         .article-body .cell-line + .cell-line {
             margin-top: 0.45em;
         }
+        /* 漸變圖：滑桿兩端對齊第一欄與最後一欄的中心（150/680 與 640/680） */
+        .gradient-inner {
+            min-width: 640px;
+            max-width: 820px;
+            padding-bottom: 4px;
+        }
+        .gradient-inner svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .gradient-inner text {
+            font-size: 12px;
+            fill: var(--ink-primary);
+        }
+        .gradient-inner line {
+            stroke: var(--ink-secondary);
+            stroke-dasharray: 4 4;
+        }
+        .gradient-cursor {
+            fill: var(--guide-line);
+        }
+        .gradient-range {
+            -webkit-appearance: none;
+            appearance: none;
+            display: block;
+            height: 28px;
+            margin: 0 0 0 calc(22.0588% - 8px);
+            width: calc(72.0588% + 16px);
+            background: linear-gradient(var(--ink-secondary), var(--ink-secondary)) center / 100% 1px no-repeat;
+            cursor: pointer;
+        }
+        .gradient-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+        }
+        .gradient-range::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border: none;
+            background: var(--accent);
+        }
+        .article-body .outline-list-root .gradient-wrap {
+            margin-bottom: 0.4em;
+        }
+        .gradient-note {
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+        }
         .article-body .col-nowrap {
             white-space: nowrap;
         }
@@ -793,7 +845,7 @@
                             {
                                 num: "13", id: "ch-13", title: "Respiratory System",
                                 content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2026.12.27</p>
+<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2026.12.30</p>
 
 <h2>I. Overview of the Respiratory System</h2>
 <div class="outline-list-root">
@@ -823,12 +875,12 @@
                 <div class="outline-text">內分泌與局部訊號調節
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Pulmonary endothelial cells：angiotensin-converting enzyme（ACE）</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Pulmonary neuroendocrine cells：分泌 amines 與 neuropeptides</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Small granule cells（pulmonary neuroendocrine cells）：分泌 amines 與 neuropeptides</span></div>
                   </div>
                 </div>
               </div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">免疫防禦</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">酸鹼平衡：調節 CO₂ 排出參與血液 pH 調控</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">酸鹼平衡：藉由排出 CO₂ 調節血液 pH</span></div>
             </div>
           </div>
         </div>
@@ -869,7 +921,7 @@
                       </div>
                     </div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">第 5–7 週：maxillary prominences 向內側生長，與 lateral nasal prominences 相鄰並融合</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Medial nasal prominences 向中線靠近並融合，參與鼻中央構造及 intermaxillary segment 形成</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Medial nasal prominences 向中線靠近並融合，形成鼻中央構造與 intermaxillary segment</span></div>
                     <div class="outline-item">
                       <span class="outline-marker">(5)</span>
                       <div class="outline-text">
@@ -895,7 +947,7 @@
                       </div>
                     </div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Secondary palate 形成後，後鼻孔位置改變，形成 definitive choanae，連接 nasal cavity 與 nasopharynx</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Nasal cavity lateral wall 發育形成 superior／middle／inferior nasal conchae</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Nasal cavity lateral wall 發育形成 superior / middle / inferior nasal conchae</span></div>
                     <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">Nasal cavity 頂端 ectoderm 特化形成 olfactory epithelium</span></div>
                     <div class="outline-item"><span class="outline-marker">(6)</span><span class="outline-text">Paranasal sinuses：鼻腔黏膜向周圍骨骼延伸形成的含氣腔</span></div>
                   </div>
@@ -927,8 +979,8 @@
                 <span class="outline-marker">e.</span>
                 <div class="outline-text">鼻部構造來源
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal bridge：主要由 frontonasal prominence 參與形成</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Nasal tip、中央鼻部：主要與 medial nasal prominences 有關</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal bridge：源自 frontonasal prominence</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Nasal tip、中央鼻部：源自 medial nasal prominences</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Nasal alae：lateral nasal prominences</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Nasal septum：由鼻部中央發育組織向下延伸形成</span></div>
                     <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">Nasal cavities：nasal pits → nasal sacs</span></div>
@@ -950,7 +1002,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Epithelium + glands：foregut endoderm</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Smooth muscle + cartilage + connective tissue：splanchnic mesoderm</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">肺部支持組織與血管周圍結締組織：主要源自 splanchnic mesoderm</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">肺部支持組織與血管周圍結締組織：splanchnic mesoderm</span></div>
                   </div>
                 </div>
               </div>
@@ -977,7 +1029,7 @@
                 <div class="outline-text">Larynx 胚胎來源
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">上皮：endoderm</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">軟骨與支持組織：主要來自第 4、6 pharyngeal arches 相關間葉</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">軟骨與支持組織：第 4、6 pharyngeal arches 間葉</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Epiglottis：與第 3、4 pharyngeal arches 相關的 hypopharyngeal eminence 發育有關</span></div>
                     <div class="outline-item">
                       <span class="outline-marker">(4)</span>
@@ -1028,7 +1080,7 @@
                       <span class="outline-marker">(1)</span>
                       <div class="outline-text">
                         <div>Embryonic period（第 4–7 週）</div>
-                        <div>→ Lung bud + primary bronchi + lobar／segmental bronchi</div>
+                        <div>→ Lung bud + primary bronchi + lobar / segmental bronchi</div>
                       </div>
                     </div>
                     <div class="outline-item">
@@ -1046,8 +1098,8 @@
                         <div>Canalicular period（約第 16–26 週）</div>
                         <div>→ Respiratory bronchioles + alveolar ducts 開始形成</div>
                         <div>→ 微血管增加並靠近呼吸上皮</div>
-                        <div>→ Type I／Type II pneumocytes 開始分化</div>
-                        <div>→ Blood-air barrier 逐漸形成</div>
+                        <div>→ Type I / type II alveolar cells 開始分化</div>
+                        <div>→ Air-blood barrier 逐漸形成</div>
                         <div>→ Surfactant 開始合成</div>
                       </div>
                     </div>
@@ -1057,7 +1109,7 @@
                         <div>Saccular period（約第 24–38 週）</div>
                         <div>→ Terminal sacs 增加</div>
                         <div>→ 肺泡上皮與微血管更加接近</div>
-                        <div>→ Blood-air barrier 變薄</div>
+                        <div>→ Air-blood barrier 變薄</div>
                         <div>→ Surfactant 產量增加</div>
                       </div>
                     </div>
@@ -1077,8 +1129,8 @@
                 <span class="outline-marker">f.</span>
                 <div class="outline-text">胎兒肺部成熟重點
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Type I cells：形成薄的氣體交換表面</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Type II cells：分泌 surfactant</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Type I alveolar cells：形成薄的氣體交換表面</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Type II alveolar cells：分泌 surfactant</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Surfactant 約於胎兒中期開始合成，之後隨胎齡逐漸增加</span></div>
                   </div>
                 </div>
@@ -1128,7 +1180,7 @@
                       <span class="outline-marker">(2)</span>
                       <div class="outline-text">
                         <div>Pleuroperitoneal membranes</div>
-                        <div>→ 參與後外側橫膈膜形成</div>
+                        <div>→ 形成橫膈膜後外側部分</div>
                       </div>
                     </div>
                     <div class="outline-item">
@@ -1140,9 +1192,11 @@
                     </div>
                     <div class="outline-item">
                       <span class="outline-marker">(4)</span>
-                      <div class="outline-text">
-                        <div>Muscular ingrowth from body wall</div>
-                        <div>→ 周邊肌性部分；肌肉前驅細胞源自 cervical somites（C3–C5）</div>
+                      <div class="outline-text">Muscular ingrowth from body wall
+                        <div class="outline-list">
+                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">形成周邊肌性部分</span></div>
+                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">肌肉前驅細胞源自 cervical somites（C3–C5）</span></div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1244,7 +1298,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal cavities</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Nasopharynx</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Oropharynx／laryngopharynx</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Oropharynx / laryngopharynx</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Larynx</span></div>
                     <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">Trachea</span></div>
                     <div class="outline-item"><span class="outline-marker">(6)</span><span class="outline-text">Main（primary）bronchi</span></div>
@@ -1265,8 +1319,9 @@
                 <span class="outline-marker">c.</span>
                 <div class="outline-text">氣道分支
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">經典模型約 23 代分支，實際依個體與分類方式而異</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Terminal bronchiole 是 conducting portion 的最後一段</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Weibel 模型：氣道共約 23 代分支，純傳導的只有前 16 代</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">實際代數依個體與分類方式而異</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Terminal bronchiole 是 conducting portion 的最後一段</span></div>
                   </div>
                 </div>
               </div>
@@ -1291,7 +1346,7 @@
                 <div class="outline-text">功能
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Respiratory bronchioles：氣體交換開始，兼具傳導功能</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Alveolar ducts／sacs：肺泡氣體交換通道與腔室</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Alveolar ducts / sacs：肺泡氣體交換通道與腔室</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Alveoli：主要氣體交換場所</span></div>
                   </div>
                 </div>
@@ -1307,8 +1362,8 @@
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">主要場所
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal cavities：主要負責吸入空氣的過濾、加溫與濕潤</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">下呼吸道 conducting airways 亦持續參與空氣調節</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal cavities：過濾、加溫、濕潤吸入空氣</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">下呼吸道 conducting airways：持續調節空氣</span></div>
                   </div>
                 </div>
               </div>
@@ -1336,7 +1391,7 @@
                 <div class="outline-text">加溫與濕潤機制
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal conchae：增加黏膜接觸面積、產生氣流擾動</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Lamina propria：豐富血管網絡，協助熱交換</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Lamina propria：豐富血管網絡，提供熱交換</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Seromucous glands：分泌液體，濕潤吸入空氣及黏膜</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">呼氣時 nasal mucosa 可回收部分熱量與水分</span></div>
                   </div>
@@ -1362,7 +1417,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Nasal septum：由骨質與軟骨構成，分隔左右鼻腔</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Medial wall：nasal septum</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Lateral wall：具有 nasal conchae</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Lateral wall：nasal conchae</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Floor：hard palate + soft palate</span></div>
               <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Roof：鄰近 anterior cranial fossa</span></div>
             </div>
@@ -1395,7 +1450,7 @@
                 <div class="outline-text">上皮與附屬構造
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Stratified squamous epithelium</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">前部延續皮膚，部分區域具有 keratinization</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">前部延續皮膚，部分區域有 keratinization</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Vibrissae</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Sebaceous glands + sweat glands</span></div>
                   </div>
@@ -1436,7 +1491,7 @@
                 <div class="outline-text">上皮
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Ciliated pseudostratified columnar epithelium</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">主要細胞組成與呼吸道 respiratory epithelium 相同</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">細胞組成與 trachea 的 respiratory epithelium 相同</span></div>
                   </div>
                 </div>
               </div>
@@ -1444,7 +1499,7 @@
                 <span class="outline-marker">c.</span>
                 <div class="outline-text">側壁構造
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Superior／middle／inferior nasal conchae</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Superior / middle / inferior nasal conchae</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Conchae 增加表面積與氣流擾動</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">提高空氣與黏膜接觸程度</span></div>
                   </div>
@@ -1454,7 +1509,7 @@
                 <span class="outline-marker">d.</span>
                 <div class="outline-text">Lamina propria
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">與 periosteum／perichondrium 緊密連接</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">與 periosteum / perichondrium 緊密連接</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">含豐富 capillary network、venous plexuses</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">含 seromucous glands</span></div>
                   </div>
@@ -1484,7 +1539,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Respiratory epithelium + lamina propria 構成黏膜防禦屏障</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">含 secretory IgA、lymphocytes、plasma cells、macrophages、mast cells 等</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">BALT／MALT 參與局部抗原辨識及免疫調節</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">NALT / MALT：辨識局部抗原、調節免疫</span></div>
                   </div>
                 </div>
               </div>
@@ -1565,7 +1620,7 @@
                           <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">單一 dendrite 向上延伸</span></div>
                           <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">末端膨大形成 olfactory vesicle</span></div>
                           <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">延伸出多根 nonmotile olfactory cilia</span></div>
-                          <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">Cilia 膜上具有 odorant receptors</span></div>
+                          <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">Cilia 膜上有 odorant receptors</span></div>
                         </div>
                       </div>
                     </div>
@@ -1608,7 +1663,7 @@
                         <div class="outline-list">
                           <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">高柱狀細胞</span></div>
                           <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">Nuclei 位於上皮較表層</span></div>
-                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">頂端具有 microvilli</span></div>
+                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">頂端有 microvilli</span></div>
                           <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">含豐富 mitochondria、smooth endoplasmic reticulum、Golgi apparatus</span></div>
                         </div>
                       </div>
@@ -1617,8 +1672,8 @@
                       <span class="outline-marker">(2)</span>
                       <div class="outline-text">功能
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">提供嗅覺神經元機械與代謝支持</span></div>
-                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">參與離子、代謝物與局部微環境調節</span></div>
+                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">提供 olfactory receptor cells 機械與代謝支持</span></div>
+                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">調節離子、代謝物與局部微環境</span></div>
                           <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">頂端 junctional complex 幫助維持上皮屏障</span></div>
                           <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">Olfactory mucus 中可含 odorant-binding proteins（OBPs）</span></div>
                         </div>
@@ -1645,9 +1700,9 @@
                       <span class="outline-marker">(3)</span>
                       <div class="outline-text">功能
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">Stem／progenitor cells</span></div>
-                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">補充 olfactory receptor neurons</span></div>
-                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">參與 sustentacular cells 等上皮細胞的更新與修復</span></div>
+                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">Stem / progenitor cells</span></div>
+                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">補充 olfactory receptor cells</span></div>
+                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">更新與修復 sustentacular cells 等上皮細胞</span></div>
                         </div>
                       </div>
                     </div>
@@ -1658,39 +1713,14 @@
                 <span class="outline-marker">f.</span>
                 <div class="outline-text">Microvillar cells
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">少數具有 microvilli 的細胞</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">部分具有 chemosensory 特性</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">數量少，頂端有 microvilli</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">部分有 chemosensory 特性</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">功能與細胞分型仍有研究，不與典型呼吸道 brush cells 完全等同</span></div>
                   </div>
                 </div>
               </div>
               <div class="outline-item">
                 <span class="outline-marker">g.</span>
-                <div class="outline-text">Olfactory transduction｜嗅覺訊號傳導
-                  <div class="outline-list">
-                    <div class="outline-item">
-                      <span class="outline-marker">(1)</span>
-                      <div class="outline-text">
-                        <div>發生位置：olfactory receptor cell 的 cilia</div>
-                        <div>→ Odorant molecules 溶於 olfactory mucus</div>
-                        <div>→ 與 cilia membrane 上的 odorant receptor（OR）結合</div>
-                        <div>→ 活化 Golf</div>
-                        <div>→ 活化 adenylyl cyclase III（ACIII）</div>
-                        <div>→ ATP 轉換為 cAMP</div>
-                        <div>→ cAMP 開啟 cyclic nucleotide-gated（CNG）channels</div>
-                        <div>→ Na⁺／Ca²⁺ 內流</div>
-                        <div>→ Ca²⁺ 活化 Ca²⁺-activated Cl⁻ channels</div>
-                        <div>→ Cl⁻ 外流，進一步增加膜去極化</div>
-                        <div>→ 產生 action potential</div>
-                        <div>→ Olfactory nerve 傳至 olfactory bulb</div>
-                      </div>
-                    </div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Population coding：多種 olfactory receptors 具有不同氣味分子親和力，不同神經元群的活化組合共同編碼氣味資訊</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">h.</span>
                 <div class="outline-text">Olfactory（Bowman's）glands
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Branched tubuloalveolar serous glands</span></div>
@@ -1702,11 +1732,36 @@
                         <div class="outline-list">
                           <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">溶解氣味分子</span></div>
                           <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">潤濕 olfactory cilia</span></div>
-                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">沖刷舊有氣味分子，協助辨認新的氣味刺激</span></div>
+                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">沖走舊的氣味分子，以便偵測新的氣味</span></div>
                           <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">含有部分抗菌與黏膜防禦成分</span></div>
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">h.</span>
+                <div class="outline-text">Olfactory transduction｜嗅覺訊號傳導
+                  <div class="outline-list">
+                    <div class="outline-item">
+                      <span class="outline-marker">(1)</span>
+                      <div class="outline-text">
+                        <div>發生位置：olfactory receptor cell 的 cilia</div>
+                        <div>→ Odorant molecules 溶於 olfactory mucus</div>
+                        <div>→ 與 cilia membrane 上的 odorant receptor（OR）結合</div>
+                        <div>→ 活化 G<sub>olf</sub></div>
+                        <div>→ 活化 adenylyl cyclase III（ACIII）</div>
+                        <div>→ ATP 轉換為 cAMP</div>
+                        <div>→ cAMP 開啟 cyclic nucleotide-gated（CNG）channels</div>
+                        <div>→ Na⁺ / Ca²⁺ 內流</div>
+                        <div>→ Ca²⁺ 活化 Ca²⁺-activated Cl⁻ channels</div>
+                        <div>→ Cl⁻ 外流，進一步增加膜去極化</div>
+                        <div>→ 產生 action potential</div>
+                        <div>→ Olfactory nerve 傳至 olfactory bulb</div>
+                      </div>
+                    </div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Population coding：不同 olfactory receptors 對氣味分子的親和力不同，不同神經元群的活化組合共同編碼氣味資訊</span></div>
                   </div>
                 </div>
               </div>
@@ -1763,7 +1818,7 @@
                 <div class="outline-text">Nitric oxide
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">鼻竇黏膜可產生較高濃度 NO</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與局部抗微生物防禦及呼吸道生理調節</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">抑制局部微生物、調節呼吸道生理</span></div>
                   </div>
                 </div>
               </div>
@@ -1794,15 +1849,6 @@
 <div class="outline-list-root">
   <div class="outline-item">
     <span class="outline-marker">A.</span>
-    <div class="outline-text">功能
-      <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">空氣與食物通過的共同通道</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">參與吞嚥、發聲共鳴及免疫防禦</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">B.</span>
     <div class="outline-text">分區與上皮快速辨認
       <div class="outline-list">
         <div class="outline-item">
@@ -1811,8 +1857,8 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於鼻腔後方</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">經 auditory（Eustachian）tubes 連接中耳</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上後壁具有 pharyngeal tonsil</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">主要上皮：respiratory epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上後壁有 pharyngeal tonsil</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">上皮：respiratory epithelium</span></div>
             </div>
           </div>
         </div>
@@ -1822,7 +1868,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於 oral cavity 後方</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">空氣與食物共同通過</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">主要上皮：nonkeratinized stratified squamous epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">含 palatine tonsils、lingual tonsil</span></div>
             </div>
           </div>
@@ -1833,7 +1879,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於喉部後方</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">向下連接 larynx 與 esophagus</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">主要上皮：nonkeratinized stratified squamous epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium</span></div>
             </div>
           </div>
         </div>
@@ -1841,12 +1887,21 @@
     </div>
   </div>
   <div class="outline-item">
-    <span class="outline-marker">C.</span>
+    <span class="outline-marker">B.</span>
     <div class="outline-text">上皮鑑別
       <div class="outline-list">
         <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Nasopharynx：以 respiratory epithelium 為主</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Oropharynx／laryngopharynx：以 stratified squamous epithelium 為主</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Oropharynx / laryngopharynx：以 stratified squamous epithelium 為主</span></div>
         <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">核心原因：後兩者須承受食物通過時的摩擦</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="outline-item">
+    <span class="outline-marker">C.</span>
+    <div class="outline-text">功能
+      <div class="outline-list">
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">空氣與食物通過的共同通道</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">吞嚥、發聲共鳴、免疫防禦</span></div>
       </div>
     </div>
   </div>
@@ -1884,7 +1939,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">支撐喉部並維持氣道開放</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">提供肌肉與韌帶附著位置</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">協助聲帶與聲門開閉</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">帶動聲帶與聲門開閉</span></div>
             </div>
           </div>
         </div>
@@ -1911,7 +1966,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">移動整個 larynx</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">吞嚥時使喉部向上前方移動</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">協助保護下呼吸道</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">避免食物進入下呼吸道</span></div>
             </div>
           </div>
         </div>
@@ -1939,10 +1994,10 @@
           <div class="outline-text">Vestibular folds（false vocal cords）
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於 vocal folds 上方</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">主要為黏膜皺襞</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">構造：黏膜皺襞</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Lamina propria 含較多 mixed seromucous glands</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">可含 lymphatic tissue</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">主要參與喉部保護與閉合，不是主要發聲構造</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">功能：閉合與保護喉部，非主要發聲構造</span></div>
             </div>
           </div>
         </div>
@@ -1968,23 +2023,23 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker">4.</span>
-          <div class="outline-text">發聲機制
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">呼氣時，氣流通過聲門使 vocal folds 振動</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Vocal fold tension ↑ → 音調通常 ↑</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Vocal fold tension ↓ → 音調通常 ↓</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">聲音經 pharynx、oral cavity 等構造調節形成語音</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">5.</span>
           <div class="outline-text">Reinke's space
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於 vocal fold superficial lamina propria</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">為疏鬆結締組織區域</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">血管與淋巴管相對稀少</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">慢性刺激可造成水腫，影響聲帶振動</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="outline-item">
+          <span class="outline-marker">5.</span>
+          <div class="outline-text">發聲機制
+            <div class="outline-list">
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">呼氣時，氣流通過聲門使 vocal folds 振動</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Vocal fold tension ↑ → 音調通常 ↑</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Vocal fold tension ↓ → 音調通常 ↓</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">聲音經 pharynx、oral cavity 等構造調節形成語音</span></div>
             </div>
           </div>
         </div>
@@ -2010,7 +2065,7 @@
           <div class="outline-text">Respiratory epithelium
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Larynx 大部分其他區域</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">具有 ciliated pseudostratified columnar epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">即 ciliated pseudostratified columnar epithelium</span></div>
             </div>
           </div>
         </div>
@@ -2075,20 +2130,20 @@
   </div>
   <div class="outline-item">
     <span class="outline-marker">B.</span>
-    <div class="outline-text">Respiratory epithelium<span class="outline-sub">｜五大主要細胞</span>
+    <div class="outline-text">Respiratory epithelium<span class="outline-sub">｜五種細胞</span>
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
-          <div class="outline-text">Ciliated cells｜最主要的纖毛細胞
+          <div class="outline-text">Ciliated cells｜數量最多
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">形態
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Tall columnar cells</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">頂端具有 motile cilia</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">頂端有 motile cilia</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">每個細胞約有 250–300 根 cilia</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Cilia 基部具有 basal bodies，排列形成 basal body layer</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Cilia 基部有 basal bodies，排列形成 basal body layer</span></div>
                   </div>
                 </div>
               </div>
@@ -2115,7 +2170,7 @@
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">頂端含 mucinogen granules</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">H&amp;E 下黏液可能被洗脫，形成透明或淡染區域</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Nucleus 扁平，偏向基底部</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">不具有 motile cilia，頂端可具有 microvilli</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">無 motile cilia，頂端可有 microvilli</span></div>
                   </div>
                 </div>
               </div>
@@ -2132,7 +2187,7 @@
                 <span class="outline-marker">c.</span>
                 <div class="outline-text">病理
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">慢性刺激可造成 goblet cell hyperplasia／metaplasia</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">慢性刺激可造成 goblet cell hyperplasia / metaplasia</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">黏液分泌增加，可能妨礙氣道通暢</span></div>
                   </div>
                 </div>
@@ -2149,7 +2204,7 @@
                 <div class="outline-text">形態
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">少數分布</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">頂端具有短鈍 microvilli</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">頂端有短鈍 microvilli</span></div>
                   </div>
                 </div>
               </div>
@@ -2157,9 +2212,8 @@
                 <span class="outline-marker">b.</span>
                 <div class="outline-text">功能
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">具有 chemosensory 特性</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">偵測化學刺激（chemosensory）</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">基部可與傳入神經末梢形成 epitheliodendritic contacts</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">參與局部感覺與化學偵測</span></div>
                   </div>
                 </div>
               </div>
@@ -2175,7 +2229,7 @@
                 <div class="outline-text">特徵
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">散在分布於呼吸道上皮</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">具有 dense-core secretory granules</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">含 dense-core secretory granules</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">屬於 diffuse neuroendocrine system（DNES）</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">可使用 silver staining 辨認</span></div>
                   </div>
@@ -2187,7 +2241,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Serotonin</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Calcitonin</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Gastrin-releasing peptide（GRP／bombesin）等</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Gastrin-releasing peptide（GRP / bombesin）等</span></div>
                   </div>
                 </div>
               </div>
@@ -2196,7 +2250,7 @@
                 <div class="outline-text">Neuroepithelial bodies
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">神經內分泌細胞聚集，並伴隨神經纖維</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可能參與局部氣道感覺、氧氣變化偵測及反射調節</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可能偵測氧氣變化，並調節局部氣道反射</span></div>
                   </div>
                 </div>
               </div>
@@ -2221,23 +2275,11 @@
                 <span class="outline-marker">b.</span>
                 <div class="outline-text">功能
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Stem／progenitor cells</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與氣道上皮更新與損傷後修復</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Stem / progenitor cells</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">更新氣道上皮、修復損傷</span></div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">6.</span>
-          <div class="outline-text">五種細胞快速辨認
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Ciliated cells：頂端有長纖毛，負責運輸黏液</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Goblet cells：頂端含黏液顆粒，負責分泌 mucin</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Brush cells：短鈍 microvilli，具有感覺功能</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Small granule cells：dense-core granules，神經內分泌功能</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Basal cells：貼近 basal lamina，參與上皮更新</span></div>
             </div>
           </div>
         </div>
@@ -2297,7 +2339,7 @@
                 <span class="outline-marker">b.</span>
                 <div class="outline-text">內容物
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">BALT（diffuse／nodular lymphatic tissue）</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">BALT（diffuse / nodular lymphatic tissue）</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">較大 blood vessels + lymphatic vessels</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Seromucous glands</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">部分後壁區域含 adipose tissue</span></div>
@@ -2308,10 +2350,10 @@
                 <span class="outline-marker">c.</span>
                 <div class="outline-text">Seromucous glands
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">同時具有 serous + mucous secretory units</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">同時含 serous + mucous secretory units</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">部分腺體可見 serous demilunes</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">導管上皮常為 cuboidal／stratified cuboidal epithelium</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">分泌物參與濕潤氣道與捕捉微粒</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">導管上皮常為 cuboidal / stratified cuboidal epithelium</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">分泌物濕潤氣道、捕捉微粒</span></div>
                   </div>
                 </div>
               </div>
@@ -2342,18 +2384,18 @@
               </div>
               <div class="outline-item">
                 <span class="outline-marker">c.</span>
-                <div class="outline-text">功能
+                <div class="outline-text">老化變化
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">維持氣管開放</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Trachealis muscle 收縮可改變管腔大小</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Cartilage 可能出現鈣化或骨化</span></div>
                   </div>
                 </div>
               </div>
               <div class="outline-item">
                 <span class="outline-marker">d.</span>
-                <div class="outline-text">老化變化
+                <div class="outline-text">功能
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Cartilage 可能出現鈣化或骨化</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">維持氣管開放</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Trachealis muscle 收縮可改變管腔大小</span></div>
                   </div>
                 </div>
               </div>
@@ -2391,7 +2433,7 @@
           <div class="outline-text">Masson's trichrome（MT）stain
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">用於辨識 collagen-rich connective tissue</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">協助區分結締組織與肌肉組織</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">區分結締組織與肌肉組織</span></div>
             </div>
           </div>
         </div>
@@ -2412,6 +2454,8 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Right main bronchus：較寬、較短、較垂直</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Left main bronchus：較長、較窄</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">位於肺外，管壁構造與 trachea 相同</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">入肺後 C 形軟骨環才換成不規則 cartilage plates</span></div>
             </div>
           </div>
         </div>
@@ -2438,7 +2482,7 @@
           <span class="outline-marker">4.</span>
           <div class="outline-text">Bronchopulmonary segments
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">具有相對獨立的 segmental bronchus + pulmonary artery supply</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">各有相對獨立的 segmental bronchus + pulmonary artery supply</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Pulmonary veins 通常位於 segment 之間</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">結締組織間隔有助於節段切除</span></div>
             </div>
@@ -2447,45 +2491,130 @@
       </div>
     </div>
   </div>
-  <div class="outline-item">
-    <span class="outline-marker">B.</span>
-    <div class="outline-text">組織學變化（相較 trachea）
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Cartilage
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Trachea：C-shaped hyaline cartilage rings</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Bronchi：不規則 cartilage plates</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">隨管徑減小，cartilage plates 數量及大小逐漸減少</span></div>
-            </div>
-          </div>
+  <div class="outline-item" data-anchor="airway-wall">
+    <span class="outline-marker outline-heading">B.</span>
+    <div class="outline-text"><span class="outline-heading">管壁變化：trachea → alveoli</span>
+      <div class="table-wrap gradient-wrap" data-hint="左右滑動可看完整圖 →">
+        <div class="gradient-inner">
+          <svg viewBox="0 0 680 320" role="img" aria-label="Trachea 到 alveoli 的管壁構造漸變圖，帶寬為示意">
+            <rect class="gradient-cursor" x="117" y="6" width="66" height="314"/>
+            <text x="150" y="24" text-anchor="middle">Trachea</text>
+            <text x="220" y="24" text-anchor="middle">大 bronchi</text>
+            <text x="290" y="24" text-anchor="middle">小 bronchi</text>
+            <text x="360" y="24" text-anchor="middle">Bronchiole</text>
+            <text x="430" y="24" text-anchor="middle">Terminal</text>
+            <text x="500" y="24" text-anchor="middle">Respiratory</text>
+            <text x="570" y="24" text-anchor="middle">Alv. duct</text>
+            <text x="640" y="24" text-anchor="middle">Alveoli</text>
+            <text x="0" y="60">上皮高度</text>
+            <polygon fill="#555555" points="150,43 220,44 290,46.2 360,49.5 430,51.8 500,52.6 570,54.7 640,55.2 640,56.8 570,57.3 500,59.4 430,60.2 360,62.5 290,65.8 220,68 150,69"/>
+            <text x="0" y="95">Cilia</text>
+            <polygon fill="#555555" points="150,78 220,78.7 290,80 360,82.5 430,85.8 500,88.4 570,91 570,91 500,93.6 430,96.2 360,99.5 290,102 220,103.3 150,104"/>
+            <text x="0" y="130">Goblet cells</text>
+            <polygon fill="#555555" points="150,113 220,115.6 290,118.8 360,123.7 430,126 430,126 360,128.3 290,133.2 220,136.4 150,139"/>
+            <text x="0" y="165">Cartilage</text>
+            <polygon fill="#555555" points="150,148 220,151.2 290,155.8 325,157.8 325,161 325,161 325,164.2 290,166.2 220,170.8 150,174"/>
+            <text x="0" y="200">Glands</text>
+            <polygon fill="#555555" points="150,183 220,186.9 290,191.4 325,192.8 325,196 325,196 325,199.2 290,200.6 220,205.1 150,209"/>
+            <text x="0" y="235">Smooth muscle</text>
+            <polygon fill="#B5B0A5" points="150,227.1 220,223.2 290,221.9 360,219.3 430,221.2 500,224.5 570,228.1 640,231 640,231 570,233.9 500,237.5 430,240.8 360,242.7 290,240.1 220,238.8 150,234.9"/>
+            <text x="0" y="270">Club cells</text>
+            <polygon fill="#8B261D" points="290,266 360,260.8 430,255.6 500,253 570,266 570,266 500,279 430,276.4 360,271.2 290,266"/>
+            <line x1="325" x2="325" y1="34" y2="290"/>
+            <text x="325" y="308" text-anchor="middle">軟骨、腺體消失</text>
+            <line x1="465" x2="465" y1="34" y2="290"/>
+            <text x="465" y="308" text-anchor="middle">氣體交換開始</text>
+          </svg>
+          <input type="range" class="gradient-range" min="0" max="7" step="1" value="0" aria-label="氣道位置">
         </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Smooth muscle
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Bronchi 具有明顯 smooth muscle layer</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肌肉排列呈環狀或螺旋狀</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">調節氣道管腔大小</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">Epithelium
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">由較高的 pseudostratified columnar epithelium 逐漸變矮</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Goblet cells 隨遠端分支逐漸減少</span></div>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="gradient-desc" aria-live="polite"></div>
+      <div class="gradient-note">帶寬為示意</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-nowrap">部位</th>
+              <th class="col-text">上皮</th>
+              <th class="col-text">分泌細胞</th>
+              <th class="col-text">軟骨</th>
+              <th class="col-nowrap">腺體</th>
+              <th class="col-nowrap">平滑肌</th>
+              <th class="col-nowrap">肺泡開口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-nowrap">Trachea / main bronchi</td>
+              <td>Respiratory epithelium</td>
+              <td>Goblet cells</td>
+              <td>C 形軟骨環</td>
+              <td class="col-nowrap">有</td>
+              <td>位於軟骨環後方缺口</td>
+              <td>無</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">肺內 bronchi</td>
+              <td>Respiratory epithelium，隨管徑變矮</td>
+              <td>Goblet cells，漸少</td>
+              <td>不規則 cartilage plates，漸少</td>
+              <td class="col-nowrap">有，漸少</td>
+              <td>環繞管腔</td>
+              <td>無</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">Bronchioles</td>
+              <td>Simple ciliated columnar → cuboidal</td>
+              <td><div class="cell-line">Goblet cells 極少</div><div class="cell-line">Club cells 漸增</div></td>
+              <td>無</td>
+              <td class="col-nowrap">無</td>
+              <td>相對明顯</td>
+              <td>無</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">Terminal bronchioles</td>
+              <td>Simple cuboidal</td>
+              <td><div class="cell-line">Club cells</div><div class="cell-line">無 goblet cells</div></td>
+              <td>無</td>
+              <td class="col-nowrap">無</td>
+              <td>有</td>
+              <td>無</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">Respiratory bronchioles</td>
+              <td>Simple cuboidal，被 alveoli 中斷</td>
+              <td>Club cells</td>
+              <td>無</td>
+              <td class="col-nowrap">無</td>
+              <td>有</td>
+              <td>間斷出現，氣體交換開始</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">Alveolar ducts</td>
+              <td>Type I + type II alveolar cells</td>
+              <td>Type II alveolar cells</td>
+              <td>無</td>
+              <td class="col-nowrap">無</td>
+              <td>僅存於 entrance knobs</td>
+              <td>幾乎構成整個管壁</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">Alveolar sacs / alveoli</td>
+              <td>Type I + type II alveolar cells</td>
+              <td>Type II alveolar cells</td>
+              <td>無</td>
+              <td class="col-nowrap">無</td>
+              <td>無</td>
+              <td>整個腔室由 alveoli 構成</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
   <div class="outline-item">
     <span class="outline-marker">C.</span>
-    <div class="outline-text">管壁五層構造
+    <div class="outline-text">肺內 bronchi 管壁五層構造
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
@@ -2546,36 +2675,17 @@
 <div class="outline-list-root">
   <div class="outline-item">
     <span class="outline-marker">A.</span>
-    <div class="outline-text">定義與核心鑑別
+    <div class="outline-text">定義與管壁特徵
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
           <div class="outline-text">定義
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常直徑 ≤1 mm 的肺內小氣道</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常直徑 ≤ 1 mm 的肺內小氣道</span></div>
             </div>
           </div>
         </div>
-        <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">核心組織特徵
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">無典型 cartilage plates</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">無 submucosal glands</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Smooth muscle 相對明顯</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">上皮由 columnar 逐漸變為 cuboidal</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">3.</span>
-          <div class="outline-text">與 bronchus 鑑別
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Bronchus：具有 cartilage plates + submucosal glands</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Bronchiole：無 cartilage + 無 submucosal glands，smooth muscle 明顯</span></div>
-            </div>
-          </div>
-        </div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">管壁特徵：見 <a href="#textbook/tb-02/ch-13/airway-wall">VI.B 比較表</a></span></div>
       </div>
     </div>
   </div>
@@ -2618,19 +2728,38 @@
           <span class="outline-marker">3.</span>
           <div class="outline-text">Primary pulmonary lobule
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常用於描述 respiratory bronchiole 及其遠端肺泡構成的較小肺部單位</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Miller 定義：最後一個 respiratory bronchiole 以下的 alveolar ducts + alveolar sacs + alveoli</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">不包含 respiratory bronchiole</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">現已少用，lobule 通常指 secondary pulmonary lobule</span></div>
             </div>
           </div>
         </div>
-        <div class="outline-item-block">
-          <div class="outline-item"><span class="outline-marker">4.</span><span class="outline-text">單位關係</span></div>
-          <div class="outline-continuation">
-            <div>Secondary pulmonary lobule</div>
-            <div>→ 包含數個 pulmonary acini</div>
-            <div class="mt-1.5">Terminal bronchiole</div>
-            <div>→ Pulmonary acinus 起始位置</div>
-            <div class="mt-1.5">Pulmonary acinus</div>
-            <div>→ Respiratory bronchioles + alveolar ducts + alveoli</div>
+        <div class="outline-item">
+          <span class="outline-marker">4.</span>
+          <div class="outline-text">單位關係
+            <div class="outline-list">
+              <div class="outline-item">
+                <span class="outline-marker">a.</span>
+                <div class="outline-text">
+                  <div>Secondary pulmonary lobule</div>
+                  <div>→ 包含數個 pulmonary acini</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">
+                  <div>Terminal bronchiole</div>
+                  <div>→ Pulmonary acinus 起始位置</div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">c.</span>
+                <div class="outline-text">
+                  <div>Pulmonary acinus</div>
+                  <div>→ Respiratory bronchioles + alveolar ducts + alveolar sacs + alveoli</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2654,7 +2783,7 @@
           <span class="outline-marker">2.</span>
           <div class="outline-text">小型 bronchioles
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Simple ciliated columnar／cuboidal epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Simple ciliated columnar / cuboidal epithelium</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Club cells 比例增加</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Goblet cells 通常缺乏或極少</span></div>
             </div>
@@ -2667,18 +2796,8 @@
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Conducting portion 最末端</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Simple cuboidal epithelium</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">含 ciliated cells + nonciliated club cells</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">無 cartilage、glands、alveoli</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">組織切片快速辨認
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">有 cartilage plates：支持 bronchus</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">無 cartilage + 無 glands + smooth muscle 明顯：支持 bronchiole</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">管壁完全無 alveoli 開口：可為 terminal bronchiole</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">管壁已有 alveoli 開口：支持 respiratory bronchiole</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">無 goblet cells，分泌細胞換成 club cells</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">無 cartilage、glands、alveoli</span></div>
             </div>
           </div>
         </div>
@@ -2705,10 +2824,10 @@
           <div class="outline-text">功能
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">分泌 CC16（club cell secretory protein，SCGB1A1）</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">分泌具有保護作用的氣道蛋白與部分 surface-active components</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">參與 airway surface homeostasis</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">分泌保護氣道的蛋白與部分 surface-active components</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">維持 airway surface homeostasis</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Cytochrome P450 enzyme system：代謝與解毒吸入的外來物質</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">具有 progenitor cell 性質，參與 bronchiolar epithelium 更新及修復</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">可作為 progenitor cells，更新並修復 bronchiolar epithelium</span></div>
             </div>
           </div>
         </div>
@@ -2750,17 +2869,8 @@
           <span class="outline-marker">3.</span>
           <div class="outline-text">厚薄區
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">厚區：仍具有 bronchiolar epithelium + smooth muscle + elastic fibers</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">薄區：alveoli 開口直接中斷原本 bronchiolar wall，參與氣體交換</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">與 terminal bronchiole 快速比較
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Terminal bronchiole：無 alveoli 開口，純傳導功能</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Respiratory bronchiole：管壁出現 alveoli，開始氣體交換</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">厚區：仍有 bronchiolar epithelium + smooth muscle + elastic fibers</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">薄區：alveoli 開口直接中斷原本 bronchiolar wall，可進行氣體交換</span></div>
             </div>
           </div>
         </div>
@@ -2782,7 +2892,7 @@
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">總氣體交換表面積達數十平方公尺，常見教材估計約 70–100 m²</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">肺泡直徑約 0.2 mm</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">形態：薄壁、多面體狀小氣腔</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">肺泡具有極薄的 interalveolar septa，以利氣體交換</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">Interalveolar septa 極薄，以利氣體交換</span></div>
             </div>
           </div>
         </div>
@@ -2830,14 +2940,14 @@
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
-          <div class="outline-text">Type I alveolar cells（Type I pneumocytes）
+          <div class="outline-text">Type I alveolar cells（type I pneumocytes）
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">形態
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">極扁平的 simple squamous epithelial cells</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">細胞質極薄，胞器主要集中於細胞核附近</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">細胞質極薄，胞器集中於細胞核附近</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">相鄰細胞透過 tight junctions 形成屏障</span></div>
                   </div>
                 </div>
@@ -2846,7 +2956,7 @@
                 <span class="outline-marker">b.</span>
                 <div class="outline-text">分布
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">數量相對少於 Type II cells</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">數量相對少於 Type II alveolar cells</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">覆蓋 95% 的 alveolar surface area</span></div>
                   </div>
                 </div>
@@ -2855,10 +2965,10 @@
                 <span class="outline-marker">c.</span>
                 <div class="outline-text">功能
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">形成主要氣體擴散表面</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與肺泡液體運輸</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">形成氣體擴散表面</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">運輸肺泡液體</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">增殖能力有限</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">肺損傷後主要由 Type II cells 補充</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">肺損傷後由 Type II alveolar cells 補充</span></div>
                   </div>
                 </div>
               </div>
@@ -2867,7 +2977,7 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
-          <div class="outline-text">Type II alveolar cells（Type II pneumocytes／septal cells）
+          <div class="outline-text">Type II alveolar cells（type II pneumocytes / septal cells）
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
@@ -2875,7 +2985,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Cuboidal cells</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">常位於 interalveolar septa 交界處</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">頂端具有 microvilli</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">頂端有 microvilli</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">胞質含 lamellar bodies</span></div>
                   </div>
                 </div>
@@ -2902,10 +3012,9 @@
                 <span class="outline-marker">d.</span>
                 <div class="outline-text">幹細胞功能
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">具有 mitotic activity</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可自我增殖</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">可分化為 Type I alveolar cells</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">肺損傷後增生，參與 alveolar epithelium 修復</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">可經 mitosis 自我增殖</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可分化為 Type I alveolar cells</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">肺損傷後增生，修復 alveolar epithelium</span></div>
                   </div>
                 </div>
               </div>
@@ -2917,45 +3026,8 @@
           <div class="outline-text">Brush cells
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">少數感覺相關細胞</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">可能參與呼吸道化學刺激偵測</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">可能偵測呼吸道化學刺激</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">非主要氣體交換細胞</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">4.</span>
-          <div class="outline-text">Alveolar epithelium 快速比較
-            <div class="outline-list">
-              <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">Type I pneumocytes
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">扁平、細胞質薄</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">覆蓋絕大部分肺泡表面</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">主要功能：氣體交換</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">Type II pneumocytes
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">立方狀、具有 lamellar bodies</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">覆蓋肺泡表面比例少，但細胞數相對較多</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">主要功能：surfactant 分泌 + 上皮修復</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">Alveolar macrophages
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">位於肺泡腔或肺泡壁間質</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">主要功能：吞噬微粒、病原體及細胞碎片</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">不屬於肺泡上皮細胞</span></div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -3003,7 +3075,7 @@
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">減少呼氣時 alveolar collapse</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">增加 lung compliance</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">降低呼吸所需功</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">參與肺部先天免疫防禦</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">先天免疫防禦（SP-A、SP-D）</span></div>
             </div>
           </div>
         </div>
@@ -3011,7 +3083,7 @@
           <span class="outline-marker">4.</span>
           <div class="outline-text">胎兒合成與成熟
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Type II cells 約於 canalicular period 開始分化</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Type II alveolar cells 約於 canalicular period 開始分化</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Surfactant 合成約於胎兒中期開始</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">隨胎齡增加，surfactant 合成與分泌量逐漸上升</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">晚期妊娠逐漸達到較充分的功能</span></div>
@@ -3020,7 +3092,7 @@
                 <div class="outline-text">荷爾蒙調控
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Glucocorticoids：促進胎兒肺成熟與 surfactant 合成</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Thyroid hormones：參與胎兒肺成熟</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Thyroid hormones：促進胎兒肺成熟</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Insulin：過高的 insulin 訊號可能抑制部分 surfactant maturation</span></div>
                   </div>
                 </div>
@@ -3036,7 +3108,7 @@
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">原因
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">早產兒 Type II cells 尚未充分成熟</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">早產兒 Type II alveolar cells 尚未充分成熟</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Surfactant deficiency</span></div>
                   </div>
                 </div>
@@ -3082,9 +3154,8 @@
                 <div class="outline-text">SP-A
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">屬於 collectin</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與 surfactant homeostasis</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">調節 surfactant 合成、分泌與清除</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">參與先天免疫與病原體辨識</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">調節 surfactant 合成、分泌與清除</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">辨識病原體，屬於先天免疫</span></div>
                   </div>
                 </div>
               </div>
@@ -3093,7 +3164,7 @@
                 <div class="outline-text">SP-B
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">疏水性蛋白質</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">協助 phospholipid 吸附及薄膜形成</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">促進 phospholipid 吸附及薄膜形成</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">對正常 surfactant 功能非常重要</span></div>
                   </div>
                 </div>
@@ -3103,7 +3174,7 @@
                 <div class="outline-text">SP-C
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">疏水性蛋白質</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">協助 phospholipid 排列、吸附與薄膜穩定</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">促進 phospholipid 排列與吸附，穩定薄膜</span></div>
                   </div>
                 </div>
               </div>
@@ -3112,9 +3183,8 @@
                 <div class="outline-text">SP-D
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">屬於 collectin</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與先天免疫</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">辨識多種病原體及其表面醣類結構</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">調節肺部發炎與免疫反應</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">辨識多種病原體及其表面醣類結構，屬於先天免疫</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">調節肺部發炎與免疫反應</span></div>
                   </div>
                 </div>
               </div>
@@ -3122,8 +3192,8 @@
                 <span class="outline-marker">e.</span>
                 <div class="outline-text">快速比較
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">SP-A／SP-D：主要偏向 surfactant 調節與宿主免疫防禦</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">SP-B／SP-C：主要偏向 surfactant 薄膜形成與穩定</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">SP-A / SP-D：調節 surfactant、宿主免疫防禦</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">SP-B / SP-C：形成並穩定 surfactant 薄膜</span></div>
                   </div>
                 </div>
               </div>
@@ -3157,8 +3227,8 @@
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">構造順序
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Surfactant／alveolar lining fluid</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Type I pneumocyte</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Surfactant / alveolar lining fluid</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Type I alveolar cell</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Fused basal laminae of alveolar epithelium and capillary endothelium</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Capillary endothelial cell</span></div>
                   </div>
@@ -3208,7 +3278,7 @@
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">支持 alveolar septum</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">維持肺泡壁結構</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">參與間質液及溶質交換</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">供間質液與溶質交換</span></div>
                   </div>
                 </div>
               </div>
@@ -3238,7 +3308,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Surfactant layer</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Type I alveolar cell</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Fused epithelial／endothelial basal laminae</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Fused epithelial / endothelial basal laminae</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Capillary endothelial cell</span></div>
             </div>
           </div>
@@ -3256,6 +3326,16 @@
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
+                <div class="outline-text">位置
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">游走於 alveolar spaces</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">亦可位於 interalveolar septa</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">不屬於肺泡上皮細胞</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker">b.</span>
                 <div class="outline-text">來源
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">發育來源與胚胎期／胎兒期 macrophage precursors 有關</span></div>
@@ -3263,17 +3343,9 @@
                   </div>
                 </div>
               </div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">功能：吞噬微粒、病原體及細胞碎片</span></div>
               <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">位置
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">主要游走於 alveolar spaces</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">亦可位於 interalveolar septa</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">c.</span>
+                <span class="outline-marker">d.</span>
                 <div class="outline-text">清除途徑
                   <div class="outline-list">
                     <div class="outline-item">
@@ -3290,13 +3362,13 @@
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">d.</span>
+                <span class="outline-marker">e.</span>
                 <div class="outline-text">Heart failure cells
                   <div class="outline-list">
                     <div class="outline-item">
                       <span class="outline-marker">(1)</span>
                       <div class="outline-text">
-                        <div>Pulmonary congestion／edema 時，RBC 可進入 alveolar spaces</div>
+                        <div>Pulmonary congestion / edema 時，RBC 可進入 alveolar spaces</div>
                         <div>→ Alveolar macrophages 吞噬 RBC</div>
                         <div>→ 分解 hemoglobin</div>
                         <div>→ Hemosiderin 累積</div>
@@ -3311,14 +3383,14 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
-          <div class="outline-text">Interstitial／septal macrophages
+          <div class="outline-text">Interstitial / septal macrophages
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
-                <div class="outline-text">位置
+                <div class="outline-text">位置、功能
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">位於 interalveolar septa 與肺間質 connective tissue</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">參與局部免疫監視與抗原處理</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">功能：局部免疫監視、抗原處理</span></div>
                   </div>
                 </div>
               </div>
@@ -3363,7 +3435,7 @@
                 <div class="outline-text">功能
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Collateral ventilation</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">協助相鄰肺泡壓力平衡</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">平衡相鄰肺泡的壓力</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">局部 bronchiole 阻塞時，空氣可經鄰近肺泡側枝通道進入</span></div>
                   </div>
                 </div>
@@ -3404,9 +3476,9 @@
           <span class="outline-marker">2.</span>
           <div class="outline-text">Pulmonary veins
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常左右肺各兩條主要肺靜脈，共四條</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常左右肺各兩條肺靜脈，共四條</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">常位於 bronchopulmonary segments 之間</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">不一定與 bronchi／pulmonary arteries 完全伴行</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">不一定與 bronchi / pulmonary arteries 完全伴行</span></div>
             </div>
           </div>
         </div>
@@ -3422,7 +3494,7 @@
           <div class="outline-text">Bronchial arteries
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">屬於 systemic circulation</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">主要源自 thoracic aorta 或其分支</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">源自 thoracic aorta 或其分支</span></div>
               <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Left bronchial arteries：多直接來自 thoracic aorta</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Right bronchial artery：常來自 posterior intercostal artery 或共同動脈幹</span></div>
             </div>
@@ -3444,9 +3516,9 @@
           <span class="outline-marker">3.</span>
           <div class="outline-text">Bronchial venous drainage
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">近端支氣管：主要經 bronchial veins</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">近端支氣管：經 bronchial veins</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Right bronchial veins → azygos system</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Left bronchial veins → hemiazygos／accessory hemiazygos system</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Left bronchial veins → hemiazygos / accessory hemiazygos system</span></div>
               <div class="outline-item">
                 <span class="outline-marker">d.</span>
                 <div class="outline-text">
@@ -3471,7 +3543,7 @@
       <div class="outline-list">
         <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">位於 bronchovascular connective tissue 周圍</span></div>
         <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">隨 bronchi 與 pulmonary vessels 向肺門引流</span></div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">經 pulmonary／intrapulmonary lymph nodes</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">經 pulmonary / intrapulmonary lymph nodes</span></div>
       </div>
     </div>
   </div>
@@ -3503,7 +3575,7 @@
     <span class="outline-marker">A.</span>
     <div class="outline-text">整體
       <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要經 pulmonary plexuses 分布</span></div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">經 pulmonary plexuses 分布</span></div>
         <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">屬於 autonomic nervous system</span></div>
         <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">包含 parasympathetic + sympathetic fibers</span></div>
       </div>
@@ -3513,14 +3585,14 @@
     <span class="outline-marker">B.</span>
     <div class="outline-text">Parasympathetic
       <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">主要來自 vagus nerve</span></div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">來自 vagus nerve</span></div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
           <div class="outline-text">
             <div>透過 cholinergic signaling：</div>
             <div>→ Bronchoconstriction</div>
             <div>→ 增加 airway gland secretion</div>
-            <div>→ 參與氣道反射</div>
+            <div>→ 氣道反射</div>
           </div>
         </div>
       </div>
@@ -3537,17 +3609,8 @@
             <div>→ Bronchodilation</div>
           </div>
         </div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">可經交感神經及循環 catecholamines 參與氣道平滑肌調節</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">交感神經與循環 catecholamines 皆可調節氣道平滑肌</span></div>
         <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">人體氣道平滑肌的直接交感神經支配不如副交感神經明顯</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">D.</span>
-    <div class="outline-text">自主神經快速比較
-      <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Parasympathetic：氣道收縮 + 腺體分泌增加</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">β₂-adrenergic response：氣道舒張</span></div>
       </div>
     </div>
   </div>
@@ -9996,11 +10059,39 @@ ${EMPTY_NOTE}
             articleBody.querySelectorAll(".table-wrap").forEach(wrap => {
                 const hint = document.createElement("div");
                 hint.className = "table-hint";
-                hint.textContent = "左右滑動可看完整表格 →";
+                hint.textContent = wrap.dataset.hint || "左右滑動可看完整表格 →";
                 hint.hidden = true;
                 wrap.before(hint);
                 tableObserver.observe(wrap);
             });
+        }
+
+        /* 氣道漸變圖：滑桿移動時標示所在欄位並更新說明 */
+        const AIRWAY_STAGES = [
+            "Trachea：C 形軟骨環，後方由 trachealis muscle 連接",
+            "大 bronchi：肺內軟骨由環變成不規則 plates，平滑肌環繞管腔",
+            "小 bronchi：軟骨與腺體漸少，仍可見時即為 bronchus",
+            "Bronchiole：軟骨與腺體消失，平滑肌相對明顯，club cells 出現",
+            "Terminal bronchiole：conducting portion 終點，無 goblet cells，分泌細胞換成 club cells",
+            "Respiratory bronchiole：管壁間斷出現 alveoli，氣體交換開始",
+            "Alveolar duct：管壁幾乎由 alveoli 構成，平滑肌僅存於 entrance knobs",
+            "Alveoli：type I + type II alveolar cells，無平滑肌"
+        ];
+
+        function initAirwayGradient(articleBody) {
+            const wrap = articleBody.querySelector(".gradient-wrap");
+            if (!wrap) return;
+            const range = wrap.querySelector(".gradient-range");
+            const cursor = wrap.querySelector(".gradient-cursor");
+            const desc = wrap.parentElement.querySelector(".gradient-desc");
+            const update = () => {
+                const stage = Number(range.value);
+                cursor.setAttribute("x", 117 + stage * 70);
+                desc.textContent = AIRWAY_STAGES[stage];
+                range.setAttribute("aria-valuetext", AIRWAY_STAGES[stage]);
+            };
+            range.addEventListener("input", update);
+            update();
         }
 
         function renderChapter(bookId, chapterId) {
@@ -10039,6 +10130,7 @@ ${EMPTY_NOTE}
             const articleBody = container.querySelector(".article-body");
             initCollapsibleSections(articleBody);
             initTableHints(articleBody);
+            initAirwayGradient(articleBody);
             return true;
         }
 
