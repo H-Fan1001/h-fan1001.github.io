@@ -62,6 +62,11 @@
                 --list-indent: 0.9em;
             }
         }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            :root {
+                --list-indent: 1.4em;
+            }
+        }
 
         /* 全域禁用圓角與陰影 */
         *, *::before, *::after {
@@ -435,8 +440,8 @@
             padding-left: 0;
             margin-top: 0;
         }
-        /* 窄螢幕：子清單退回父層標號下方，每層只縮排 0.9em，深層筆記才有足夠寬度 */
-        @media (max-width: 767px) {
+        /* 手機與平板直向：子清單退回父層標號下方，每層分別只縮排 0.9em 與 1.4em，深層筆記才有足夠寬度 */
+        @media (max-width: 1023px) {
             .outline-text > .outline-list {
                 margin-left: calc(-1 * var(--marker-offset));
             }
@@ -793,34 +798,7 @@
         }
         /* 機轉路徑：左邊是發炎步驟，右邊是擋住它的藥 */
         .path-stage {
-            position: relative;
-            padding: 12px 0 10px 22px;
-        }
-        .path-stage::before {
-            content: "";
-            position: absolute;
-            left: 4px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: var(--rule-line);
-        }
-        .path-stage:first-child::before {
-            top: 24px;
-        }
-        .path-stage:last-child::before {
-            bottom: auto;
-            height: 24px;
-        }
-        .path-stage::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 20px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--accent);
+            padding: 12px 0 10px;
         }
         .path-label {
             font-weight: 500;
@@ -838,7 +816,7 @@
             border-top: 1px solid var(--guide-line);
         }
         .path-span {
-            padding: 12px 0 12px 22px;
+            padding: 12px 0;
             border-top: 1px solid var(--rule-line);
             border-bottom: 1px solid var(--rule-line);
         }
@@ -882,20 +860,19 @@
             font-size: 13px;
             color: var(--ink-secondary);
         }
-        /* 濃度階梯：顏色愈深，濃度愈高 */
+        /* 階梯：由上到下依序排列 */
         .ladder li {
             display: grid;
             grid-template-columns: 11em minmax(0, 1fr);
             gap: 14px;
-            margin-top: 8px;
-            padding: 6px 0 6px 14px;
-            border-left: 6px solid #DDB9B4;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--guide-line);
         }
-        .ladder li:nth-child(2) {
-            border-left-color: #B5665E;
+        .ladder li:first-child {
+            border-top: 1px solid var(--rule-line);
         }
-        .ladder li:nth-child(3) {
-            border-left-color: var(--accent);
+        .ladder li:last-child {
+            border-bottom-color: var(--rule-line);
         }
         /* 依線索選藥 */
         .article-body .pick th,
