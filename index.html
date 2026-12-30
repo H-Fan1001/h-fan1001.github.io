@@ -966,6 +966,96 @@
                 gap: 6px;
             }
         }
+        /* 三欄以上的對比表，欄數寫在 --n */
+        .article-body .vs.multi thead td {
+            width: 8.5em;
+        }
+        /* 部位圖與時間圖，底色表示受影響或含量 */
+        .article-body .map td.on,
+        .article-body .map td.half,
+        .article-body .map td.off {
+            border-left: 3px solid var(--bg-paper);
+            padding-left: 9px;
+        }
+        .article-body .map .on {
+            background: #E6C9C4;
+        }
+        .article-body .map .half {
+            background: #F3E6E3;
+        }
+        .article-body .map .off {
+            color: var(--ink-secondary);
+        }
+        .article-body .map thead th {
+            padding-left: 12px;
+        }
+        .article-body .map .clue {
+            padding-left: 14px;
+        }
+        /* 切點圖上方的兩端標籤 */
+        .article-body .cut-head {
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--ink-primary);
+        }
+        /* 表格內的長條 */
+        .cell-bar {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) 3em;
+            gap: 10px;
+            align-items: center;
+        }
+        .article-body .study-note {
+            margin: -0.6em 0 1.2em;
+            font-size: 14px;
+            color: var(--ink-secondary);
+        }
+        .bar-name .pick-sub {
+            display: block;
+            font-size: 14px;
+        }
+        @media (max-width: 767px) {
+            .article-body .vs.multi tr {
+                grid-template-columns: repeat(var(--n),minmax(0,1fr));
+                column-gap: 8px;
+            }
+            .article-body .vs.multi th,
+            .article-body .vs.multi td {
+                font-size: 14px;
+            }
+            .article-body .vs.multi thead th {
+                font-size: 13px;
+                letter-spacing: 0;
+                overflow-wrap: anywhere;
+            }
+            .article-body .vs.map tr {
+                column-gap: 3px;
+            }
+            .article-body .vs.map thead th {
+                padding-left: 6px;
+            }
+            .article-body .vs.byhost thead th:first-child {
+                display: none;
+            }
+            .article-body .vs.map td.on,
+            .article-body .vs.map td.half,
+            .article-body .vs.map td.off {
+                border-left: 0;
+                padding: 6px;
+                margin-bottom: 9px;
+            }
+            .article-body .vs.map td.clue {
+                grid-column: 1/-1;
+                padding: 0 0 9px;
+                color: var(--ink-secondary);
+            }
+            .article-body .vs.map thead th.clue {
+                display: none;
+            }
+            .article-body .outline-text > .study-note {
+                margin-left: calc(-1 * var(--marker-offset));
+            }
+        }
     </style>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
@@ -4231,34 +4321,16 @@
   <div class="outline-item">
     <span class="outline-marker">D.</span>
     <div class="outline-text">後天肺擴張不全
-      <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker outline-heading">1.</span>
-          <div class="outline-text"><span class="outline-heading">吸收性肺塌陷</span>｜縱膈：移向塌陷肺
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：氣道阻塞 → 肺泡內空氣隨時間被吸收 → 肺泡塌陷</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">阻塞原因：黏液栓或分泌物、吸入異物、支氣管內腫瘤</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker outline-heading">2.</span>
-          <div class="outline-text"><span class="outline-heading">壓迫性肺塌陷</span>｜縱膈：移離患側
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：物質積於 pleural cavity，壓迫肺部</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">常見物質：液體、血液、空氣（pneumothorax）、腫瘤</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker outline-heading">3.</span>
-          <div class="outline-text"><span class="outline-heading">收縮性肺塌陷</span>
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：肺或肋膜纖維化，使肺無法完全擴張</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">特點：三種中唯一不可逆</span></div>
-            </div>
-          </div>
-        </div>
+      <div class="study">
+      <table class="vs multi" role="table" style="--n:3">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">吸收性</th><th role="columnheader">壓迫性</th><th role="columnheader">收縮性</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">機轉</th><td role="cell">氣道阻塞 → 空氣被吸收</td><td role="cell">肋膜腔積物壓迫肺部</td><td role="cell">肺或肋膜纖維化，無法擴張</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">病因</th><td role="cell">黏液栓或分泌物、異物、支氣管內腫瘤</td><td role="cell">液體、血液、空氣（pneumo&shy;thorax）、腫瘤</td><td role="cell">纖維化</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">縱膈</th><td role="cell">移向塌陷側</td><td role="cell">移離患側</td><td role="cell">－</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">可逆</th><td role="cell">可</td><td role="cell">可</td><td role="cell">不可</td></tr>
+      </tbody>
+      </table>
       </div>
     </div>
   </div>
@@ -4271,10 +4343,22 @@
   <div class="outline-item">
     <span class="outline-marker">C.</span>
     <div class="outline-text">分類
+      <div class="study">
+      <table class="vs" role="table">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">血流動力性</th><th role="columnheader">微血管損傷性</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">病因</th><td role="cell">靜水壓↑，左心衰竭最常見</td><td role="cell">微血管內皮或肺泡上皮受損</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">液體</th><td role="cell">Transudate</td><td role="cell">Exudate</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">分布</th><td role="cell">下葉基部，該處靜水壓最高（dependent edema）</td><td role="cell">ARDS 為雙側瀰漫性</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">組織學</th><td role="cell">淡粉細顆粒、heart failure cells（hemosiderin-laden macrophages）</td><td role="cell">Hyaline membranes（DAD）</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">長期</th><td role="cell">Brown induration</td><td role="cell">多可恢復，少數間質纖維化</td></tr>
+      </tbody>
+      </table>
+      </div>
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker outline-heading">1.</span>
-          <div class="outline-text"><span class="outline-heading">血流動力性肺水腫（Hemodynamic）</span>｜以心因性為主、transudate
+          <div class="outline-text"><span class="outline-heading">血流動力性肺水腫（Hemodynamic）</span>｜以心因性為主
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
@@ -4294,16 +4378,13 @@
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">好發位置：basal regions of lower lobes，該處靜水壓最高 → dependent edema</span></div>
               <div class="outline-item">
-                <span class="outline-marker">c.</span>
+                <span class="outline-marker">b.</span>
                 <div class="outline-text">組織學
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">肺泡微血管充血，可有肺泡內微出血</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">肺泡 transudate：細顆粒淡粉物質</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">可能出現含血鐵質巨噬細胞（hemosiderin-laden macrophages，即 heart failure cells）</span></div>
                     <div class="outline-item">
-                      <span class="outline-marker">(4)</span>
+                      <span class="outline-marker">(2)</span>
                       <div class="outline-text">
                         <div>長期肺鬱血（例：mitral stenosis）</div>
                         <div>→ 大量 heart failure cells + 肺泡壁纖維化</div>
@@ -4318,7 +4399,7 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker outline-heading">2.</span>
-          <div class="outline-text"><span class="outline-heading">肺泡壁／微血管損傷性肺水腫</span>｜非心因性、exudate
+          <div class="outline-text"><span class="outline-heading">肺泡壁／微血管損傷性肺水腫</span>｜非心因性
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
@@ -4438,25 +4519,26 @@
             </div>
           </div>
         </div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">恢復期：Type II 增生取代 Type I pneumocytes；未受損的內皮增生修復微血管，可持續數月</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">恢復期：未受損的內皮增生修復微血管，可持續數月</span></div>
       </div>
     </div>
   </div>
   <div class="outline-item">
     <span class="outline-marker">G.</span>
     <div class="outline-text">型態｜DAD
+      <div class="study">
+      <table class="vs multi" role="table" style="--n:3">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">急性滲出期</th><th role="columnheader">增生 / 機化期</th><th role="columnheader">結局</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">肺泡腔</th><td role="cell">水腫液、fibrin、hyaline membranes</td><td role="cell">Granulation tissue</td><td role="cell">碎屑清除，或膠原沉積</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">肺泡壁</th><td role="cell">充血、水腫、neutrophils</td><td role="cell">Fibroblasts 增生</td><td role="cell">恢復，或間質纖維化</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Type II</th><td role="cell">壞死</td><td role="cell">增生</td><td role="cell">取代 Type I</td></tr>
+      </tbody>
+      </table>
+      </div>
       <div class="outline-list">
-        <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">急性滲出期（acute exudative stage）
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">外觀：肺重、硬、紅且濕軟</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">組織學：充血、間質／肺泡水腫、發炎、fibrin 沉積，肺泡壁內襯 hyaline membranes</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">增生／機化期：type II pneumocytes 增生，肺泡壁與肺泡腔形成 granulation tissue</span></div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">分布不均：僵硬、通氣差的區域與接近正常的區域並存</span></div>
+        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">急性滲出期外觀：肺重、硬、紅且濕軟</span></div>
+        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">分布不均：僵硬、通氣差的區域與接近正常的區域並存</span></div>
       </div>
     </div>
   </div>
@@ -4512,6 +4594,17 @@
   <div class="outline-item">
     <span class="outline-marker">B.</span>
     <div class="outline-text">Obstructive<span class="outline-sub">｜任一層級氣道阻力↑</span>
+      <div class="study">
+      <table class="vs multi map" role="table" style="--n:3">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">支氣管</th><th role="columnheader">細支氣管</th><th role="columnheader">Acinus</th><th role="columnheader" class="clue">症狀</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Chronic bronchitis</th><td role="cell" class="on">Submucosal glands 增大</td><td role="cell" class="on">Goblet cells↑、管壁纖維化</td><td role="cell" class="off">－</td><td role="cell" class="clue">咳嗽有痰 ≥ 3 個月/年，連續 ≥ 2 年</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Bronchiectasis</th><td role="cell" class="on">永久擴張</td><td role="cell" class="on">擴張，或纖維化閉鎖</td><td role="cell" class="off">－</td><td role="cell" class="clue">持續咳嗽、惡臭痰</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Asthma</th><td role="cell" class="on">黏液栓、平滑肌增厚</td><td role="cell" class="on">黏液栓、平滑肌增厚</td><td role="cell" class="off">－</td><td role="cell" class="clue">陣發性 wheezing，夜間或清晨加重</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Emphysema</th><td role="cell" class="off">－</td><td role="cell" class="half">可合併 small airway fibrosis</td><td role="cell" class="on">氣腔擴大、肺泡壁破壞</td><td role="cell" class="clue">漸進性呼吸困難</td></tr>
+      </tbody>
+      </table>
+      </div>
       <div class="outline-list">
         <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">氣道病變 → 呼氣阻力上升、用力呼氣最大流速下降</span></div>
         <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">代表：COPD、asthma、bronchiectasis</span></div>
@@ -4537,43 +4630,19 @@
                     <div class="outline-item">
                       <span class="outline-marker">(2)</span>
                       <div class="outline-text">分類：依 lobule；僅前兩型造成顯著阻塞
-                        <div class="table-wrap">
-                          <table>
-                            <thead>
-                              <tr>
-                                <th class="col-nowrap">分型</th>
-                                <th class="col-text">影響部位</th>
-                                <th class="col-text">好發處</th>
-                                <th class="col-text">關聯</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td class="col-nowrap">Centriacinar</td>
-                                <td>Acinus 中央或近端；病變起始於 respiratory bronchioles，遠端 alveoli 保留</td>
-                                <td>上葉，尤其肺尖</td>
-                                <td>占有臨床意義病例的 &gt; 95%；重度吸菸者；常合併 chronic bronchitis</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">Panacinar</td>
-                                <td>整個 acinus</td>
-                                <td>下葉與前緣，尤其肺底部</td>
-                                <td>與 α1-antitrypsin deficiency 相關</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">Distal acinar<br>（paraseptal）</td>
-                                <td>Acinus 遠端為主；多個增大氣腔、似囊腫樣</td>
-                                <td>緊鄰 pleura 的地方、沿著肺小葉的結締組織間隔，以及肺小葉的邊緣；肺上半部較嚴重</td>
-                                <td>年輕成人 spontaneous pneumothorax 主因</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">Irregular</td>
-                                <td>小範圍</td>
-                                <td>－</td>
-                                <td>與疤痕相關；可能是最常見的型態，但多無症狀、臨床意義小</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                        <div class="study">
+                        <table class="vs multi map" role="table" style="--n:3">
+                        <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Respiratory bronchiole</th><th role="columnheader">Alveolar duct</th><th role="columnheader">Alveolar sac</th><th role="columnheader" class="clue">好發</th></tr></thead>
+                        <tbody role="rowgroup">
+                        <tr role="row"><th role="rowheader" scope="row">Centriacinar</th><td role="cell" class="on">擴大</td><td role="cell" class="off">保留</td><td role="cell" class="off">保留</td><td role="cell" class="clue">上葉、肺尖<br>重度吸菸者</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">Panacinar</th><td role="cell" class="on">擴大</td><td role="cell" class="on">擴大</td><td role="cell" class="on">擴大</td><td role="cell" class="clue">下葉與前緣，尤其肺底<br>α1-antitrypsin deficiency</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">Distal acinar</th><td role="cell" class="off">保留</td><td role="cell" class="on">擴大</td><td role="cell" class="on">擴大</td><td role="cell" class="clue">肋膜旁、小葉間隔<br>年輕人自發性氣胸</td></tr>
+                        </tbody>
+                        </table>
+                        </div><p class="study-note">Irregular：小範圍，與疤痕相關，可能是最常見的型態，但多無症狀、臨床意義小</p>
+                        <div class="outline-list">
+                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">Centriacinar：占有臨床意義病例的 &gt; 95%，常合併 chronic bronchitis</span></div>
+                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">Distal acinar（paraseptal）：多個增大氣腔、似囊腫樣，肺上半部較嚴重</span></div>
                         </div>
                       </div>
                     </div>
@@ -4596,6 +4665,7 @@
                                 <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">保護性 antiproteases 相對缺乏</span></div>
                                 <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">α1-antitrypsin：由肝臟合成，抑制 neutrophils 分泌的 proteases；遺傳性缺乏者易發生 emphysema</span></div>
                                 <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">分解 elastin 的 elastase 主要來自 neutrophils</span></div>
+                                <div class="outline-item"><span class="outline-marker">v.</span><span class="outline-text">結果：彈性組織破壞 → elastic recoil↓</span></div>
                               </div>
                             </div>
                           </div>
@@ -4779,74 +4849,18 @@
                     <div class="outline-item">
                       <span class="outline-marker">(2)</span>
                       <div class="outline-text">兩臨床光譜
-                        <div class="table-wrap">
-                          <table>
-                            <thead>
-                              <tr>
-                                <th class="col-nowrap">項目</th>
-                                <th>Pink puffers<br>（Emphysema 為主）</th>
-                                <th>Blue bloaters<br>（Chronic bronchitis 為主）</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td class="col-nowrap">年齡</td>
-                                <td>50–75 歲</td>
-                                <td>40–45 歲</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">外觀</td>
-                                <td>桶狀胸；體重減輕常見</td>
-                                <td>輕微發紺</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">典型姿勢</td>
-                                <td>坐姿前傾、噘嘴呼吸（pursed-lip breathing）</td>
-                                <td>－</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">呼吸困難</td>
-                                <td>嚴重且早期出現；呼氣明顯延長</td>
-                                <td>較輕且晚出現</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">咳嗽與痰</td>
-                                <td>咳嗽晚出現且痰少</td>
-                                <td>早期持續咳嗽且痰多</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">感染</td>
-                                <td>偶發</td>
-                                <td>常見</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">血液氣體</td>
-                                <td>氧合良好，多正常</td>
-                                <td>高碳酸血症、低血氧</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">氣道阻力</td>
-                                <td>正常或略升</td>
-                                <td>上升</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">Elastic recoil</td>
-                                <td>↓</td>
-                                <td>正常</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">胸部 X 光</td>
-                                <td>過度充氣、hyperlucent、橫膈低平、心臟小</td>
-                                <td>肺血管顯著、心臟擴大</td>
-                              </tr>
-                              <tr>
-                                <td class="col-nowrap">呼吸衰竭與<br>cor pulmonale</td>
-                                <td>多到末期才出現</td>
-                                <td>反覆呼吸衰竭；cor pulmonale 常見</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
+                        <div class="study">
+                        <table class="vs" role="table">
+                        <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Pink puffers<br>（Emphysema 為主）</th><th role="columnheader">Blue bloaters<br>（Chronic bronchitis 為主）</th></tr></thead>
+                        <tbody role="rowgroup">
+                        <tr role="row"><th role="rowheader" scope="row">先出現</th><td role="cell">呼吸困難</td><td role="cell">咳嗽、多痰</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">血液氣體</th><td role="cell">多正常</td><td role="cell">低血氧、高碳酸血症</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">外觀</th><td role="cell">桶狀胸、體重減輕、前傾噘嘴呼吸</td><td role="cell">輕微發紺</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">胸部 X 光</th><td role="cell">過度充氣、橫膈低平、心臟小</td><td role="cell">肺血管顯著、心臟擴大</td></tr>
+                        <tr role="row"><th role="rowheader" scope="row">Cor pulmonale</th><td role="cell">多到末期才出現</td><td role="cell">常見</td></tr>
+                        </tbody>
+                        </table>
+                        </div><p class="study-note">補充：多數病人介於兩者之間</p>
                       </div>
                     </div>
                     <div class="outline-item">
@@ -5537,49 +5551,17 @@
               <div class="outline-item">
                 <span class="outline-marker outline-heading">b.</span>
                 <div class="outline-text"><span class="outline-heading">纖維化疾病</span>
-                  <div class="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th class="col-nowrap">項目</th>
-                          <th class="col-text">IPF（UIP 型態）</th>
-                          <th class="col-text">NSIP</th>
-                          <th class="col-text">COP</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td class="col-nowrap">病灶時期</td>
-                          <td>早期與晚期病灶並存（temporal heterogeneity）</td>
-                          <td>外觀與時期大致一致</td>
-                          <td>一致</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">Fibroblastic foci<br>與間質纖維化</td>
-                          <td>有 fibroblastic foci；斑片狀間質纖維化</td>
-                          <td>無 fibroblastic foci；纖維化型為瀰漫或斑片狀間質纖維化</td>
-                          <td>無間質纖維化，原有肺組織結構正常</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">Honeycombing</td>
-                          <td>有</td>
-                          <td>無；亦無 hyaline membranes、granulomas</td>
-                          <td>無</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">治療</td>
-                          <td>唯一根治為肺移植；減緩進展用 tyrosine kinase inhibitor、TGF-β antagonist</td>
-                          <td>免疫抑制劑可能有效</td>
-                          <td>多數需口服類固醇治療 ≥ 6 個月以完全恢復；少數自癒</td>
-                        </tr>
-                        <tr>
-                          <td class="col-nowrap">預後</td>
-                          <td>診斷後中位存活約 3.8 年；五年死亡率約 60%</td>
-                          <td>顯著優於 UIP；細胞型較纖維化型佳</td>
-                          <td>長期預後取決於潛在疾病</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <div class="study">
+                  <table class="vs multi" role="table" style="--n:3">
+                  <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">IPF（UIP）</th><th role="columnheader">NSIP</th><th role="columnheader">COP</th></tr></thead>
+                  <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" scope="row">病灶時期</th><td role="cell">新舊並存</td><td role="cell">一致</td><td role="cell">一致</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">特徵</th><td role="cell">Fibroblastic foci、honeycombing</td><td role="cell">細胞型或纖維化型，無 fibroblastic foci</td><td role="cell">Masson bodies 塞住遠端氣道</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">分布</th><td role="cell">下葉、肋膜下、沿 interlobular septa</td><td role="cell">下葉、雙側對稱</td><td role="cell">肋膜下或支氣管周圍</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">治療</th><td role="cell">肺移植為唯一根治，藥物只能減緩</td><td role="cell">免疫抑制劑可能有效</td><td role="cell">口服類固醇 ≥ 6 個月</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">預後</th><td role="cell">診斷後中位存活約 3.8 年</td><td role="cell">優於 IPF</td><td role="cell">多可恢復</td></tr>
+                  </tbody>
+                  </table>
                   </div>
                   <div class="outline-list">
                     <div class="outline-item">
@@ -5679,7 +5661,6 @@
                                     <div class="outline-list">
                                       <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">沿 interlobular septa 疤痕回縮 → 肋膜面呈鵝卵石狀</span></div>
                                       <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">切面：硬且具彈性的白色纖維化區域</span></div>
-                                      <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">好發：下葉、肋膜下區域、沿 interlobular septa</span></div>
                                     </div>
                                   </div>
                                 </div>
@@ -5732,7 +5713,7 @@
                           </div>
                           <div class="outline-item">
                             <span class="outline-marker">(d)</span>
-                            <div class="outline-text">臨床、預後
+                            <div class="outline-text">臨床、治療、預後
                               <div class="outline-list">
                                 <div class="outline-item">
                                   <span class="outline-marker">i.</span>
@@ -5747,9 +5728,11 @@
                                   <div class="outline-text">病程與預後：個別差異大、難預測
                                     <div class="outline-list">
                                       <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">通常緩慢進展為呼吸衰竭</span></div>
+                                      <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">五年死亡率約 60%</span></div>
                                     </div>
                                   </div>
                                 </div>
+                                <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">減緩進展的藥物：tyrosine kinase inhibitor、TGF-β antagonist</span></div>
                               </div>
                             </div>
                           </div>
@@ -5768,6 +5751,7 @@
                                 <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">細胞型：輕至中度慢性間質發炎</span></div>
                                 <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">纖維化型：瀰漫或斑片狀間質纖維化</span></div>
                                 <div class="outline-item"><span class="outline-marker">iii.</span><span class="outline-text">細胞型的浸潤：以 lymphocytes 為主，少數 plasma cells；分布均勻或斑片狀</span></div>
+                                <div class="outline-item"><span class="outline-marker">iv.</span><span class="outline-text">無 honeycombing、hyaline membranes、granulomas</span></div>
                               </div>
                             </div>
                           </div>
@@ -5826,9 +5810,11 @@
                                     </div>
                                   </div>
                                 </div>
+                                <div class="outline-item"><span class="outline-marker">ii.</span><span class="outline-text">無間質纖維化，原有肺組織結構正常</span></div>
                               </div>
                             </div>
                           </div>
+                          <div class="outline-item"><span class="outline-marker">(d)</span><span class="outline-text">預後：少數自癒，長期預後取決於潛在疾病</span></div>
                         </div>
                       </div>
                     </div>
@@ -6213,26 +6199,34 @@
   <div class="outline-item">
     <span class="outline-marker">C.</span>
     <div class="outline-text">Diffuse Pulmonary Hemorrhage Syndromes
+      <div class="study">
+      <table class="vs multi" role="table" style="--n:3">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Goodpasture</th><th role="columnheader">Idiopathic hemosiderosis</th><th role="columnheader">GPA</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">抗體</th><td role="cell">抗 collagen IV α3 chain</td><td role="cell">無抗基底膜抗體</td><td role="cell">PR3-ANCA</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">侵犯</th><td role="cell">肺、腎</td><td role="cell">肺</td><td role="cell">上呼吸道、肺、腎</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">好發</th><td role="cell">10–29 歲男性、吸菸者</td><td role="cell">幼兒</td><td role="cell">中年成人（補充）</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">組織學</th><td role="cell">基底膜 linear Ig 沉積，腎絲球另有 complement</td><td role="cell">間歇性瀰漫性肺泡出血</td><td role="cell">Necrotizing granulomatous vasculitis</td></tr>
+      </tbody>
+      </table>
+      </div>
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker outline-heading">1.</span>
-          <div class="outline-text"><span class="outline-heading">Goodpasture syndrome</span>｜肺 + 腎
+          <div class="outline-text"><span class="outline-heading">Goodpasture syndrome</span>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：抗 collagen IV α3 chain 抗體 → 破壞肺泡與腎絲球基底膜</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">好發：10–29 歲、男性、吸菸者</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">機轉：病毒感染、吸菸等環境因子可能使 collagen 抗原暴露 → 產生自體抗體 → 破壞肺泡與腎絲球基底膜</span></div>
               <div class="outline-item">
-                <span class="outline-marker">c.</span>
+                <span class="outline-marker">b.</span>
                 <div class="outline-text">型態
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">肺：肺泡壁局部壞死、肺泡內出血、hemosiderin-laden macrophages</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">腎：早期 focal proliferative GN → 快速進行者呈 crescentic GN</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">免疫螢光：基底膜 linear Ig 沉積（腎絲球另有 complement）</span></div>
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">臨床：先咳血 → 快速進行性腎衰竭；最常見死因為 uremia</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">治療：plasmapheresis + 免疫抑制</span></div>
-              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">誘發：病毒感染、吸菸等環境因子可能使 collagen 抗原暴露 → 產生自體抗體</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">臨床：先咳血 → 快速進行性腎衰竭；最常見死因為 uremia</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">治療：plasmapheresis + 免疫抑制</span></div>
             </div>
           </div>
         </div>
@@ -6240,10 +6234,9 @@
           <span class="outline-marker outline-heading">2.</span>
           <div class="outline-text"><span class="outline-heading">Idiopathic pulmonary hemosiderosis</span>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">特徵：間歇性瀰漫性肺泡出血，多見於幼兒</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">臨床：咳嗽有痰、咳血、貧血</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">診斷：排除性診斷，無抗基底膜抗體</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">治療：長期免疫抑制（prednisone、azathioprine）反應佳</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">臨床：咳嗽有痰、咳血、貧血</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">診斷：排除性診斷</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">治療：長期免疫抑制（prednisone、azathioprine）反應佳</span></div>
             </div>
           </div>
         </div>
@@ -6253,13 +6246,11 @@
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker outline-heading">a.</span>
-                <div class="outline-text"><span class="outline-heading">Granulomatosis with polyangiitis（GPA）</span>｜PR3-ANCA
+                <div class="outline-text"><span class="outline-heading">Granulomatosis with polyangiitis（GPA）</span>
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">侵犯：上呼吸道、肺、腎</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">臨床：咳血為常見表現</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">組織學：necrotizing granulomatous vasculitis</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">切片：經支氣管切片組織少，常只見 capillaritis + 零散、鬆散的 granulomas</span></div>
-                    <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">舊稱 Wegener granulomatosis（補充：PR3-ANCA 即 c-ANCA 的主要標的）</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">臨床：咳血為常見表現</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">切片：經支氣管切片組織少，常只見 capillaritis + 零散、鬆散的 granulomas</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">舊稱 Wegener granulomatosis（補充：PR3-ANCA 即 c-ANCA 的主要標的）</span></div>
                   </div>
                 </div>
               </div>
@@ -6309,10 +6300,24 @@
         <div class="outline-item">
           <span class="outline-marker">1.</span>
           <div class="outline-text">病原
+            <div class="study">
+            <table class="vs multi byhost" role="table" style="--n:2">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader">病人背景</th><th role="columnheader">病原</th><th role="columnheader">鑑別</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">一般社區病人</th><td role="cell">S. pneumoniae</td><td role="cell">Gram(+) diplococci、lobar pneumonia</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">兒童、年輕人、封閉群體</th><td role="cell">Mycoplasma</td><td role="cell">間質性發炎，痰量中等、無實質化</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">COPD 急性惡化</th><td role="cell">H. influenzae</td><td role="cell">最常見，其次為 Moraxella</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">病毒感染後、靜脈藥癮者</th><td role="cell">S. aureus</td><td role="cell">Abscess、empyema</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">酗酒、營養不良、糖尿病</th><td role="cell">Klebsiella</td><td role="cell">黏稠帶血痰</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Cystic fibrosis、neutropenia</th><td role="cell">Pseudomonas</td><td role="cell">侵犯血管 → 壞死、肺外擴散</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">器官移植、慢性病、接觸人工水域</th><td role="cell">Legionella</td><td role="cell">尿液抗原或痰液 PCR</td></tr>
+            </tbody>
+            </table>
+            </div>
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
-                <div class="outline-text">Streptococcus pneumoniae：最常見；Gram(+) 矛狀雙球菌；脾功能低下者風險高
+                <div class="outline-text">Streptococcus pneumoniae：最常見，脾功能低下者風險高
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">血液培養：較專一，但較不敏感</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">疫苗：含 capsular polysaccharides，用於高風險者</span></div>
@@ -6321,7 +6326,7 @@
               </div>
               <div class="outline-item">
                 <span class="outline-marker">b.</span>
-                <div class="outline-text">Haemophilus influenzae：COPD 急性惡化最常見的細菌；type b 毒力最強，疫苗後減少
+                <div class="outline-text">Haemophilus influenzae：type b 毒力最強，疫苗後減少
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">幼兒：可引起致命的急性下呼吸道感染與 meningitis</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">毒力：分泌干擾纖毛擺動的因子、分解 IgA 的 protease</span></div>
@@ -6329,37 +6334,30 @@
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Moraxella catarrhalis：老年人；COPD 急性惡化第二常見的細菌</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Staphylococcus aureus：常續發於病毒感染；靜脈藥癮者併 endocarditis；易有 abscess、empyema</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Moraxella catarrhalis：亦見於老年人</span></div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Staphylococcus aureus：靜脈藥癮者併 endocarditis</span></div>
               <div class="outline-item">
                 <span class="outline-marker">e.</span>
-                <div class="outline-text">Klebsiella pneumoniae：最常見的 Gram(−) 細菌性肺炎；酗酒、營養不良者；黏稠帶血痰
+                <div class="outline-text">Klebsiella pneumoniae：最常見的 Gram(−) 細菌性肺炎
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">其他高風險：中年男性、糖尿病、慢性肺病、惡性腫瘤</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">其他高風險：中年男性、慢性肺病、惡性腫瘤</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">途徑：吸入上呼吸道的定殖菌</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">臨床：突發寒顫與發燒、呼吸急促、leukopenia；影像多為 lobar consolidation</span></div>
                   </div>
                 </div>
               </div>
-              <div class="outline-item">
-                <span class="outline-marker">f.</span>
-                <div class="outline-text">Pseudomonas aeruginosa：cystic fibrosis、neutropenia；侵犯血管 → 肺外擴散
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">壞死性肺炎，死亡率高</span></div>
-                  </div>
-                </div>
-              </div>
+              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">Pseudomonas aeruginosa：壞死性肺炎，死亡率高</span></div>
               <div class="outline-item">
                 <span class="outline-marker">g.</span>
-                <div class="outline-text">Legionella pneumophila：人工水域（冷卻水塔、供水管線）；器官移植、慢性病者；尿液抗原或痰液 PCR 可快速診斷
+                <div class="outline-text">Legionella pneumophila
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">途徑：吸入帶菌 aerosol，或 aspiration 受汙染的水</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">途徑：吸入帶菌 aerosol，或 aspiration 受汙染的水（冷卻水塔、供水管線）</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">其他高風險：心臟、腎臟、免疫或血液疾病</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">痰液培養為診斷的 gold standard；致死率整體約 10%，免疫抑制者可達 50%</span></div>
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">h.</span><span class="outline-text">Mycoplasma pneumoniae：兒童、年輕人；散發或於封閉群體流行（學校、軍營）</span></div>
+              <div class="outline-item"><span class="outline-marker">h.</span><span class="outline-text">Mycoplasma pneumoniae：散發，或於學校、軍營流行</span></div>
             </div>
           </div>
         </div>
@@ -6380,13 +6378,23 @@
               <div class="outline-item">
                 <span class="outline-marker outline-heading">b.</span>
                 <div class="outline-text"><span class="outline-heading">Lobar pneumonia</span>：大部分或整葉實質化，四期
+                  <div class="study">
+                  <table class="vs multi map" role="table" style="--n:4">
+                  <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Conges&shy;tion</th><th role="columnheader">Red hepati&shy;zation</th><th role="columnheader">Gray hepati&shy;zation</th><th role="columnheader">Resolu&shy;tion</th></tr></thead>
+                  <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" scope="row">時間</th><td role="cell" class="off">&lt; 24 小時</td><td role="cell" class="off">1–4 天</td><td role="cell" class="off">約 1 週</td><td role="cell" class="off">1–2 週</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">RBC</th><td role="cell" class="half">血管內充血</td><td role="cell" class="on">多</td><td role="cell" class="half">崩解</td><td role="cell" class="off">清除</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">Neutrophils</th><td role="cell" class="half">少量</td><td role="cell" class="on">多</td><td role="cell" class="on">多</td><td role="cell" class="off">清除</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row">Fibrin</th><td role="cell" class="off">－</td><td role="cell" class="on">多</td><td role="cell" class="on">多</td><td role="cell" class="half">酵素分解</td></tr>
+                  </tbody>
+                  </table>
+                  </div>
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Congestion：血管充血、肺泡內水腫液、少量 neutrophils、可有大量細菌</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Red hepatization：RBC、neutrophils、fibrin 充滿肺泡；質地如肝</span></div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Gray hepatization：RBC 崩解，留下 fibrinosuppurative exudate</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Resolution：滲出物經酵素分解 → 吸收、吞噬、咳出或機化</span></div>
-                    <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">時程（依上述四期）：&lt; 24 小時、1–4 天、約 1 週、1–2 週</span></div>
-                    <div class="outline-item"><span class="outline-marker">(6)</span><span class="outline-text">約 95% 由 Streptococcus pneumoniae 引起；嬰幼兒與老年人較少見</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Congestion：肺泡內水腫液，可有大量細菌</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Red hepatization：質地如肝</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Gray hepatization：留下 fibrinosuppurative exudate</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Resolution：滲出物分解後吸收、吞噬、咳出或機化</span></div>
+                    <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">約 95% 由 Streptococcus pneumoniae 引起；嬰幼兒與老年人較少見</span></div>
                   </div>
                 </div>
               </div>
@@ -6535,34 +6543,48 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker outline-heading">2.</span>
-          <div class="outline-text"><span class="outline-heading">Histoplasma capsulatum</span>：2–5 µm 酵母菌，位於巨噬細胞內
+          <div class="outline-text"><span class="outline-heading">雙態性真菌</span>
+            <div class="study">
+            <div class="bars">
+            <div class="bar-row"><div class="bar-name">Histoplasma<span class="pick-sub">位於巨噬細胞內</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:3.33%;width:5.00%"></span></div><div class="bar-val">2–5 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Blastomyces<span class="pick-sub">Broad-based budding、厚壁</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:8.33%;width:16.67%"></span></div><div class="bar-val">5–15 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Coccidioides<span class="pick-sub">Spherules 內含 endospores</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:33.33%;width:66.67%"></span></div><div class="bar-val">20–60 µm</div></div>
+            <div class="bar-axis" aria-hidden="true"><span>0</span><span>30</span><span>60 µm</span></div>
+            </div>
+            </div><p class="study-note">共同點：thermally dimorphic、似 TB 的 granulomas、可感染免疫正常者</p>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">傳播：吸入受鳥類或蝙蝠糞便汙染土壤中的孢子</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">影像：coin lesion（壞死、纖維化、同心圓狀鈣化）</span></div>
+              <div class="outline-item">
+                <span class="outline-marker outline-heading">a.</span>
+                <div class="outline-text"><span class="outline-heading">Histoplasma capsulatum</span>
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">傳播：吸入受鳥類或蝙蝠糞便汙染土壤中的孢子</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">影像：coin lesion（壞死、纖維化、同心圓狀鈣化）</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker outline-heading">b.</span>
+                <div class="outline-text"><span class="outline-heading">Blastomyces dermatitidis</span>
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">來源：土壤；酵母菌呈圓形、厚壁具雙層輪廓</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">臨床分型：pulmonary、disseminated、primary cutaneous（少見）</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item">
+                <span class="outline-marker outline-heading">c.</span>
+                <div class="outline-text"><span class="outline-heading">Coccidioides immitis</span>
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">吸入孢子者幾乎都會產生 delayed-type hypersensitivity</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">多數無症狀；約 10% 有肺部病灶</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Spherules 可見於 giant cells 內</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="outline-item">
-          <span class="outline-marker outline-heading">3.</span>
-          <div class="outline-text"><span class="outline-heading">Blastomyces dermatitidis</span>：5–15 µm，broad-based budding
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">來源：土壤；酵母菌呈圓形、厚壁具雙層輪廓</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">臨床分型：pulmonary、disseminated、primary cutaneous（少見）</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker outline-heading">4.</span>
-          <div class="outline-text"><span class="outline-heading">Coccidioides immitis</span>：20–60 µm spherules，內含 endospores
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">吸入孢子者幾乎都會產生 delayed-type hypersensitivity</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">多數無症狀；約 10% 有肺部病灶</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Spherules 可見於 giant cells 內</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="outline-item"><span class="outline-marker">5.</span><span class="outline-text">其他：Nocardia、Actinomyces</span></div>
-        <div class="outline-item"><span class="outline-marker">6.</span><span class="outline-text">上述三種真菌（2–4）的共同點：thermally dimorphic；似 TB 的 granulomas；可感染免疫正常者</span></div>
+        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">其他：Nocardia、Actinomyces</span></div>
       </div>
     </div>
   </div>
@@ -6581,12 +6603,16 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker">2.</span>
-          <div class="outline-text">HIV 依 CD4+ 數（cells/µL）
+          <div class="outline-text">HIV 依 CD4+ 數
+            <div class="study">
+            <ol class="ladder">
+            <li><div>&gt; 200 cells/µL</div><div>細菌、TB</div></li>
+            <li><div>&lt; 200 cells/µL</div><div>加上 Pneumocystis jirovecii</div></li>
+            <li><div>&lt; 50 cells/µL</div><div>再加上 CMV、Mycobacterium avium complex、其他真菌</div></li>
+            </ol>
+            </div>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">&gt; 200：細菌、TB</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">&lt; 200：Pneumocystis jirovecii</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">&lt; 50：CMV、Mycobacterium avium complex、其他真菌</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">非感染性：Kaposi sarcoma、non-Hodgkin lymphoma、肺癌</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">非感染性：Kaposi sarcoma、non-Hodgkin lymphoma、肺癌</span></div>
             </div>
           </div>
         </div>
@@ -6704,96 +6730,39 @@
         <div class="outline-item">
           <span class="outline-marker">4.</span>
           <div class="outline-text">組織分類
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap">類型</th>
-                    <th class="col-text" style="width: 25%">位置與特點</th>
-                    <th class="col-text">組織學</th>
-                    <th class="col-text">標記與基因</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">Adenocarcinoma<br>（50%）</td>
-                    <td>
-                      <div class="cell-line">周邊</div>
-                      <div class="cell-line">男女及不吸菸者皆最常見</div>
-                      <div class="cell-line">與吸菸的關聯較弱</div>
-                    </td>
-                    <td>
-                      <div class="cell-line">腺體分化或 mucin（約 80% 含 mucin）</div>
-                      <div class="cell-line">型態：lepidic、acinar、papillary、micropapillary、solid</div>
-                    </td>
-                    <td>
-                      <div class="cell-line">標記：多數 TTF-1、napsin A (+)</div>
-                      <div class="cell-line">基因：KRAS（約 30%）、EGFR（約 15%）、ALK、ROS1、MET、RET、BRAF</div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Squamous cell<br>carcinoma（20%）</td>
-                    <td>
-                      <div class="cell-line">中央為主，周邊型增加中</div>
-                      <div class="cell-line">可中央壞死形成空洞</div>
-                      <div class="cell-line">男性，&gt; 90% 有長期吸菸史</div>
-                    </td>
-                    <td>Keratin pearls、intercellular bridges</td>
-                    <td>
-                      <div class="cell-line">標記：p40、p63 (+)</div>
-                      <div class="cell-line">基因：TP53、CDKN2A 失活</div>
-                      <div class="cell-line">3p、9p、17p 缺失</div>
-                      <div class="cell-line">FGFR1 amplification</div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Small cell<br>carcinoma（15%）</td>
-                    <td>
-                      <div class="cell-line">多為中央</div>
-                      <div class="cell-line">約 99% 與吸菸有關</div>
-                      <div class="cell-line">最具侵襲性，早期廣泛轉移</div>
-                      <div class="cell-line">無已知癌前病變</div>
-                    </td>
-                    <td>
-                      <div class="cell-line">小細胞、胞質少</div>
-                      <div class="cell-line">Salt-and-pepper chromatin、nuclear molding</div>
-                      <div class="cell-line">大量 mitoses 與壞死、Azzopardi effect</div>
-                    </td>
-                    <td>
-                      <div class="cell-line">標記：synaptophysin、chromogranin、CD56&nbsp;(+)</div>
-                      <div class="cell-line">基因：TP53、RB1 幾乎皆失活</div>
-                      <div class="cell-line">3p 缺失</div>
-                      <div class="cell-line">MYC family amplification</div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">Large cell<br>carcinoma（2%）</td>
-                    <td>－</td>
-                    <td>
-                      <div class="cell-line">未分化，排除性診斷</div>
-                      <div class="cell-line">不同於 large cell neuroendocrine carcinoma</div>
-                    </td>
-                    <td>－</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="study">
+            <table class="vs multi" role="table" style="--n:3">
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Adeno&shy;carcinoma</th><th role="columnheader">Squamous cell</th><th role="columnheader">Small cell</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">比例</th><td role="cell">50%</td><td role="cell">20%</td><td role="cell">15%</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">位置</th><td role="cell">周邊</td><td role="cell">中央為主</td><td role="cell">多為中央</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">吸菸</th><td role="cell">關聯較弱，不吸菸者最常見</td><td role="cell">&gt; 90% 有長期吸菸史</td><td role="cell">約 99% 與吸菸有關</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">組織學</th><td role="cell">腺體分化、mucin</td><td role="cell">Keratin pearls、intercellular bridges</td><td role="cell">Nuclear molding、大量壞死</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">標記</th><td role="cell">TTF-1、napsin A</td><td role="cell">p40、p63</td><td role="cell">Synapto&shy;physin、chromo&shy;granin</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">基因</th><td role="cell">KRAS、EGFR、ALK</td><td role="cell">TP53、CDKN2A</td><td role="cell">TP53、RB1</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">副腫瘤</th><td role="cell">Trousseau syndrome（migratory thrombo&shy;phlebitis）</td><td role="cell">PTHrP → 高血鈣</td><td role="cell"><div class="cell-line">ADH → 低血鈉</div><div class="cell-line">ACTH → Cushing syndrome</div><div class="cell-line">Lambert-Eaton syndrome</div></td></tr>
+            </tbody>
+            </table>
             </div>
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker outline-heading">a.</span>
                 <div class="outline-text"><span class="outline-heading">Adenocarcinoma</span>
                   <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">男女皆以此型最常見</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">型態：lepidic、acinar、papillary、micropapillary、solid（約 80% 含 mucin）</span></div>
                     <div class="outline-item">
-                      <span class="outline-marker">(1)</span>
+                      <span class="outline-marker">(3)</span>
                       <div class="outline-text">基因與治療
                         <div class="outline-list">
-                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">EGFR mutation：一線使用 EGFR inhibitors 可改善存活</span></div>
-                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">KRAS mutation：預後較差，對 EGFR inhibitors 有抗性</span></div>
+                          <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">常見變異：KRAS 約 30%、EGFR 約 15%，另有 ALK、ROS1、MET、RET、BRAF</span></div>
+                          <div class="outline-item"><span class="outline-marker">(b)</span><span class="outline-text">EGFR mutation：一線使用 EGFR inhibitors 可改善存活</span></div>
+                          <div class="outline-item"><span class="outline-marker">(c)</span><span class="outline-text">KRAS mutation：預後較差，對 EGFR inhibitors 有抗性</span></div>
                         </div>
                       </div>
                     </div>
                     <div class="outline-item">
-                      <span class="outline-marker">(2)</span>
+                      <span class="outline-marker">(4)</span>
                       <div class="outline-text">侵犯程度
                         <div class="outline-list">
                           <div class="outline-item"><span class="outline-marker">(a)</span><span class="outline-text">Adenocarcinoma in situ：≤ 3 cm、純 lepidic、無侵犯</span></div>
@@ -6802,20 +6771,34 @@
                         </div>
                       </div>
                     </div>
-                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Mucinous 型：沿氣道擴散，可似 lobar pneumonia</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">常伴疤痕（多為腫瘤引起的反應，而非疤痕致癌）</span></div>
-                    <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">預後：lepidic 最佳；micropapillary、solid 最差</span></div>
+                    <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">Mucinous 型：沿氣道擴散，可似 lobar pneumonia</span></div>
+                    <div class="outline-item"><span class="outline-marker">(6)</span><span class="outline-text">常伴疤痕（多為腫瘤引起的反應，而非疤痕致癌）</span></div>
+                    <div class="outline-item"><span class="outline-marker">(7)</span><span class="outline-text">預後：lepidic 最佳；micropapillary、solid 最差</span></div>
                   </div>
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker outline-heading">b.</span>
-                <div class="outline-text"><span class="outline-heading">Small cell carcinoma</span>
+                <span class="outline-marker">b.</span>
+                <div class="outline-text">Squamous cell carcinoma
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">變化比例：3p 缺失 100%、TP53 90%、RB1 90%、BCL2 75–90%、KIT 40–70%、MYCN／MYCL 20–30%</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">男性較多，周邊型增加中</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可中央壞死形成空洞</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">其他基因變化：3p、9p、17p 缺失、FGFR1 amplification</span></div>
                   </div>
                 </div>
               </div>
+              <div class="outline-item">
+                <span class="outline-marker outline-heading">c.</span>
+                <div class="outline-text"><span class="outline-heading">Small cell carcinoma</span>
+                  <div class="outline-list">
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">最具侵襲性，早期廣泛轉移，無已知癌前病變</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">組織學：小細胞、胞質少、salt-and-pepper chromatin、大量 mitoses、Azzopardi effect</span></div>
+                    <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">標記另有 CD56 (+)，基因另有 MYC family amplification</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">變化比例：3p 缺失 100%、TP53 90%、RB1 90%、BCL2 75–90%、KIT 40–70%、MYCN／MYCL 20–30%</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Large cell carcinoma（2%）：未分化，為排除性診斷，不同於 large cell neuroendocrine carcinoma</span></div>
             </div>
           </div>
         </div>
@@ -6862,10 +6845,8 @@
           <span class="outline-marker">8.</span>
           <div class="outline-text">Paraneoplastic syndromes
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Small cell：ADH → 低血鈉；ACTH → Cushing syndrome；Lambert-Eaton syndrome</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Squamous cell：PTHrP → 高血鈣</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Trousseau syndrome（migratory thrombophlebitis）：以 adenocarcinoma 為主</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Clubbing、hypertrophic pulmonary osteoarthropathy：以 non-small cell 為主</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">依腫瘤類型：見 4. 組織分類的表格</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Clubbing、hypertrophic pulmonary osteoarthropathy：以 non-small cell 為主</span></div>
             </div>
           </div>
         </div>
@@ -6898,12 +6879,17 @@
         <div class="outline-item">
           <span class="outline-marker">1.</span>
           <div class="outline-text">分級與 5 年存活率
-            <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">Typical carcinoid：&lt; 2 mitoses/2 mm²，無壞死；95%</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Atypical carcinoid：2–10 mitoses/2 mm² 和／或局部壞死；70%</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Large cell neuroendocrine carcinoma：&gt; 10 mitoses/2 mm²；30%</span></div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">Small cell carcinoma：&gt; 10 mitoses/2 mm²；5%</span></div>
-            </div>
+            <div class="study">
+            <table class="vs multi" role="table" style="--n:3">
+            <thead role="rowgroup"><tr role="row"><td role="cell" style="width:12em"></td><th role="columnheader">Mitoses/2 mm²</th><th role="columnheader">壞死</th><th role="columnheader">5 年存活率</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Typical carcinoid</th><td role="cell">&lt; 2</td><td role="cell">無</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:95%"></span></div><span>95%</span></div></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Atypical carcinoid</th><td role="cell">2–10</td><td role="cell">可有，局部</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:70%"></span></div><span>70%</span></div></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Large cell neuroendocrine</th><td role="cell">&gt; 10</td><td role="cell">廣泛（補充）</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:30%"></span></div><span>30%</span></div></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Small cell</th><td role="cell">&gt; 10</td><td role="cell">廣泛</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:5%"></span></div><span>5%</span></div></td></tr>
+            </tbody>
+            </table>
+            </div><p class="study-note">Atypical carcinoid：mitoses 或壞死符合其中一項即可</p>
           </div>
         </div>
         <div class="outline-item">
@@ -7050,64 +7036,29 @@
         </div>
         <div class="outline-item">
           <span class="outline-marker">5.</span>
-          <div class="outline-text">Transudate 與 exudate 的區分｜括號內為約略切點，各家標準不一
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>項目</th>
-                    <th>Transudate</th>
-                    <th>Exudate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>主因</td>
-                    <td>靜水壓↑、膠體滲透壓↓</td>
-                    <td>發炎 → 血管通透性↑</td>
-                  </tr>
-                  <tr>
-                    <td>外觀</td>
-                    <td>清澈</td>
-                    <td>混濁</td>
-                  </tr>
-                  <tr>
-                    <td>比重<br>（約 1.012）</td>
-                    <td>&lt;</td>
-                    <td>&gt;</td>
-                  </tr>
-                  <tr>
-                    <td>Protein<br>（約 2.5–3 g/dL）</td>
-                    <td>&lt;</td>
-                    <td>&gt;</td>
-                  </tr>
-                  <tr>
-                    <td>積液/血清 LDH<br>（約 0.6）</td>
-                    <td>&lt;</td>
-                    <td>&gt;</td>
-                  </tr>
-                  <tr>
-                    <td>Cholesterol<br>（約 45–60 mg/dL）</td>
-                    <td>&lt;</td>
-                    <td>&gt;</td>
-                  </tr>
-                  <tr>
-                    <td>血清與積液 albumin 差<br>（約 1.2 g/dL）</td>
-                    <td>&gt;</td>
-                    <td>&lt;</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="outline-text">Transudate 與 exudate 的區分
+            <div class="study">
+            <table class="vs" role="table">
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Transudate</th><th role="columnheader">Exudate</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">機轉</th><td role="cell">靜水壓↑或<span class="col-nowrap">膠體滲透壓↓</span></td><td role="cell">發炎 → 血管通透性↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">病因</th><td role="cell">心衰竭、肝硬化、nephrotic syndrome</td><td role="cell">肺炎、TB、腫瘤、RA、SLE</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">外觀</th><td role="cell">清澈</td><td role="cell">混濁</td></tr>
+            </tbody>
+            </table>
             </div>
-          </div>
-        </div>
-        <div class="outline-item">
-          <span class="outline-marker">6.</span>
-          <div class="outline-text">補充：Light's criteria｜符合任一項即為 exudate
+            <div class="study">
+            <div class="bars">
+            <div class="bars-group">補充：Light’s criteria<span class="outline-sub">｜任一項超過切點即為 exudate</span></div>
+            <div class="bar-axis cut-head" aria-hidden="true"><span>Transudate</span><span>Exudate</span></div>
+            <div class="bar-row"><div class="bar-name">積液/血清 protein</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:50.00%;width:50.00%"></span></div><div class="bar-val">&gt; 0.5</div></div>
+            <div class="bar-row"><div class="bar-name">積液/血清 LDH</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:60.00%;width:40.00%"></span></div><div class="bar-val">&gt; 0.6</div></div>
+            <div class="bar-row"><div class="bar-name">積液 LDH/血清正常上限</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:66.67%;width:33.33%"></span></div><div class="bar-val">&gt; 2/3</div></div>
+            <div class="bar-axis" aria-hidden="true"><span>0</span><span>0.5</span><span>≥ 1</span></div>
+            </div>
+            </div>
             <div class="outline-list">
-              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">肋膜液/血清 protein &gt; 0.5</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">肋膜液/血清 LDH &gt; 0.6</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">肋膜液 LDH &gt; 血清正常上限的 2/3</span></div>
+              <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">血清與積液 albumin 差 &gt; 1.2 g/dL：支持 transudate</span></div>
             </div>
           </div>
         </div>
@@ -7184,30 +7135,30 @@
         <div class="outline-item">
           <span class="outline-marker outline-heading">3.</span>
           <div class="outline-text"><span class="outline-heading">Malignant mesothelioma</span>
+            <div class="study">
+            <table class="vs" role="table">
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Mesothelioma</th><th role="columnheader">Adenocarcinoma</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">生長方式</th><td role="cell">沿肋膜瀰漫擴散，包覆肺部</td><td role="cell">多為肺周邊腫塊</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">陽性標記</th><td role="cell">Calretinin、WT-1、CK5/6、D2-40</td><td role="cell">CEA、TTF-1、claudin-4、BerEp4</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Microvilli</th><td role="cell">細長</td><td role="cell">短而粗</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">暴露</th><td role="cell">Asbestos，吸菸不增加風險</td><td role="cell">吸菸與 asbestos 協同增加風險</td></tr>
+            </tbody>
+            </table>
+            </div><p class="study-note">Epithelioid mesothelioma 可形成腺管或乳突構造，最易與 adenocarcinoma 混淆</p>
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">病因：asbestos；潛伏期 25–45 年</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">吸菸：不增加 mesothelioma 風險，但與 asbestos 協同增加肺癌風險</span></div>
               <div class="outline-item">
-                <span class="outline-marker">c.</span>
+                <span class="outline-marker">b.</span>
                 <div class="outline-text">基因：CDKN2A 缺失（約 80%）、BAP1、NF2 失活
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">染色體缺失（60–80%）：1p、3p、6q、9p、22q</span></div>
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">外觀：沿肋膜瀰漫擴散，包覆肺部</span></div>
-              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">組織學：epithelioid（60–80%）、biphasic（10–15%）、sarcomatoid（10–12%，預後最差）</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">組織學：epithelioid（60–80%）、biphasic（10–15%）、sarcomatoid（10–12%，預後最差）</span></div>
               <div class="outline-item">
-                <span class="outline-marker">f.</span>
-                <div class="outline-text">標記
-                  <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">陽性：calretinin、WT-1、CK5/6、D2-40</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">陰性：CEA、TTF-1、claudin-4、BerEp4</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="outline-item">
-                <span class="outline-marker">g.</span>
+                <span class="outline-marker">d.</span>
                 <div class="outline-text">臨床
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">症狀：胸痛、呼吸困難、反覆積液</span></div>
@@ -7215,14 +7166,58 @@
                   </div>
                 </div>
               </div>
-              <div class="outline-item"><span class="outline-marker">h.</span><span class="outline-text">起源：visceral 或 parietal pleura</span></div>
-              <div class="outline-item"><span class="outline-marker">i.</span><span class="outline-text">Epithelioid 型形成 tubular 或 papillary 構造，似 adenocarcinoma</span></div>
-              <div class="outline-item"><span class="outline-marker">j.</span><span class="outline-text">電子顯微鏡：細長 microvilli、大量 tonofilaments（adenocarcinoma 的 microvilli 短而粗）</span></div>
-              <div class="outline-item"><span class="outline-marker">k.</span><span class="outline-text">擴散：直接侵犯肺，常轉移至 hilar lymph nodes</span></div>
-              <div class="outline-item"><span class="outline-marker">l.</span><span class="outline-text">多數病人並未同時有 asbestosis；腹膜 mesothelioma 則約 50% 合併肺纖維化</span></div>
+              <div class="outline-item"><span class="outline-marker">e.</span><span class="outline-text">起源：visceral 或 parietal pleura</span></div>
+              <div class="outline-item"><span class="outline-marker">f.</span><span class="outline-text">電子顯微鏡：大量 tonofilaments</span></div>
+              <div class="outline-item"><span class="outline-marker">g.</span><span class="outline-text">擴散：直接侵犯肺，常轉移至 hilar lymph nodes</span></div>
+              <div class="outline-item"><span class="outline-marker">h.</span><span class="outline-text">多數病人並未同時有 asbestosis；腹膜 mesothelioma 則約 50% 合併肺纖維化</span></div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>XII. Review</h2>
+<div class="outline-list-root">
+  <div class="outline-item">
+    <span class="outline-marker outline-heading">A.</span>
+    <div class="outline-text"><span class="outline-heading">組織學</span>
+      <div class="study">
+      <div class="case-group">肺泡腔</div>
+      <ul class="case">
+      <li><div>Hyaline membranes</div><div>DAD<span class="case-note">ALI / ARDS 的組織學型態</span></div></li>
+      <li><div>Hemosiderin-laden macrophages</div><div>左心衰竭或肺出血<span class="case-note">合併腎病變時考慮 Goodpasture syndrome</span></div></li>
+      <li><div>泡沫狀粉紅滲出物，silver stain 見杯狀 cysts</div><div>Pneumocystis pneumonia<span class="case-note">CD4+ &lt; 200</span></div></li>
+      <li><div>均質顆粒狀沉澱物，PAS (+)，發炎極少</div><div>Pulmonary alveolar proteinosis<span class="case-note">約 90% 為 acquired，與 anti-GM-CSF antibody 有關</span></div></li>
+      <li><div>大量含色素 macrophages，纖維化極少</div><div>Desquamative interstitial pneumonia<span class="case-note">幾乎皆為吸菸者</span></div></li>
+      </ul>
+      <div class="case-group">間質</div>
+      <ul class="case">
+      <li><div>Fibroblastic foci、honeycombing</div><div>UIP<span class="case-note">IPF、結締組織疾病、asbestosis</span></div></li>
+      <li><div>Non-caseating granulomas，雙側肺門淋巴結腫大</div><div>Sarcoidosis<span class="case-note">Schaumann bodies、asteroid bodies</span></div></li>
+      <li><div>間質 granulomas，吸入有機抗原</div><div>Hypersensitivity pneumonitis<span class="case-note">Farmer’s lung、pigeon breeder’s lung</span></div></li>
+      <li><div>同心圓排列的 hyalinized collagen</div><div>Silicosis<span class="case-note">上葉為主，TB 風險↑</span></div></li>
+      <li><div>金黃色、外覆含鐵蛋白質的纖維</div><div>Asbestos bodies<span class="case-note">Asbestosis 多從下葉開始</span></div></li>
+      </ul>
+      <div class="case-group">氣道</div>
+      <ul class="case">
+      <li><div>Curschmann spirals、Charcot-Leyden crystals</div><div>Asthma<span class="case-note">Eosinophils 為主</span></div></li>
+      <li><div>Reid index 上升</div><div>Chronic bronchitis<span class="case-note">正常為 0.4</span></div></li>
+      <li><div>Masson bodies</div><div>Organizing pneumonia<span class="case-note">排除已知病因後才稱為 COP</span></div></li>
+      </ul>
+      <div class="case-group">血管</div>
+      <ul class="case">
+      <li><div>Lines of Zahn</div><div>生前血栓<span class="case-note">可與死後血塊區分</span></div></li>
+      <li><div>Plexiform lesion</div><div>PAH<span class="case-note">BMPR2 失活突變</span></div></li>
+      <li><div>有隔、45° 分枝菌絲侵犯血管</div><div>Aspergillus<span class="case-note">出血性梗塞</span></div></li>
+      </ul>
+      <div class="case-group">腫瘤</div>
+      <ul class="case">
+      <li><div>Nuclear molding、Azzopardi effect</div><div>Small cell carcinoma<span class="case-note">TP53、RB1 幾乎皆失活</span></div></li>
+      <li><div>Rosette-like 排列，細胞核均一</div><div>Carcinoid<span class="case-note">Collar-button 外觀</span></div></li>
+      <li><div>軟骨、脂肪、平滑肌混合的 coin lesion</div><div>Hamartoma<span class="case-note">Popcorn calcification</span></div></li>
+      </ul>
       </div>
     </div>
   </div>
