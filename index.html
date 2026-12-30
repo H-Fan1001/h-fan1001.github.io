@@ -738,6 +738,36 @@
             color: #1A1A1A;
             font-variant-numeric: tabular-nums;
         }
+        /* 管壁分層：由上（管腔）到下（外側） */
+        .layers {
+            max-width: 600px;
+        }
+        .layers ol {
+            border: 1px solid var(--ink-secondary);
+        }
+        .layers li {
+            display: grid;
+            grid-template-columns: 8.5em minmax(0, 1fr);
+            gap: 14px;
+            align-items: center;
+            padding: 13px 14px;
+        }
+        .layers li:nth-child(odd) {
+            background: var(--guide-line);
+        }
+        .layers li + li {
+            border-top: 1px solid var(--ink-secondary);
+        }
+        .layers-name {
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+        .layers-edge {
+            padding: 5px 0;
+            font-size: 13px;
+            text-align: center;
+            color: var(--ink-secondary);
+        }
         /* 兩欄對比 */
         .article-body .vs {
             table-layout: fixed;
@@ -2988,6 +3018,17 @@
   <div class="outline-item">
     <span class="outline-marker">C.</span>
     <div class="outline-text">肺內 bronchi 管壁五層構造
+      <div class="study layers">
+        <div class="layers-edge">管腔</div>
+        <ol>
+          <li><span class="layers-name">Mucosa</span><span>Respiratory epithelium + lamina propria</span></li>
+          <li><span class="layers-name">Muscularis</span><span>Smooth muscle</span></li>
+          <li><span class="layers-name">Submucosa</span><span>Seromucous glands、血管、淋巴組織</span></li>
+          <li><span class="layers-name">Cartilage layer</span><span>不規則 hyaline cartilage plates</span></li>
+          <li><span class="layers-name">Adventitia</span><span>Connective tissue</span></li>
+        </ol>
+        <div class="layers-edge">肺實質</div>
+      </div>
       <div class="outline-list">
         <div class="outline-item">
           <span class="outline-marker">1.</span>
