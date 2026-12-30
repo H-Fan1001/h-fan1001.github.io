@@ -10,7 +10,7 @@
     <link rel="preload" href="fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" id="noteFonts" media="print" onload="this.media='all'">
 
     <style>
         /* 選單與標題用字的小型字體檔。unicode-range 是檔案內含的字；標題用到清單外的新字時，會自動改用 Google Fonts。
@@ -145,14 +145,6 @@
         /* 下拉選單：深墨黑底、0px 圓角、無陰影 */
         .dropdown-wrapper {
             position: relative;
-        }
-        .dropdown-wrapper::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 10px;
         }
         .dropdown-menu {
             display: none;
@@ -315,9 +307,6 @@
             font-size: 1.1875rem;
             font-weight: 700;
             line-height: 1.35;
-            margin: 1.75em 0 0.75em;
-            padding-bottom: 0.4em;
-            border-bottom: 1px solid var(--rule-line);
             color: var(--ink-primary);
         }
         .article-body h3 {
@@ -332,7 +321,6 @@
             .article-body h2 {
                 font-size: 1.5rem;
                 line-height: 1.4;
-                margin: 2em 0 0.85em;
             }
             .article-body h3 {
                 font-size: 1.25rem;
@@ -344,11 +332,6 @@
         /* 羅馬數字標題可收合區塊（標題無額外提示、右下角收起按鈕、平滑動畫） */
         .chapter-section {
             border-bottom: 1px solid var(--rule-line);
-        }
-        .article-body h2.section-heading {
-            margin: 0;
-            padding: 0;
-            border-bottom: none;
         }
         .section-toggle {
             width: 100%;
@@ -377,9 +360,6 @@
         .section-title {
             flex: 1;
             min-width: 0;
-        }
-        .section-panel[hidden] {
-            display: none;
         }
         .section-body {
             padding: 1em 0 1.25em;
@@ -531,7 +511,6 @@
             position: absolute;
             left: 0;
             top: 2px;
-            bottom: 2px;
             width: 12px;
             height: calc(100% - 4px);
             display: block;
@@ -570,34 +549,20 @@
             display: block;
             width: 100%;
             height: 8px;
-        }/* 共用極簡學術表格（無垂直線、首尾欄外緣切齊、支援手機橫向捲動） */
-        .article-body .table-title {
-            font-family: var(--font-serif);
-            font-size: 1.0625rem;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink-primary);
-            margin: 24px 0 0.5em;
         }
+        /* 共用極簡學術表格（無垂直線、首尾欄外緣切齊、支援手機橫向捲動） */
         .article-body .table-wrap {
             width: 100%;
             overflow-x: auto;
             margin: 24px 0;
         }
         @media (min-width: 768px) {
-            .article-body .table-title {
-                font-size: 1.125rem;
-                margin-top: 28px;
-            }
             .article-body .table-wrap {
                 margin: 28px 0;
             }
         }
         .article-body .outline-list .table-wrap {
             margin: 0.6em 0 1em;
-        }
-        .article-body .table-title + .table-wrap {
-            margin-top: 0;
         }
         /* 補足父層項目的 0.4em 間距，讓表格下方固定為 1em */
         .article-body .outline-list .table-wrap:last-child {
@@ -710,10 +675,6 @@
             color: var(--ink-secondary);
         }
         .article-body .col-nowrap {
-            white-space: nowrap;
-        }
-        .article-body .col-num {
-            text-align: right;
             white-space: nowrap;
         }
         /* 四欄比較表格：每欄至少留約 8 個字寬，手機改為左右滑動 */
@@ -7037,7 +6998,7 @@
             </div>
             <div class="study">
             <div class="bars">
-            <div class="bars-group">補充：Light’s criteria<span class="outline-sub">｜任一項超過切點即為 exudate</span></div>
+            <div class="bars-group">補充：Light's criteria<span class="outline-sub">｜任一項超過切點即為 exudate</span></div>
             <div class="bar-axis cut-head" aria-hidden="true"><span>Transudate</span><span>Exudate</span></div>
             <div class="bar-row"><div class="bar-name">積液/血清 protein</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:50.00%;width:50.00%"></span></div><div class="bar-val">&gt; 0.5</div></div>
             <div class="bar-row"><div class="bar-name">積液/血清 LDH</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:60.00%;width:40.00%"></span></div><div class="bar-val">&gt; 0.6</div></div>
@@ -7184,7 +7145,7 @@
       <ul class="case">
       <li><div>Fibroblastic foci、honeycombing</div><div>UIP<span class="case-note">IPF、結締組織疾病、asbestosis</span></div></li>
       <li><div>Non-caseating granulomas，雙側肺門淋巴結腫大</div><div>Sarcoidosis<span class="case-note">Schaumann bodies、asteroid bodies</span></div></li>
-      <li><div>間質 granulomas，吸入有機抗原</div><div>Hypersensitivity pneumonitis<span class="case-note">Farmer’s lung、pigeon breeder’s lung</span></div></li>
+      <li><div>間質 granulomas，吸入有機抗原</div><div>Hypersensitivity pneumonitis<span class="case-note">Farmer's lung、pigeon breeder's lung</span></div></li>
       <li><div>同心圓排列的 hyalinized collagen</div><div>Silicosis<span class="case-note">上葉為主，TB 風險↑</span></div></li>
       <li><div>金黃色、外覆含鐵蛋白質的纖維</div><div>Asbestos bodies<span class="case-note">Asbestosis 多從下葉開始</span></div></li>
       </ul>
@@ -9522,7 +9483,6 @@ ${EMPTY_NOTE}
         let readingOpenedByHover = false;
 
         function setReadingMenuOpen(isOpen, byHover = false) {
-            if (!readingDropdownWrapper || !readingMenuBtn) return;
             readingDropdownWrapper.classList.toggle("is-open", isOpen);
             readingMenuBtn.setAttribute("aria-expanded", String(isOpen));
             readingOpenedByHover = isOpen ? byHover : false;
@@ -9741,7 +9701,7 @@ ${EMPTY_NOTE}
 
                 if (!canAnimate) {
                     section.classList.remove("is-open");
-                    panel.hidden = true;
+                    panel.hidden = "until-found";
                     clearInline();
                     return;
                 }
@@ -9772,11 +9732,19 @@ ${EMPTY_NOTE}
                     panel._anim = null;
                     body._anim = null;
                     section.classList.remove("is-open");
-                    panel.hidden = true;
+                    panel.hidden = "until-found";
                     bodyAnim.cancel();
                     clearInline();
                 };
             }
+        }
+
+        /* 不播放動畫直接展開，之後才能立刻捲到正確位置 */
+        function expandInstantly(section) {
+            section.dataset.expanded = "true";
+            section.classList.add("is-open");
+            section.querySelector(".section-toggle").setAttribute("aria-expanded", "true");
+            section.querySelector(".section-panel").hidden = false;
         }
 
         /* 將所有羅馬數字 <h2> 區塊自動轉為預設收合、點擊展開，並於右下角加上收起按鈕 */
@@ -9793,7 +9761,6 @@ ${EMPTY_NOTE}
                 const panelId = `chapter-sec-panel-${idx + 1}`;
 
                 const heading = document.createElement("h2");
-                heading.className = "section-heading";
 
                 const btn = document.createElement("button");
                 btn.type = "button";
@@ -9811,7 +9778,7 @@ ${EMPTY_NOTE}
                 const panel = document.createElement("div");
                 panel.className = "section-panel";
                 panel.id = panelId;
-                panel.hidden = true;
+                panel.hidden = "until-found";
 
                 const body = document.createElement("div");
                 body.className = "section-body";
@@ -9845,8 +9812,12 @@ ${EMPTY_NOTE}
                 });
 
                 collapseBtn.addEventListener("click", () => {
+                    btn.focus({ preventScroll: true });
                     setSectionOpen(section, false, { scrollToHeading: true });
                 });
+
+                /* 用 Ctrl+F 找到收合的筆記時，瀏覽器會先發出 beforematch */
+                panel.addEventListener("beforematch", () => expandInstantly(section));
             });
         }
 
@@ -9904,6 +9875,19 @@ ${EMPTY_NOTE}
             update();
         }
 
+        /* 進入章節時先載入這一章用到的字，展開小節時才不會邊換字體邊重新排版 */
+        function preloadNoteFonts(articleBody) {
+            if (navigator.connection?.saveData) return;
+            const link = document.getElementById("noteFonts");
+            const chars = [...new Set(articleBody.textContent)].join("");
+            const load = () => document.fonts.load('400 16px "Noto Sans TC"', chars).catch(() => {});
+            if (link.media === "all") {
+                load();
+            } else {
+                link.addEventListener("load", load, { once: true });
+            }
+        }
+
         function renderChapter(bookId, chapterId) {
             const book = DATA.textbook.items.find(item => item.id === bookId);
             const chapter = book?.chapters?.find(ch => ch.id === chapterId);
@@ -9941,6 +9925,7 @@ ${EMPTY_NOTE}
             initCollapsibleSections(articleBody);
             initTableHints(articleBody);
             initAirwayGradient(articleBody);
+            preloadNoteFonts(articleBody);
             return true;
         }
 
@@ -9951,30 +9936,71 @@ ${EMPTY_NOTE}
             const section = target?.closest(".chapter-section");
             if (!section) return;
 
-            section.dataset.expanded = "true";
-            section.classList.add("is-open");
-            section.querySelector(".section-toggle").setAttribute("aria-expanded", "true");
-            section.querySelector(".section-panel").hidden = false;
+            expandInstantly(section);
             /* 等表格滑動提示排版完成再捲動，位置才準確 */
             requestAnimationFrame(() => requestAnimationFrame(() => {
                 target.scrollIntoView({ block: "start", behavior: "instant" });
             }));
         }
 
+        /* 閱讀位置：每筆瀏覽紀錄各記一份捲動位置與已展開的小節，按上一頁或重新整理時還原 */
+        const POSITIONS_KEY = "readingPositions";
+        let positions = {};
+        let currentEntry = null;
+        try {
+            positions = JSON.parse(sessionStorage.getItem(POSITIONS_KEY)) || {};
+        } catch { /* 瀏覽器停用儲存空間時，只在本次開啟期間記住 */ }
+        history.scrollRestoration = "manual";
+
+        function savePosition() {
+            if (!currentEntry) return;
+            positions[currentEntry] = {
+                scrollY: window.scrollY,
+                open: Array.from(document.querySelectorAll("#chapterContent .chapter-section"), s => s.dataset.expanded === "true")
+            };
+        }
+
+        function restorePosition({ scrollY, open }) {
+            document.querySelectorAll("#chapterContent .chapter-section").forEach((section, idx) => {
+                if (open[idx]) expandInstantly(section);
+            });
+            const scroll = () => window.scrollTo({ top: scrollY, behavior: "instant" });
+            scroll();
+            /* 表格滑動提示排版後高度可能改變，再對齊一次 */
+            requestAnimationFrame(() => requestAnimationFrame(scroll));
+        }
+
         function handleRoute() {
+            savePosition();
             closeDrawer({ restoreFocus: false });
 
+            /* 新開的頁面沒有 state；按上一頁或重新整理時，state 會帶著原本的編號 */
+            const saved = positions[history.state?.entry];
+            if (!history.state?.entry) {
+                history.replaceState({ entry: String(Date.now()) }, "");
+            }
+            currentEntry = history.state.entry;
+
+            const anchorId = renderRoute();
+            if (saved) {
+                restorePosition(saved);
+            } else if (anchorId) {
+                revealAnchor(anchorId);
+            }
+        }
+
+        /* 依網址顯示對應頁面；網址指定章內項目時，回傳該項目名稱 */
+        function renderRoute() {
             const hash = window.location.hash.replace(/^#/, "") || "home";
             const parts = hash.split("/");
 
-            if (parts[0] === "textbook" && (parts.length === 3 || parts.length === 4)) {
+            if (parts[0] === "textbook" && parts.length > 1) {
                 if (renderChapter(parts[1], parts[2])) {
                     updateNavActive("textbook");
                     showView("chapter");
-                    if (parts[3]) revealAnchor(parts[3]);
-                    return;
+                    return parts[3];
                 }
-                history.replaceState(null, "", "#textbook");
+                history.replaceState(history.state, "", "#textbook");
                 document.title = DATA.textbook.heading;
                 renderList("textbook");
                 updateNavActive("textbook");
@@ -10094,6 +10120,12 @@ ${EMPTY_NOTE}
 
         window.addEventListener("hashchange", handleRoute);
         window.addEventListener("DOMContentLoaded", handleRoute);
+        window.addEventListener("pagehide", () => {
+            savePosition();
+            try {
+                sessionStorage.setItem(POSITIONS_KEY, JSON.stringify(positions));
+            } catch { /* 停用儲存空間時略過 */ }
+        });
     </script>
 </body>
 </html>
