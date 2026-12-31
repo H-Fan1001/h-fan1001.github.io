@@ -960,11 +960,23 @@
         .article-body .map .clue {
             padding-left: 14px;
         }
-        /* 切點圖上方的兩端標籤 */
-        .article-body .cut-head {
-            margin-top: 8px;
-            font-size: 14px;
-            color: var(--ink-primary);
+        /* 儲存格內的切點：項目與數值各自對齊 */
+        .cutoffs {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            gap: 4px 14px;
+            margin-top: 6px;
+        }
+        .label-note {
+            display: block;
+        }
+        @media (max-width: 767px) {
+            .cutoffs {
+                column-gap: 8px;
+            }
+            .label-note {
+                display: inline;
+            }
         }
         /* 表格內的長條 */
         .cell-bar {
@@ -6993,18 +7005,15 @@
             <tr role="row"><th role="rowheader" scope="row">機轉</th><td role="cell">靜水壓↑或<span class="col-nowrap">膠體滲透壓↓</span></td><td role="cell">發炎 → 血管通透性↑</td></tr>
             <tr role="row"><th role="rowheader" scope="row">病因</th><td role="cell">心衰竭、肝硬化、nephrotic syndrome</td><td role="cell">肺炎、TB、腫瘤、RA、SLE</td></tr>
             <tr role="row"><th role="rowheader" scope="row">外觀</th><td role="cell">清澈</td><td role="cell">混濁</td></tr>
+            <tr role="row"><th role="rowheader" scope="row"><span class="col-nowrap">Light's criteria</span><span class="label-note">（補充）</span></th><td role="cell">三項皆不符合</td><td role="cell">符合任一項
+              <div class="cutoffs">
+                <span>Protein</span><span>&gt; 血清的 1/2（0.5）</span>
+                <span>LDH</span><span>&gt; 血清的 3/5（0.6）</span>
+                <span>LDH</span><span>&gt; 血清正常上限的 2/3</span>
+              </div>
+            </td></tr>
             </tbody>
             </table>
-            </div>
-            <div class="study">
-            <div class="bars">
-            <div class="bars-group">補充：Light's criteria<span class="outline-sub">｜任一項超過切點即為 exudate</span></div>
-            <div class="bar-axis cut-head" aria-hidden="true"><span>Transudate</span><span>Exudate</span></div>
-            <div class="bar-row"><div class="bar-name">積液/血清 protein</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:50.00%;width:50.00%"></span></div><div class="bar-val">&gt; 0.5</div></div>
-            <div class="bar-row"><div class="bar-name">積液/血清 LDH</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:60.00%;width:40.00%"></span></div><div class="bar-val">&gt; 0.6</div></div>
-            <div class="bar-row"><div class="bar-name">積液 LDH/血清正常上限</div><div class="bar-track is-acute" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="left:66.67%;width:33.33%"></span></div><div class="bar-val">&gt; 2/3</div></div>
-            <div class="bar-axis" aria-hidden="true"><span>0</span><span>0.5</span><span>≥ 1</span></div>
-            </div>
             </div>
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">血清與積液 albumin 差 &gt; 1.2 g/dL：支持 transudate</span></div>
