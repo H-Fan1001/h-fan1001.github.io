@@ -622,7 +622,7 @@
         .article-body .cell-line + .cell-line {
             margin-top: 0.45em;
         }
-        /* 漸變圖：滑桿兩端對齊第一欄與最後一欄的中心（150/680 與 640/680） */
+        /* 漸變圖（共用）：--start 與 --span 由 initGradients 依圖的欄位算出，滑桿兩端對齊第一欄與最後一欄的中心 */
         .gradient-inner {
             min-width: 640px;
             max-width: 820px;
@@ -649,8 +649,8 @@
             appearance: none;
             display: block;
             height: 28px;
-            margin: 0 0 0 calc(22.0588% - 8px);
-            width: calc(72.0588% + 16px);
+            margin: 0 0 0 calc(var(--start) - 8px);
+            width: calc(var(--span) + 16px);
             background: linear-gradient(var(--ink-secondary), var(--ink-secondary)) center / 100% 1px no-repeat;
             cursor: pointer;
         }
@@ -709,7 +709,8 @@
             max-width: 600px;
         }
         .layers ol {
-            border: 1px solid var(--ink-secondary);
+            border-top: 1px solid var(--ink-secondary);
+            border-bottom: 1px solid var(--ink-secondary);
         }
         .layers li {
             display: grid;
@@ -722,7 +723,7 @@
             background: var(--guide-line);
         }
         .layers li + li {
-            border-top: 1px solid var(--ink-secondary);
+            border-top: 1px solid var(--rule-line);
         }
         .layers-name {
             font-weight: 500;
@@ -1044,6 +1045,40 @@
         .article-body .focus .name {
             color: #1A1A1A;
         }
+        /* 多欄、以列為單位的比較表：手機不左右滑動，每列改為「欄名＋內容」直排，欄名寫在 data-label */
+        .article-body .vs.rows {
+            table-layout: auto;
+        }
+        .article-body .vs.rows tbody th {
+            color: #1A1A1A;
+        }
+        @media (max-width: 767px) {
+            .article-body .vs.rows thead {
+                display: none;
+            }
+            .article-body .vs.rows tr {
+                display: block;
+                padding: 10px 0;
+            }
+            .article-body .vs.rows tbody th {
+                display: block;
+                padding: 0 0 4px;
+                font-size: 15px;
+            }
+            .article-body .vs.rows td {
+                display: block;
+                position: relative;
+                min-width: 0;
+                padding: 2px 0 2px 6em;
+                white-space: normal;
+            }
+            .article-body .vs.rows td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                color: var(--ink-secondary);
+            }
+        }
     </style>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
@@ -1187,7 +1222,7 @@
                             {
                                 num: "13", id: "ch-13", title: "Respiratory System",
                                 content: `
-<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2026.12.31</p>
+<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2027.01.02</p>
 
 <h2>I. Overview of the Respiratory System</h2>
 <div class="outline-list-root">
@@ -1242,7 +1277,7 @@
                 <div class="outline-text">胚胎來源
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Nasal cavities：表面 ectoderm</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Paranasal sinuses：鼻腔黏膜向周圍骨骼延伸形成</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Paranasal sinuses：鼻腔黏膜向周圍骨骼延伸形成的含氣腔</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Nasopharynx 與 oropharynx：主要上皮源自 foregut endoderm</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Oral cavity anterior region：主要上皮源自 ectoderm</span></div>
                   </div>
@@ -1291,7 +1326,6 @@
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">Secondary palate 形成後，後鼻孔位置改變，形成 definitive choanae，連接 nasal cavity 與 nasopharynx</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Nasal cavity lateral wall 發育形成 superior / middle / inferior nasal conchae</span></div>
                     <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">Nasal cavity 頂端 ectoderm 特化形成 olfactory epithelium</span></div>
-                    <div class="outline-item"><span class="outline-marker">(6)</span><span class="outline-text">Paranasal sinuses：鼻腔黏膜向周圍骨骼延伸形成的含氣腔</span></div>
                   </div>
                 </div>
               </div>
@@ -1561,8 +1595,8 @@
           <div class="outline-text">發育異常
             <div class="outline-list">
               <div class="outline-item">
-                <span class="outline-marker">a.</span>
-                <div class="outline-text">Laryngeal atresia
+                <span class="outline-marker outline-heading">a.</span>
+                <div class="outline-text"><span class="outline-heading">Laryngeal atresia</span>
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">先天性喉部閉鎖</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可造成 congenital high airway obstruction syndrome（CHAOS）</span></div>
@@ -1570,8 +1604,8 @@
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">b.</span>
-                <div class="outline-text">Laryngeal web
+                <span class="outline-marker outline-heading">b.</span>
+                <div class="outline-text"><span class="outline-heading">Laryngeal web</span>
                   <div class="outline-list">
                     <div class="outline-item">
                       <span class="outline-marker">(1)</span>
@@ -1585,8 +1619,8 @@
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">c.</span>
-                <div class="outline-text">Tracheoesophageal fistula
+                <span class="outline-marker outline-heading">c.</span>
+                <div class="outline-text"><span class="outline-heading">Tracheoesophageal fistula</span>
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">氣管與食道分隔異常</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可合併 esophageal atresia</span></div>
@@ -1594,8 +1628,8 @@
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">d.</span>
-                <div class="outline-text">Congenital diaphragmatic hernia
+                <span class="outline-marker outline-heading">d.</span>
+                <div class="outline-text"><span class="outline-heading">Congenital diaphragmatic hernia</span>
                   <div class="outline-list">
                     <div class="outline-item">
                       <span class="outline-marker">(1)</span>
@@ -1610,13 +1644,12 @@
                 </div>
               </div>
               <div class="outline-item">
-                <span class="outline-marker">e.</span>
-                <div class="outline-text">Congenital cystic lung lesions
+                <span class="outline-marker outline-heading">e.</span>
+                <div class="outline-text"><span class="outline-heading">Congenital cystic lung lesions</span>
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Bronchogenic cyst：foregut 異常 budding，囊壁可含 respiratory epithelium、cartilage、smooth muscle、glands</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Congenital pulmonary airway malformation（CPAM）：肺部氣道發育異常，形成不同大小與形態的囊性或實質性病灶</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">臨床：感染、壓迫或呼吸功能障礙</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Honeycomb lung：通常指末期肺纖維化形成的囊狀結構，不等同於先天性肺囊腫</span></div>
                   </div>
                 </div>
               </div>
@@ -2122,14 +2155,14 @@
           <span class="outline-marker">4.</span>
           <div class="outline-text">三區比較
             <div class="study">
-            <table class="vs multi" role="table" style="--n:3">
+            <table class="vs multi focus" role="table" style="--n:3">
             <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Nasal vestibule</th><th role="columnheader">Respi&shy;ratory region</th><th role="columnheader">Olfactory region</th></tr></thead>
             <tbody role="rowgroup">
             <tr role="row"><th role="rowheader" scope="row">位置</th><td role="cell">前端，延續皮膚</td><td role="cell">底部、側壁、大部分鼻中隔</td><td role="cell">頂部、superior concha、鼻中隔上部</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">上皮</th><td role="cell">Stratified squamous，部分 keratinized</td><td role="cell">Ciliated pseudo&shy;stratified columnar</td><td role="cell">較厚的 pseudo&shy;stratified neuro&shy;epithelium</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">上皮</th><td role="cell"><span class="key">Stratified squamous</span>，部分 keratinized</td><td role="cell"><span class="key">Ciliated pseudo&shy;stratified columnar</span></td><td role="cell">較厚的 <span class="key">pseudo&shy;stratified neuro&shy;epithelium</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row">表面構造</th><td role="cell">Vibrissae</td><td role="cell">Motile cilia</td><td role="cell">Nonmotile olfactory cilia</td></tr>
             <tr role="row"><th role="rowheader" scope="row">Goblet cells</th><td role="cell">無</td><td role="cell">有</td><td role="cell">無</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">腺體</th><td role="cell">Sebaceous + sweat glands</td><td role="cell">Sero&shy;mucous glands</td><td role="cell">Bowman's glands（serous）</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">腺體</th><td role="cell"><span class="key">Sebaceous + sweat glands</span></td><td role="cell"><span class="key">Sero&shy;mucous glands</span></td><td role="cell"><span class="key">Bowman's glands</span>（serous）</td></tr>
             <tr role="row"><th role="rowheader" scope="row">固有層特徵</th><td role="cell">毛囊</td><td role="cell">Venous plexuses</td><td role="cell">Olfactory nerve fascicles</td></tr>
             <tr role="row"><th role="rowheader" scope="row">功能</th><td role="cell">攔截大顆粒</td><td role="cell">加溫、濕潤、過濾</td><td role="cell">嗅覺</td></tr>
             </tbody>
@@ -2228,7 +2261,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於 oral cavity 後方</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">空氣與食物共同通過</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium，因有食物通過，須耐摩擦</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">含 palatine tonsils、lingual tonsil</span></div>
             </div>
           </div>
@@ -2239,7 +2272,7 @@
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">位於喉部後方</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">向下連接 larynx 與 esophagus</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">上皮：nonkeratinized stratified squamous epithelium，因有食物通過，須耐摩擦</span></div>
             </div>
           </div>
         </div>
@@ -2248,16 +2281,6 @@
   </div>
   <div class="outline-item">
     <span class="outline-marker">B.</span>
-    <div class="outline-text">上皮鑑別
-      <div class="outline-list">
-        <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">Nasopharynx：以 respiratory epithelium 為主</span></div>
-        <div class="outline-item"><span class="outline-marker">2.</span><span class="outline-text">Oropharynx / laryngopharynx：以 stratified squamous epithelium 為主</span></div>
-        <div class="outline-item"><span class="outline-marker">3.</span><span class="outline-text">原因：後兩者有食物通過，須耐摩擦</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="outline-item">
-    <span class="outline-marker">C.</span>
     <div class="outline-text">功能
       <div class="outline-list">
         <div class="outline-item"><span class="outline-marker">1.</span><span class="outline-text">空氣與食物通過的共同通道</span></div>
@@ -2397,8 +2420,8 @@
           <div class="outline-text">發聲機制
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">呼氣時，氣流通過聲門使 vocal folds 振動</span></div>
-              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Vocal fold tension ↑ → 音調通常 ↑</span></div>
-              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Vocal fold tension ↓ → 音調通常 ↓</span></div>
+              <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">Vocal fold tension↑ → 音調通常↑</span></div>
+              <div class="outline-item"><span class="outline-marker">c.</span><span class="outline-text">Vocal fold tension↓ → 音調通常↓</span></div>
               <div class="outline-item"><span class="outline-marker">d.</span><span class="outline-text">聲音經 pharynx、oral cavity 等構造調節形成語音</span></div>
             </div>
           </div>
@@ -2437,8 +2460,8 @@
     <div class="outline-text">臨床
       <div class="outline-list">
         <div class="outline-item">
-          <span class="outline-marker">1.</span>
-          <div class="outline-text">Acute laryngitis
+          <span class="outline-marker outline-heading">1.</span>
+          <div class="outline-text"><span class="outline-heading">Acute laryngitis</span>
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">常見原因：病毒感染</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">表現：沙啞、失聲、咳嗽、喉部不適</span></div>
@@ -2446,8 +2469,8 @@
           </div>
         </div>
         <div class="outline-item">
-          <span class="outline-marker">2.</span>
-          <div class="outline-text">Chronic laryngitis
+          <span class="outline-marker outline-heading">2.</span>
+          <div class="outline-text"><span class="outline-heading">Chronic laryngitis</span>
             <div class="outline-list">
               <div class="outline-item"><span class="outline-marker">a.</span><span class="outline-text">長期刺激：菸霧、粉塵、空氣汙染、聲帶過度使用、胃食道逆流</span></div>
               <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">可能造成持續性上皮與 lamina propria 發炎</span></div>
@@ -2670,7 +2693,7 @@
                 <div class="outline-text">Basement membrane zone
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">Basal lamina：緊貼上皮基底側的細胞外基質層</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Lamina reticularis：與基底層相連的網狀結締組織層</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Reticular lamina：與基底層相連的網狀結締組織層</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">氣管的 reticular lamina 較發達，H&amp;E 下呈明顯嗜酸性帶</span></div>
                     <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">Reticular lamina 不等於整個 lamina propria</span></div>
                     <div class="outline-item"><span class="outline-marker">(5)</span><span class="outline-text">隨氣道向遠端延伸，reticular lamina 逐漸變薄</span></div>
@@ -2864,7 +2887,7 @@
   <div class="outline-item" data-anchor="airway-wall">
     <span class="outline-marker outline-heading">B.</span>
     <div class="outline-text"><span class="outline-heading">管壁變化：trachea → alveoli</span>
-      <div class="table-wrap gradient-wrap" data-hint="左右滑動可看完整圖 →">
+      <div class="table-wrap gradient-wrap" data-step="70" data-hint="左右滑動可看完整圖 →">
         <div class="gradient-inner">
           <svg viewBox="0 0 680 320" role="img" aria-label="Trachea 到 alveoli 的管壁構造漸變圖，帶寬為示意">
             <rect class="gradient-cursor" x="117" y="6" width="66" height="314"/>
@@ -2897,85 +2920,95 @@
           </svg>
           <input type="range" class="gradient-range" min="0" max="7" step="1" value="0" aria-label="氣道位置">
         </div>
+        <ol class="gradient-stages" hidden>
+          <li>Trachea：C 形軟骨環，後方由 trachealis muscle 連接</li>
+          <li>大 bronchi：肺內軟骨由環變成不規則 plates，平滑肌環繞管腔</li>
+          <li>小 bronchi：軟骨與腺體漸少，仍可見時即為 bronchus</li>
+          <li>Bronchiole：軟骨與腺體消失，平滑肌相對明顯，club cells 出現</li>
+          <li>Terminal bronchiole：conducting portion 終點，無 goblet cells，分泌細胞換成 club cells</li>
+          <li>Respiratory bronchiole：管壁間斷出現 alveoli，氣體交換開始</li>
+          <li>Alveolar duct：管壁幾乎由 alveoli 構成，平滑肌僅存於 entrance knobs</li>
+          <li>Alveoli：type I + type II alveolar cells，無平滑肌</li>
+        </ol>
       </div>
       <div class="gradient-desc" aria-live="polite"></div>
       <div class="gradient-note">帶寬為示意</div>
       <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-nowrap">部位</th>
-              <th class="col-text">上皮</th>
-              <th class="col-text">分泌細胞</th>
-              <th class="col-text">軟骨</th>
-              <th class="col-nowrap">腺體</th>
-              <th class="col-nowrap">平滑肌</th>
-              <th class="col-nowrap">肺泡開口</th>
+        <table class="vs rows focus" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" class="col-nowrap">部位</th>
+              <th role="columnheader" class="col-text">上皮</th>
+              <th role="columnheader" class="col-text">分泌細胞</th>
+              <th role="columnheader" class="col-text">軟骨</th>
+              <th role="columnheader" class="col-nowrap">腺體</th>
+              <th role="columnheader" class="col-nowrap">平滑肌</th>
+              <th role="columnheader" class="col-nowrap">肺泡開口</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td class="col-nowrap">Trachea / main bronchi</td>
-              <td>Respiratory epithelium</td>
-              <td>Goblet cells</td>
-              <td>C 形軟骨環</td>
-              <td class="col-nowrap">有</td>
-              <td>位於軟骨環後方缺口</td>
-              <td>無</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Trachea / main bronchi</th>
+              <td role="cell" data-label="上皮">Respiratory epithelium</td>
+              <td role="cell" data-label="分泌細胞">Goblet cells</td>
+              <td role="cell" data-label="軟骨"><span class="key">C 形軟骨環</span></td>
+              <td role="cell" class="col-nowrap" data-label="腺體">有</td>
+              <td role="cell" data-label="平滑肌">位於軟骨環後方缺口</td>
+              <td role="cell" data-label="肺泡開口">無</td>
             </tr>
-            <tr>
-              <td class="col-nowrap">肺內 bronchi</td>
-              <td>Respiratory epithelium，隨管徑變矮</td>
-              <td>Goblet cells，漸少</td>
-              <td>不規則 cartilage plates，漸少</td>
-              <td class="col-nowrap">有，漸少</td>
-              <td>環繞管腔</td>
-              <td>無</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">肺內 bronchi</th>
+              <td role="cell" data-label="上皮">Respiratory epithelium，隨管徑變矮</td>
+              <td role="cell" data-label="分泌細胞">Goblet cells，漸少</td>
+              <td role="cell" data-label="軟骨"><span class="key">不規則 cartilage plates</span>，漸少</td>
+              <td role="cell" class="col-nowrap" data-label="腺體">有，漸少</td>
+              <td role="cell" data-label="平滑肌">環繞管腔</td>
+              <td role="cell" data-label="肺泡開口">無</td>
             </tr>
-            <tr>
-              <td class="col-nowrap">Bronchioles</td>
-              <td>Simple ciliated columnar → cuboidal</td>
-              <td><div class="cell-line">Goblet cells 極少</div><div class="cell-line">Club cells 漸增</div></td>
-              <td>無</td>
-              <td class="col-nowrap">無</td>
-              <td>相對明顯</td>
-              <td>無</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Bronchioles</th>
+              <td role="cell" data-label="上皮">Simple ciliated columnar → cuboidal</td>
+              <td role="cell" data-label="分泌細胞"><div class="cell-line">Goblet cells 極少</div><div class="cell-line"><span class="key">Club cells 漸增</span></div></td>
+              <td role="cell" data-label="軟骨"><span class="key">無</span></td>
+              <td role="cell" class="col-nowrap" data-label="腺體"><span class="key">無</span></td>
+              <td role="cell" data-label="平滑肌">相對明顯</td>
+              <td role="cell" data-label="肺泡開口">無</td>
             </tr>
-            <tr>
-              <td class="col-nowrap">Terminal bronchioles</td>
-              <td>Simple cuboidal</td>
-              <td><div class="cell-line">Club cells</div><div class="cell-line">無 goblet cells</div></td>
-              <td>無</td>
-              <td class="col-nowrap">無</td>
-              <td>有</td>
-              <td>無</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Terminal bronchioles</th>
+              <td role="cell" data-label="上皮">Simple cuboidal</td>
+              <td role="cell" data-label="分泌細胞"><div class="cell-line">Club cells</div><div class="cell-line"><span class="key">無 goblet cells</span></div></td>
+              <td role="cell" data-label="軟骨">無</td>
+              <td role="cell" class="col-nowrap" data-label="腺體">無</td>
+              <td role="cell" data-label="平滑肌">有</td>
+              <td role="cell" data-label="肺泡開口">無</td>
             </tr>
-            <tr>
-              <td class="col-nowrap">Respiratory bronchioles</td>
-              <td>Simple cuboidal，被 alveoli 中斷</td>
-              <td>Club cells</td>
-              <td>無</td>
-              <td class="col-nowrap">無</td>
-              <td>有</td>
-              <td>間斷出現，氣體交換開始</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Respiratory bronchioles</th>
+              <td role="cell" data-label="上皮">Simple cuboidal，被 alveoli 中斷</td>
+              <td role="cell" data-label="分泌細胞">Club cells</td>
+              <td role="cell" data-label="軟骨">無</td>
+              <td role="cell" class="col-nowrap" data-label="腺體">無</td>
+              <td role="cell" data-label="平滑肌">有</td>
+              <td role="cell" data-label="肺泡開口"><span class="key">間斷出現，氣體交換開始</span></td>
             </tr>
-            <tr>
-              <td class="col-nowrap">Alveolar ducts</td>
-              <td>Type I + type II alveolar cells</td>
-              <td>Type II alveolar cells</td>
-              <td>無</td>
-              <td class="col-nowrap">無</td>
-              <td>僅存於 entrance knobs</td>
-              <td>幾乎構成整個管壁</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Alveolar ducts</th>
+              <td role="cell" data-label="上皮">Type I + type II alveolar cells</td>
+              <td role="cell" data-label="分泌細胞">Type II alveolar cells</td>
+              <td role="cell" data-label="軟骨">無</td>
+              <td role="cell" class="col-nowrap" data-label="腺體">無</td>
+              <td role="cell" data-label="平滑肌"><span class="key">僅存於 entrance knobs</span></td>
+              <td role="cell" data-label="肺泡開口">幾乎構成整個管壁</td>
             </tr>
-            <tr>
-              <td class="col-nowrap">Alveolar sacs / alveoli</td>
-              <td>Type I + type II alveolar cells</td>
-              <td>Type II alveolar cells</td>
-              <td>無</td>
-              <td class="col-nowrap">無</td>
-              <td>無</td>
-              <td>整個腔室由 alveoli 構成</td>
+            <tr role="row">
+              <th role="rowheader" scope="row" class="col-nowrap">Alveolar sacs / alveoli</th>
+              <td role="cell" data-label="上皮">Type I + type II alveolar cells</td>
+              <td role="cell" data-label="分泌細胞">Type II alveolar cells</td>
+              <td role="cell" data-label="軟骨">無</td>
+              <td role="cell" class="col-nowrap" data-label="腺體">無</td>
+              <td role="cell" data-label="平滑肌"><span class="key">無</span></td>
+              <td role="cell" data-label="肺泡開口">整個腔室由 alveoli 構成</td>
             </tr>
           </tbody>
         </table>
@@ -3309,7 +3342,7 @@
                 <span class="outline-marker">b.</span>
                 <div class="outline-text">分布
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">數量相對少於 Type II alveolar cells</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">數量相對少於 type II alveolar cells</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">覆蓋 95% 的 alveolar surface area</span></div>
                   </div>
                 </div>
@@ -3321,7 +3354,7 @@
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">形成氣體擴散表面</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">運輸肺泡液體</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">增殖能力有限</span></div>
-                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">肺損傷後由 Type II alveolar cells 補充</span></div>
+                    <div class="outline-item"><span class="outline-marker">(4)</span><span class="outline-text">肺損傷後由 type II alveolar cells 補充</span></div>
                   </div>
                 </div>
               </div>
@@ -3366,7 +3399,7 @@
                 <div class="outline-text">幹細胞功能
                   <div class="outline-list">
                     <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">可經 mitosis 自我增殖</span></div>
-                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可分化為 Type I alveolar cells</span></div>
+                    <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">可分化為 type I alveolar cells</span></div>
                     <div class="outline-item"><span class="outline-marker">(3)</span><span class="outline-text">肺損傷後增生，修復 alveolar epithelium</span></div>
                   </div>
                 </div>
@@ -3453,14 +3486,14 @@
           </div>
         </div>
         <div class="outline-item">
-          <span class="outline-marker">5.</span>
-          <div class="outline-text">Neonatal respiratory distress syndrome（Neonatal RDS）
+          <span class="outline-marker outline-heading">5.</span>
+          <div class="outline-text"><span class="outline-heading">Neonatal respiratory distress syndrome（Neonatal RDS）</span>
             <div class="outline-list">
               <div class="outline-item">
                 <span class="outline-marker">a.</span>
                 <div class="outline-text">原因
                   <div class="outline-list">
-                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">早產兒 Type II alveolar cells 尚未充分成熟</span></div>
+                    <div class="outline-item"><span class="outline-marker">(1)</span><span class="outline-text">早產兒 type II alveolar cells 尚未充分成熟</span></div>
                     <div class="outline-item"><span class="outline-marker">(2)</span><span class="outline-text">Surfactant deficiency</span></div>
                   </div>
                 </div>
@@ -3468,9 +3501,9 @@
               <div class="outline-item-block">
                 <div class="outline-item"><span class="outline-marker">b.</span><span class="outline-text">病理機轉</span></div>
                 <div class="outline-continuation">
-                  <div>Surfactant ↓</div>
-                  <div>→ Alveolar surface tension ↑</div>
-                  <div>→ Lung compliance ↓</div>
+                  <div>Surfactant↓</div>
+                  <div>→ Alveolar surface tension↑</div>
+                  <div>→ Lung compliance↓</div>
                   <div>→ Alveolar collapse（atelectasis）</div>
                   <div>→ 氣體交換障礙</div>
                 </div>
@@ -9864,32 +9897,33 @@ ${EMPTY_NOTE}
             });
         }
 
-        /* 氣道漸變圖：滑桿移動時標示所在欄位並更新說明 */
-        const AIRWAY_STAGES = [
-            "Trachea：C 形軟骨環，後方由 trachealis muscle 連接",
-            "大 bronchi：肺內軟骨由環變成不規則 plates，平滑肌環繞管腔",
-            "小 bronchi：軟骨與腺體漸少，仍可見時即為 bronchus",
-            "Bronchiole：軟骨與腺體消失，平滑肌相對明顯，club cells 出現",
-            "Terminal bronchiole：conducting portion 終點，無 goblet cells，分泌細胞換成 club cells",
-            "Respiratory bronchiole：管壁間斷出現 alveoli，氣體交換開始",
-            "Alveolar duct：管壁幾乎由 alveoli 構成，平滑肌僅存於 entrance knobs",
-            "Alveoli：type I + type II alveolar cells，無平滑肌"
-        ];
+        /* 漸變圖（共用，同一章可放多張）：
+           .gradient-wrap 的 data-step 是 SVG 內相鄰兩欄的距離；.gradient-cursor 的初始位置即第一欄；
+           .gradient-stages 依序列出每一欄的說明，緊接在後的 .gradient-desc 顯示目前這一欄 */
+        function initGradients(articleBody) {
+            articleBody.querySelectorAll(".gradient-wrap").forEach(wrap => {
+                const range = wrap.querySelector(".gradient-range");
+                const cursor = wrap.querySelector(".gradient-cursor");
+                const desc = wrap.nextElementSibling;
+                const stages = Array.from(wrap.querySelectorAll(".gradient-stages > li"), li => li.textContent.trim());
+                const step = Number(wrap.dataset.step);
+                const firstX = Number(cursor.getAttribute("x"));
+                const center = firstX + Number(cursor.getAttribute("width")) / 2;
+                const svgWidth = wrap.querySelector("svg").viewBox.baseVal.width;
 
-        function initAirwayGradient(articleBody) {
-            const wrap = articleBody.querySelector(".gradient-wrap");
-            if (!wrap) return;
-            const range = wrap.querySelector(".gradient-range");
-            const cursor = wrap.querySelector(".gradient-cursor");
-            const desc = wrap.parentElement.querySelector(".gradient-desc");
-            const update = () => {
-                const stage = Number(range.value);
-                cursor.setAttribute("x", 117 + stage * 70);
-                desc.textContent = AIRWAY_STAGES[stage];
-                range.setAttribute("aria-valuetext", AIRWAY_STAGES[stage]);
-            };
-            range.addEventListener("input", update);
-            update();
+                range.max = stages.length - 1;
+                range.style.setProperty("--start", `${center / svgWidth * 100}%`);
+                range.style.setProperty("--span", `${step * (stages.length - 1) / svgWidth * 100}%`);
+
+                const update = () => {
+                    const stage = Number(range.value);
+                    cursor.setAttribute("x", firstX + stage * step);
+                    desc.textContent = stages[stage];
+                    range.setAttribute("aria-valuetext", stages[stage]);
+                };
+                range.addEventListener("input", update);
+                update();
+            });
         }
 
         /* 進入章節時先載入這一章用到的字，展開小節時才不會邊換字體邊重新排版 */
@@ -9941,7 +9975,7 @@ ${EMPTY_NOTE}
             const articleBody = container.querySelector(".article-body");
             initCollapsibleSections(articleBody);
             initTableHints(articleBody);
-            initAirwayGradient(articleBody);
+            initGradients(articleBody);
             preloadNoteFonts(articleBody);
             return true;
         }
