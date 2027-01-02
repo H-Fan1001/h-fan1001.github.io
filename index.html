@@ -20,7 +20,7 @@
             font-weight: 700;
             font-display: block;
             src: url('fonts/noto-serif-tc.woff2') format('woff2');
-            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5011, U+5206, U+540D, U+547D, U+5B78, U+6211, U+6559, U+6587, U+65BC, U+66F8, U+6BD2, U+6D3B, U+737B, U+751F, U+75C5, U+79D1, U+7B46, U+8207, U+8A18, U+8B80, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5011, U+5206, U+540D, U+547D, U+5B78, U+5B9A, U+6211, U+6559, U+6587, U+65BC, U+66F8, U+6BD2, U+6D3B, U+737B, U+73FE, U+751F, U+75C5, U+767C, U+7684, U+79D1, U+7B46, U+7FA9, U+8207, U+8A18, U+8B80, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
         }
         @font-face {
             font-family: 'Noto Serif TC';
@@ -41,7 +41,7 @@
             font-weight: 400;
             font-display: block;
             src: url('fonts/noto-sans-tc.woff2') format('woff2');
-            unicode-range: U+20-7E, U+A0-FF, U+2013, U+2190-2192, U+5011, U+5167, U+5206, U+52D5, U+53EF, U+53F3, U+540D, U+547D, U+555F, U+55AE, U+56DE, U+5B8C, U+5BB9, U+5C0F, U+5C1A, U+5DE6, U+6211, U+6536, U+6559, U+6574, U+6587, U+65BC, U+66F8, U+683C, U+6B21, U+6BD2, U+6D3B, U+6ED1, U+7121, U+737B, U+751F, U+75C5, U+76EE, U+770B, U+79D1, U+7B46, U+7BC0, U+7D00, U+8207, U+8868, U+8A18, U+8B80, U+8D77, U+8FD4, U+9078, U+9304, U+9589, U+958B, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+2190-2192, U+5011, U+5167, U+5206, U+52D5, U+53EF, U+53F3, U+540D, U+547D, U+555F, U+55AE, U+56DE, U+5B8C, U+5B9A, U+5BB9, U+5C0F, U+5C1A, U+5DE6, U+6211, U+6536, U+6559, U+6574, U+6587, U+65BC, U+66F8, U+683C, U+6B21, U+6BD2, U+6D3B, U+6ED1, U+7121, U+737B, U+73FE, U+751F, U+75C5, U+767C, U+7684, U+76EE, U+770B, U+79D1, U+7B46, U+7BC0, U+7D00, U+7FA9, U+8207, U+8868, U+8A18, U+8B80, U+8D77, U+8FD4, U+9078, U+9304, U+9589, U+958B, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
         }
 
         /* Editorial Design 視覺系統變數 */
@@ -1119,7 +1119,11 @@
         .article-body .stk td:first-child:not(.pick-clue){font-weight:500}
         .article-body .stk td:first-child .pick-sub{font-weight:400}
         .article-body .stk td:nth-child(3){color:var(--ink-secondary)}
-        .article-body .stk .pick-clue{padding:10px 0 6px;border-bottom:1px solid var(--rule-line)}}
+        .article-body .stk .pick-clue{padding:10px 0 6px;border-bottom:1px solid var(--rule-line)}
+        /* .lab：手機直排時在內容左邊標出欄名，欄名寫在 data-l */
+        .article-body .lab td[data-l]{color:inherit;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:3px 0}
+        .article-body .lab td[data-l]::before{content:attr(data-l);color:var(--ink-secondary);font-size:13px;line-height:1.9}
+        .article-body .lab td[data-l] .pick-sub{grid-column:2}}
     </style>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
@@ -9741,7 +9745,231 @@ ${EMPTY_NOTE}
                         summary: "參考 Principles of Virology、Fields Virology",
                         chapters: [
                             {
-                                num: "1", id: "classification", title: "病毒分類與命名",
+                                num: "1", id: "definition", title: "病毒的發現與定義",
+                                content: `
+<p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2027.01.02</p>
+
+<h2>I. Definition</h2>
+<div class="outline-list-root">
+<div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">病毒的定義</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">在活細胞內才能複製的寄生物，基因體為 DNA 或 RNA，外有蛋白質外殼</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">與細胞生物的差別
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:18%"><col style="width:38%"><col style="width:44%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">項目</th><th role="columnheader" scope="col">細胞生物</th><th role="columnheader" scope="col">病毒</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">增殖方式</td><td role="cell" data-l="細胞生物">二分裂或細胞分裂，由一個變兩個</td><td role="cell" data-l="病毒">各部件分別合成後組裝，一個細胞可產出大量顆粒</td></tr>
+<tr role="row"><td role="cell">能量</td><td role="cell" data-l="細胞生物">自行產生 ATP</td><td role="cell" data-l="病毒">完全取自宿主</td></tr>
+<tr role="row"><td role="cell">蛋白合成</td><td role="cell" data-l="細胞生物">自有 ribosomes</td><td role="cell" data-l="病毒">完全依賴宿主的 ribosomes</td></tr>
+<tr role="row"><td role="cell">基因體</td><td role="cell" data-l="細胞生物">DNA</td><td role="cell" data-l="病毒">DNA 或 RNA，單股或雙股皆有</td></tr>
+<tr role="row"><td role="cell">培養</td><td role="cell" data-l="細胞生物">多數可在無細胞的培養基中生長</td><td role="cell" data-l="病毒">必須有活細胞</td></tr></tbody></table></div><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><i class="taxon">Chlamydia</i> 與 <i class="taxon">Rickettsia</i> 也只能在活細胞內生長，但有自己的 ribosomes，並以二分裂增殖 → 仍是細菌</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">病毒顆粒（virion）<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">病毒在細胞外的形式，也是在電子顯微鏡下看得到的顆粒</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>組成：</span><span>基因體，外面一層蛋白質外殼 capsid，有些再加一層來自宿主細胞膜系的 envelope，有些還把複製要用的酵素一起包在裡面</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">多數病毒的顆粒只含一份基因體，Retroviridae 含兩份</div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">不代謝、不生長、不分裂，功能是保護基因體並把它送進下一個細胞</div></div>
+<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">病毒在細胞內複製的那段時間並不以顆粒存在，基因體與各個蛋白分頭合成，最後才組裝起來釋出</div></div></div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">定義逐步成形的幾項觀察</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:13%"><col style="width:49%"><col style="width:38%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">觀察</th><th role="columnheader" scope="col">確立的結論</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1898</td><td role="cell" data-l="觀察">Beijerinck 發現稀釋後的汁液在植物中可恢復感染力</td><td role="cell" data-l="確立的結論">不是毒素，而是能增殖的病原</td></tr>
+<tr role="row"><td role="cell">1917</td><td role="cell" data-l="觀察">d’Hérelle 在細菌培養皿上看到 plaques</td><td role="cell" data-l="確立的結論">不是液體，而是一顆一顆的顆粒</td></tr>
+<tr role="row"><td role="cell">1935</td><td role="cell" data-l="觀察">Stanley 取得 TMV 結晶</td><td role="cell" data-l="確立的結論">可以純化、結晶，性質均一</td></tr>
+<tr role="row"><td role="cell">1938–1939</td><td role="cell" data-l="觀察">電子顯微鏡首次拍到病毒<div class="pick-sub">1938 年 von Borries 與 Ruska 兄弟：mouse ectromelia virus</div><div class="pick-sub">1939 年 Kausche、Pfankuch、H. Ruska：TMV</div></td><td role="cell" data-l="確立的結論">直接看到顆粒，TMV 為桿狀</td></tr>
+<tr role="row"><td role="cell">1939</td><td role="cell" data-l="觀察">Ellis 與 Delbrück 的 one-step growth，感染初期測不到新的病毒</td><td role="cell" data-l="確立的結論">不是縮小的細菌，不以二分裂增殖</td></tr></tbody></table></div></div></div>
+<div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">名詞的由來</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Virus 出自拉丁文，原意為毒物</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">18 世紀起泛指引起傳染病的東西，不限於現在所說的病毒</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">20 世紀初，能通過濾菌器的病原稱為 filterable virus</div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">確認其性質與細菌不同後，filterable 一詞逐漸不用</div></div></div></div></div></div>
+
+<h2>II. Discovery</h2>
+<div class="outline-list-root">
+<div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">濾菌器與最早的三位研究者</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:10%"><col style="width:16%"><col style="width:74%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">人物</th><th role="columnheader" scope="col">做法與結論</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1884</td><td role="cell" data-l="人物">Chamberland</td><td role="cell" data-l="做法與結論">製作可攔住細菌的陶瓷濾器，原為取得無菌水</td></tr>
+<tr role="row"><td role="cell">1886</td><td role="cell" data-l="人物">Mayer</td><td role="cell" data-l="做法與結論">把病葉磨碎的汁液接種到健康菸草上，可傳病，命名 tobacco mosaic disease<div class="pick-sub">未能培養出病原，推測是細菌</div></td></tr>
+<tr role="row"><td role="cell">1892</td><td role="cell" data-l="人物">Ivanovsky</td><td role="cell" data-l="做法與結論">汁液通過 Chamberland 濾器後仍能致病<div class="pick-sub">仍認為是細菌分泌的毒素，或濾器失效</div></td></tr>
+<tr role="row"><td role="cell">1898</td><td role="cell" data-l="人物">Beijerinck</td><td role="cell" data-l="做法與結論">同樣觀察到濾液可致病，並發現稀釋的濾液在植物體內可恢復強度<div class="pick-sub">→ 會增殖，但只在活組織中</div><div class="pick-sub">稱為 contagium vivum fluidum（有感染力的活液體），認為它是液體而非顆粒</div></td></tr></tbody></table></div><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>Beijerinck 的推論改變了問題：</span><span>在此之前，無法在培養基中培養病原就無法滿足 Koch 法則，因此被視為實驗失敗</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">同年 Loeffler 與 Frosch 發現第一個動物病毒 foot-and-mouth disease virus，並以更細的濾器攔住它 → 是有大小的顆粒</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">Koch 法則與它的限制</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">四項法則<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">病原必須固定存在於病灶</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">能分離並在純培養中生長</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">純培養接種健康宿主能引起同樣的疾病</div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">能再從實驗感染的宿主分離出同一病原</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">病毒不符合的地方<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">不能在無細胞的培養基中生長 → 第二項無法完成</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">感染後常沒有症狀 → 接種不一定引起疾病，第三項未必成立</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">許多病毒沒有合適的實驗動物 → 第三、四項無法完成</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Rivers（1937）指出死守 Koch 法則有時反而是阻礙，並另外提出適用於病毒的條件</div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">後續的修訂<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>免疫學證據：</span><span>以血中的特異抗體把病毒與疾病連結起來</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Metagenomic 版本：</span><span>以序列標記區分病人與配對的健康對照，且接種病人的檢體會同時傳播疾病與該序列</span></span></div></div></div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">早期發現的病毒</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:14%"><col style="width:28%"><col style="width:58%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">意義</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1892 / 1898</td><td role="cell" data-l="病毒">Tobacco mosaic virus</td><td role="cell" data-l="意義">第一個病毒，長期作為研究病毒性質的材料</td></tr>
+<tr role="row"><td role="cell">1898</td><td role="cell" data-l="病毒">Foot-and-mouth disease virus</td><td role="cell" data-l="意義">第一個動物病毒</td></tr>
+<tr role="row"><td role="cell">1901</td><td role="cell" data-l="病毒">Yellow fever virus</td><td role="cell" data-l="意義">第一個人類病毒，由 Reed 的團隊在古巴發現，以蚊子傳播</td></tr>
+<tr role="row"><td role="cell">1908</td><td role="cell" data-l="病毒">雞白血病病毒</td><td role="cell" data-l="意義">第一個引起白血病的病毒（Ellerman、Bang）</td></tr>
+<tr role="row"><td role="cell">1909</td><td role="cell" data-l="病毒">Poliovirus</td><td role="cell" data-l="意義">Landsteiner 與 Popper 以病人的脊髓懸液使猴子發病<div class="pick-sub">實驗於 1908 年底公開，1909 年發表</div></td></tr>
+<tr role="row"><td role="cell">1911</td><td role="cell" data-l="病毒">Rous sarcoma virus</td><td role="cell" data-l="意義">第一個引起實體腫瘤的病毒</td></tr>
+<tr role="row"><td role="cell">1915、1917</td><td role="cell" data-l="病毒">Bacteriophages</td><td role="cell" data-l="意義">Twort 與 d’Hérelle 分別發現</td></tr></tbody></table></div></div></div>
+<div class="outline-item"><span class="outline-marker">D.</span><div class="outline-text"><span class="outline-heading">Bacteriophages 帶來的方法</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">d’Hérelle 建立的技術<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>Plaque assay：</span><span>把病毒逐步稀釋後計算 plaques 的數目，推算病毒量</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>吸附：</span><span>病毒與細菌混合後離心，上清液中測不到感染力 → 第一步是吸附在細胞上</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">吸附只發生在可被感染的細菌 → 宿主專一性在最早的步驟就決定</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">One-step growth（1939）<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">把病毒與細菌混合，短暫吸附後大量稀釋 → 阻止後續吸附，使感染同步</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">之後定時取樣測感染力</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">感染後約半小時內測不到新的病毒，接著同時釋出大量 phages</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">1949 年起，Lwoff 以顯微操作追蹤單一溶原性細菌，證明它可分裂多次後才釋出病毒，並發現紫外線可誘發釋出</div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">1952 年 Hershey 與 Chase 以 ³⁵S 標記蛋白、³²P 標記 DNA，證明進入細菌的是 DNA → 遺傳資訊由 DNA 攜帶</div></div>
+<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">1954 年 Jacob 與 Wollman 的 zygotic induction：prophage 像細菌的基因一樣位在染色體上</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">E.</span><div class="outline-text"><span class="outline-heading">動物病毒的細胞培養</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:10%"><col style="width:40%"><col style="width:50%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">進展</th><th role="columnheader" scope="col">影響</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1931</td><td role="cell" data-l="進展">Woodruff 與 Goodpasture 在雞胚胎蛋中培養病毒</td><td role="cell" data-l="影響">不需活體動物，至今仍用於 influenza virus</td></tr>
+<tr role="row"><td role="cell">1948</td><td role="cell" data-l="進展">Sanford 等人由單一細胞培養出細胞族群</td><td role="cell" data-l="影響">可建立來源單一的細胞株</td></tr>
+<tr role="row"><td role="cell">1949</td><td role="cell" data-l="進展">Enders、Weller、Robbins 在非神經的人類胚胎組織中培養 poliovirus</td><td role="cell" data-l="影響">Poliovirus 不必在神經組織才能生長，幾年後製成疫苗</td></tr>
+<tr role="row"><td role="cell">1951</td><td role="cell" data-l="進展">Gey 建立 HeLa，第一株人類連續細胞株</td><td role="cell" data-l="影響">可大量且穩定地培養人類病毒</td></tr>
+<tr role="row"><td role="cell">1952</td><td role="cell" data-l="進展">Dulbecco 把 plaque assay 用於動物病毒</td><td role="cell" data-l="影響">可定量感染力，也可由單一 plaque 取得純系病毒</td></tr>
+<tr role="row"><td role="cell">1955</td><td role="cell" data-l="進展">Eagle 找出哺乳類細胞所需的養分，配出培養基</td><td role="cell" data-l="影響">細胞培養成為可重複的常規技術</td></tr></tbody></table></div><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">HeLa 來自 Henrietta Lacks 的子宮頸癌組織，當時未取得本人或家屬同意，家屬在她過世 24 年後才得知</div></div></div></div></div></div>
+
+<h2>III. Composition and Classification</h2>
+<div class="outline-list-root">
+<div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">確認組成的過程</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>1920s–1930s：</span><span>純化的 TMV 可在電場中移動，並能引發抗體 → 當時認為是蛋白質</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>1935：</span><span>Stanley 取得 TMV 結晶，稱其為「有感染力的蛋白質」，忽略了少量的磷</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text"><span class="kv"><span>1936：</span><span>Bawden 與 Pirie 測出 TMV 結晶含 0.5% 磷與 5% RNA</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text"><span class="kv"><span>1936：</span><span>Schlesinger 測出純化的 phages 由蛋白質與 DNA 組成，比例約各半 → 最早提出病毒顆粒是 nucleoprotein</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text"><span class="kv"><span>1956：</span><span>Gierer 與 Schramm、Fraenkel-Conrat 分別證明 TMV 的 RNA 單獨就有感染力 → 首次確認 RNA 也能作為遺傳物質</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">分類依據的替換</span>
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:18%"><col style="width:82%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">時期</th><th role="columnheader" scope="col">分類依據</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1900s–1920s</td><td role="cell">能否通過濾器、引起的疾病，以及對酒精與乙醚的耐受性</td></tr>
+<tr role="row"><td role="cell">1930s–1950s</td><td role="cell">純化後的化學組成、血清學反應、電子顯微鏡下的形態</td></tr>
+<tr role="row"><td role="cell">1962 起</td><td role="cell">核酸種類、capsid 對稱性、有無 envelope、顆粒與 capsid 的大小</td></tr>
+<tr role="row"><td role="cell">1971 起</td><td role="cell">另有 Baltimore 分類：產生 mRNA 的路徑</td></tr>
+<tr role="row"><td role="cell">現今</td><td role="cell">序列與演化關係（詳見病毒分類與命名）</td></tr></tbody></table></div></div></div>
+<div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">難以培養的病毒</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">困難</th><th role="columnheader" scope="col">解決方式</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">Papillomaviruses</td><td role="cell" data-l="困難">基因表現與表皮細胞的分化程度綁在一起</td><td role="cell" data-l="解決方式">Raft culture：角質細胞在培養液與空氣交界處分層</td></tr>
+<tr role="row"><td role="cell">Human norovirus</td><td role="cell" data-l="困難">一般腸道細胞株不支持複製</td><td role="cell" data-l="解決方式">由腸道隱窩幹細胞培養的 enteroids，部分株另需膽汁</td></tr>
+<tr role="row"><td role="cell">Hepatitis C virus</td><td role="cell" data-l="困難">長期無法在細胞中繁殖</td><td role="cell" data-l="解決方式">2005 年以 JFH1 株在 Huh-7 肝癌細胞中產生有感染力的病毒</td></tr></tbody></table></div><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>無法培養不等於無法研究：</span><span>papillomaviruses 的遺傳與生物學多數是以重組 DNA 技術完成</span></span></div></div></div></div></div></div>
+
+<h2>IV. Scale and Ubiquity</h2>
+<div class="outline-list-root">
+<div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">數量</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">海水中的病毒顆粒估計為細菌與古菌的 15 倍，約占含核酸顆粒的 94%</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">各海域的比例差異很大，並非固定</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">病毒估計每天殺死 20–40% 的海洋微生物 → 釋出養分，影響碳循環</div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">人體血液中每毫升最多約有 10 萬個病毒顆粒</div></div>
+<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">健康人的呼吸道、腸道、泌尿生殖道也可測得病毒核酸（virome）</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">人類基因體中的病毒</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">人類內源性反轉錄病毒（HERV）及其片段約占基因體 8%</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">多數已失去活性，是數百萬年來感染生殖細胞留下的痕跡</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text"><span class="kv"><span>部分序列被宿主沿用：</span><span>胎盤發育所需的細胞融合，由反轉錄病毒來源的蛋白 syncytin 推動</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">脊椎動物基因體中也有其他 RNA 與 DNA 病毒的序列，許多在 4,000 萬至 9,000 萬年前嵌入 → 可用來推算這些病毒的年代</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">病毒的起源</span>
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">假說</th><th role="columnheader" scope="col">內容</th><th role="columnheader" scope="col">困難</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">Virus-first</td><td role="cell" data-l="內容">病毒源自細胞出現之前就有的複製因子</td><td role="cell" data-l="困難">現存的病毒都要依賴細胞才能複製</td></tr>
+<tr role="row"><td role="cell">Reduction</td><td role="cell" data-l="內容">由寄生性的細胞逐步失去基因而來</td><td role="cell" data-l="困難">基因分析顯示大型 DNA 病毒的方向相反，是由較小的病毒逐步取得基因而來</td></tr>
+<tr role="row"><td role="cell">Escape</td><td role="cell" data-l="內容">宿主的基因或可移動元件獲得傳播能力</td><td role="cell" data-l="困難">許多病毒共有的複製酵素，在細胞中找不到相近的對應蛋白</td></tr></tbody></table></div><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>較新的看法為混合模型：</span><span>複製酵素源自細胞出現之前的複製因子，capsid 蛋白則在不同時期分別取自宿主</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">已知的 capsid 蛋白可分成約 20 類，彼此沒有同源關係</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">沒有任何一個基因為所有病毒共有 → 病毒並非單一起源</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">D.</span><div class="outline-text"><span class="outline-heading">病毒的用途</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>研究工具：</span><span>mRNA、RNA splicing、enhancers、第一個 oncogene 與 p53 都是先在病毒系統中發現，phage 實驗也確認了基因由 DNA 構成</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>載體：</span><span>把基因送入細胞，用於研究與基因治療</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text"><span class="kv"><span>人類學：</span><span>JC virus 等病毒隨人類遷徙，其序列可用來推測古代人類的移動路線</span></span></div></div></div></div></div></div>
+
+<h2>V. Emergence and Control</h2>
+<div class="outline-list-root">
+<div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">Emerging viruses</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>多數為 zoonotic：</span><span>原本存在於動物族群中，跨越物種進入人類</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">多為 RNA 病毒，部分靠昆蟲傳播</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">近代的例子
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:62%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">情況</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">1981</td><td role="cell" data-l="病毒">HIV-1</td><td role="cell" data-l="情況">首次報告 AIDS，1983 年找到病毒<div class="pick-sub">源自非洲黑猩猩的 lentivirus，經狩獵與屠宰進入人類</div></td></tr>
+<tr role="row"><td role="cell">1997</td><td role="cell" data-l="病毒">Avian influenza H5N1</td><td role="cell" data-l="情況">香港出現 18 例人類感染、6 例死亡</td></tr>
+<tr role="row"><td role="cell">2002–2003</td><td role="cell" data-l="病毒">SARS-CoV</td><td role="cell" data-l="情況">約 8,000 例，2003 年 7 月疫情結束<div class="pick-sub">之後只有實驗室感染與廣東的零星病例，2004 年 5 月後未再出現</div></td></tr>
+<tr role="row"><td role="cell">2005–2006</td><td role="cell" data-l="病毒">Chikungunya virus</td><td role="cell" data-l="情況">留尼旺島疫情後抽血調查，約 38% 的居民有抗體，估計 30 萬人感染</td></tr>
+<tr role="row"><td role="cell">2012 起</td><td role="cell" data-l="病毒">MERS-CoV</td><td role="cell" data-l="情況">阿拉伯半島持續出現人類病例</td></tr>
+<tr role="row"><td role="cell">2019 起</td><td role="cell" data-l="病毒">SARS-CoV-2</td><td role="cell" data-l="情況">全球大流行</td></tr></tbody></table></div></div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">人類冠狀病毒在 1960 年代已經發現<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>1965：</span><span>Tyrrell 與 Bynoe 以人類氣管的器官培養繁殖出 B814</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>1966：</span><span>Hamre 與 Procknow 發表 229E</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>1967：</span><span>Almeida 與 Tyrrell 以電子顯微鏡看到兩者的形態與雞的 infectious bronchitis virus 相同</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text"><span class="kv"><span>1968：</span><span>依顆粒外圈的冠狀突起命名為 coronavirus</span></span></div></div></div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">COVID-19 的幾項紀錄</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">病毒分離、定序與序列公開在疫情初期的數週內完成</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">受體 ACE2 與 spike 的原子層級結構在數月內解出</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">第一個基因序列公開到疫苗緊急使用授權不到一年，且採用先前未曾大規模用於人體的 mRNA 平台</div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">數百萬條基因體序列使演化與傳播可以近乎即時追蹤</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">根除</span><div class="outline-list">
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">天花：唯一根除的人類病毒疾病<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">只感染人，沒有動物宿主</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">疫苗可提供長期免疫</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">每個感染者都出現可辨認的疹子，沒有無症狀傳播</div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">出疹後才排出病毒 → 可用 ring vaccination：找到病例後為其接觸者接種</div></div>
+<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">最後一例自然感染為 1977 年 10 月索馬利亞的 Ali Maow Maalin</div></div>
+<div class="outline-item"><span class="outline-marker">f.</span><div class="outline-text">1979 年 12 月 9 日完成認證，1980 年 5 月 8 日由世界衛生大會正式宣告</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">Rinderpest<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">第二個根除的病毒疾病，宿主為偶蹄類，2011 年宣告</div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">小兒麻痺：尚未完成
+<div class="study"><table role="table" class="pick stk lab"><colgroup><col style="width:16%"><col style="width:84%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">項目</th><th role="columnheader" scope="col">情況</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">野生株</td><td role="cell" data-l="情況">第 2 型於 2015 年、第 3 型於 2019 年認證根除，第 1 型到 2026 年仍在阿富汗與巴基斯坦流行</td></tr>
+<tr role="row"><td role="cell">口服疫苗（OPV）</td><td role="cell" data-l="情況">減毒株可回復毒力：接種者可能因此麻痺，病毒也可能在人群中傳開</td></tr>
+<tr role="row"><td role="cell">2016 年的切換</td><td role="cell" data-l="情況">自 OPV 移除第 2 型，但疫苗衍生的第 2 型病毒仍持續流行</td></tr>
+<tr role="row"><td role="cell">nOPV2</td><td role="cell" data-l="情況">修改基因體以降低突變與重組的機率，衍生出新病毒株的風險估計約為舊疫苗的四分之一<div class="pick-sub">仍有接種後的麻痺病例與新的衍生病毒</div></td></tr>
+<tr role="row"><td role="cell">不活化疫苗（IPV）</td><td role="cell" data-l="情況">不會致病，可防止麻痺，但不能阻斷腸道內的複製與傳播 → 需長期維持高接種率</td></tr>
+<tr role="row"><td role="cell">與天花的差別</td><td role="cell" data-l="情況">約 70% 的感染完全沒有症狀，出現麻痺的不到 1%，且無症狀者也排出病毒 → 追蹤麻痺病例不等於追蹤病毒流通</td></tr></tbody></table></div></div></div></div></div></div></div>
+
+<h2>References</h2>
+<div class="ref-group"><div class="ref-head">教科書</div><ul>
+<li>Enquist LW, Racaniello VR. Virology: From Contagium Fluidum to Virome. In: Howley PM, Knipe DM, eds. Fields Virology. Wolters Kluwer.</li>
+<li>Flint J, Racaniello VR, Rall GF, Hatziioannou T, Skalka AM. Principles of Virology. ASM Press.</li></ul></div>
+<div class="ref-group"><div class="ref-head">原始論文</div><ul>
+<li>Rivers TM. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC545348">Viruses and Koch’s Postulates</a>. J Bacteriol. 1937.</li>
+<li>Fredricks DN, Relman DA. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC172879">Sequence-based identification of microbial pathogens: a reconsideration of Koch’s postulates</a>. Clin Microbiol Rev. 1996.</li>
+<li>Mokili JL, Rohwer F, Dutilh BE. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102772">Metagenomics and future perspectives in virus discovery</a>. Curr Opin Virol. 2012.</li>
+<li>Schlesinger M. <a href="https://doi.org/10.1038/138508c0">The Feulgen reaction of the bacteriophage substance</a>. Nature. 1936.</li>
+<li>von Borries B, Ruska E, Ruska H. <a href="https://doi.org/10.1007/BF01775798">Bakterien und Virus in übermikroskopischer Aufnahme</a>. Klin Wochenschr. 1938.</li>
+<li>Kausche GA, Pfankuch E, Ruska H. <a href="https://doi.org/10.1007/BF01493353">Die Sichtbarmachung von pflanzlichem Virus im Übermikroskop</a>. Naturwissenschaften. 1939.</li>
+<li>Ellis EL, Delbrück M. <a href="https://doi.org/10.1085/jgp.22.3.365">The growth of bacteriophage</a>. J Gen Physiol. 1939.</li>
+<li>Hershey AD, Chase M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2147348">Independent functions of viral protein and nucleic acid in growth of bacteriophage</a>. J Gen Physiol. 1952.</li>
+<li>Enders JF, Weller TH, Robbins FC. <a href="https://doi.org/10.1126/science.109.2822.85">Cultivation of the Lansing strain of poliomyelitis virus in cultures of various human embryonic tissues</a>. Science. 1949.</li>
+<li>Gierer A, Schramm G. <a href="https://doi.org/10.1038/177702a0">Infectivity of ribonucleic acid from tobacco mosaic virus</a>. Nature. 1956.</li>
+<li>Almeida JD, Tyrrell DAJ. <a href="https://doi.org/10.1099/0022-1317-1-2-175">The morphology of three previously uncharacterized human respiratory viruses that grow in organ culture</a>. J Gen Virol. 1967.</li>
+<li>Wakita T, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2918402">Production of infectious hepatitis C virus in tissue culture from a cloned viral genome</a>. Nat Med. 2005.</li>
+<li>Ettayebi K, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5305121">Replication of human noroviruses in stem cell-derived human enteroids</a>. Science. 2016.</li></ul></div>
+<div class="ref-group"><div class="ref-head">數量、起源與演化</div><ul>
+<li>Wigington CH, et al. <a href="https://doi.org/10.1038/nmicrobiol.2015.24">Re-examination of the relationship between marine virus and microbial cell abundances</a>. Nat Microbiol. 2016.</li>
+<li>Forni D, et al. <a href="https://doi.org/10.1093/molbev/msz227">You will never walk alone: codispersal of JC polyomavirus with human populations</a>. Mol Biol Evol. 2020.</li>
+<li>Krupovic M, Dolja VV, Koonin EV. <a href="https://doi.org/10.1038/s41579-019-0205-6">Origin of viruses: primordial replicators recruiting capsids from hosts</a>. Nat Rev Microbiol. 2019.</li>
+<li>Krupovic M, Koonin EV. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5373398">Multiple origins of viral capsid proteins from cellular ancestors</a>. Proc Natl Acad Sci U S A. 2017.</li></ul></div>
+<div class="ref-group"><div class="ref-head">新興病毒與根除</div><ul>
+<li>Gérardin P, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2528011">Estimating chikungunya prevalence in La Réunion Island outbreak by serosurveys</a>. BMC Infect Dis. 2008.</li>
+<li>WHO. <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2004_05_18a-en">China’s latest SARS outbreak has been contained</a>. 2004.</li>
+<li>CDC. <a href="https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-18-poliomyelitis.html">Pink Book, Chapter 18: Poliomyelitis</a>.</li>
+<li>Peak CM, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11680014">Monitoring the risk of type-2 circulating vaccine-derived poliovirus emergence during roll-out of type-2 novel oral polio vaccine</a>. Vaccines. 2024.</li>
+<li>WHO. <a href="https://www.who.int/news/item/13-12-2019-who-commemorates-the-40th-anniversary-of-smallpox-eradication">40th anniversary of smallpox eradication</a>. 2019.</li>
+<li>WHO. <a href="https://www.who.int/news-room/feature-stories/detail/two-out-of-three-wild-poliovirus-strains-eradicated">Two out of three wild poliovirus strains eradicated</a>. 2019.</li>
+<li>CDC. <a href="https://www.cdc.gov/bird-flu/avian-timeline/">Highlights in the history of avian influenza</a>.</li></ul></div>
+                                `
+                            },
+                            {
+                                num: "2", id: "classification", title: "病毒分類與命名",
                                 content: `
 <p class="text-xs text-[#555555] border-b border-[#D8D6D0] pb-4 mb-0">最後更新：2027.01.02｜分類依 ICTV MSL41</p>
 
