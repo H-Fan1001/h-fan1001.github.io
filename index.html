@@ -1093,7 +1093,6 @@
         /* ── 病毒學：對數橫條、學名斜體、手機直排表格、冒號對齊、參考資料 ── */
         .bars-div{margin:10px 0 2px;padding-top:9px;border-top:1px solid var(--rule-line);font-size:14px;color:var(--ink-secondary)}
         .bar-row.thin .bar-name .pick-sub{font-size:13px}
-        .sec-lead{margin:0 0 14px;line-height:1.8}
         .kv{display:block}
         @media (min-width:600px){
           .kv{display:grid;grid-template-columns:auto minmax(12em,1fr);align-items:baseline}
@@ -4331,38 +4330,16 @@
         <div class="outline-item">
           <span class="outline-marker">3.</span>
           <div class="outline-text">兩型比較
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap"></th>
-                    <th>肺內型<br>（Intralobar）</th>
-                    <th>肺外型<br>（Extralobar）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">頻率</td>
-                    <td>較常見</td>
-                    <td>較少見</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">位置</td>
-                    <td>肺葉內</td>
-                    <td>肺外；thorax 或 mediastinum 的任何部位，約 10% 在橫膈下</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">易發現於</td>
-                    <td>較大的孩童</td>
-                    <td>嬰兒</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">表現</td>
-                    <td>反覆局部感染或支氣管擴張症</td>
-                    <td>像獨立腫塊；可伴隨其他先天異常</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="study">
+            <table class="vs" role="table">
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">肺內型<br>（Intralobar）</th><th role="columnheader">肺外型<br>（Extralobar）</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">頻率</th><td role="cell">較常見</td><td role="cell">較少見</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">位置</th><td role="cell">肺葉內</td><td role="cell">肺外；thorax 或 mediastinum 的任何部位，約 10% 在橫膈下</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">易發現於</th><td role="cell">較大的孩童</td><td role="cell">嬰兒</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">表現</th><td role="cell">反覆局部感染或支氣管擴張症</td><td role="cell">像獨立腫塊；可伴隨其他先天異常</td></tr>
+            </tbody>
+            </table>
             </div>
           </div>
         </div>
@@ -6646,9 +6623,9 @@
           <div class="outline-text"><span class="outline-heading">雙態性真菌</span>
             <div class="study">
             <div class="bars">
-            <div class="bar-row"><div class="bar-name">Histoplasma<span class="pick-sub">位於巨噬細胞內</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:3.33%;width:5.00%"></span></div><div>2–5 µm</div></div>
-            <div class="bar-row"><div class="bar-name">Blastomyces<span class="pick-sub">Broad-based budding、厚壁</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:8.33%;width:16.67%"></span></div><div>5–15 µm</div></div>
-            <div class="bar-row"><div class="bar-name">Coccidioides<span class="pick-sub">Spherules 內含 endospores</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:33.33%;width:66.67%"></span></div><div>20–60 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Histoplasma<span class="pick-sub">位於巨噬細胞內</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:3.33%;width:5.00%"></span></div><div>2–5 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Blastomyces<span class="pick-sub">Broad-based budding、厚壁</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:8.33%;width:16.67%"></span></div><div>5–15 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Coccidioides<span class="pick-sub">Spherules 內含 endospores</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:33.33%;width:66.67%"></span></div><div>20–60 µm</div></div>
             <div class="bar-axis" aria-hidden="true"><span>0</span><span>30</span><span>60 µm</span></div>
             </div>
             </div><p class="study-note">共同點：thermally dimorphic、似 TB 的 granulomas、可感染免疫正常者</p>
@@ -9619,15 +9596,13 @@ ${EMPTY_NOTE}
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">兩套分類系統</span><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 分類<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">蛋白質只能由 mRNA 轉譯出來，而 ribosomes 是宿主的</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒要表現蛋白，就得先把自己的基因體變成 mRNA</div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">基因體是 DNA 還是 RNA、單股還是雙股，決定這段路要走幾步<div class="then">→ 依走法的不同分成七類</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">蛋白質只能由 mRNA 轉譯，ribosomes 來自宿主</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒表現蛋白前，須先由基因體產生 mRNA</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">基因體為 DNA 或 RNA、單股或雙股，決定產生 mRNA 的步驟<div class="then">→ 依路徑分成七類</div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">ICTV 分類<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">International Committee on Taxonomy of Viruses 的官方分類</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">依演化關係把病毒排進階層，並給一個正式學名<div class="then">→ 回答這個病毒屬於哪一目、哪一科、哪一屬</div></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">兩套並用<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">先用 Baltimore 掌握它怎麼複製</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">再用 ICTV 定位它是誰</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">依演化關係分階層，並給予正式學名</div></div></div></div></div>
+</div>
 <div class="study"><table role="table" class="vs" style="--n:2"><thead role="rowgroup">
 <tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Baltimore</th><th role="columnheader" scope="col">ICTV</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">依據</th><td role="cell">基因體型態與產生 mRNA 的路徑</td><td role="cell">序列、結構、複製方式與演化關係</td></tr>
@@ -9669,15 +9644,15 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">病毒沒有完整的轉譯系統 → 都要產生宿主 ribosomes 可讀的 mRNA</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">細胞沒有能複製病毒 RNA 基因體的酵素 → RNA viruses 必須自備 RNA-dependent RNA polymerase（RdRp）或 reverse transcriptase，HDV 例外</div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">極性（polarity）<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">Ribosomes 只讀得懂 mRNA 上的序列，所以整套命名都以 mRNA 為準</div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">命名以 mRNA 為準</div></div>
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">與 mRNA 序列相同的那一股定為 (+)，它的互補股定為 (−)</div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">(+) 股本身就等於一條 mRNA → 送進細胞就能直接轉譯</div></div>
-<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">(−) 股要先以它為模板抄出 (+) 股才能轉譯，而細胞沒有能以病毒 RNA 為模板製造 mRNA 的酵素 → 顆粒內必須自備 RdRp</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">(+) 股可作為 mRNA → 進入細胞後直接轉譯</div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">(−) 股須先作為模板合成 (+) 股才能轉譯，細胞沒有這種酵素 → 顆粒內必須自備 RdRp</div></div>
 <div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">舉例
 <div class="study"><table role="table" class="pick stk"><colgroup><col style="width:14%"><col style="width:28%"><col style="width:58%"></colgroup><thead role="rowgroup">
-<tr role="row"><th role="columnheader" scope="col">股</th><th role="columnheader" scope="col">序列</th><th role="columnheader" scope="col">ribosomes 讀到的</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell">(+)</td><td role="cell">5′-AUG GCU-3′</td><td role="cell">這一股就是 mRNA，轉譯出 Met-Ala</td></tr>
-<tr role="row"><td role="cell">(−)</td><td role="cell">5′-AGC CAU-3′</td><td role="cell">上面那股的互補股，轉譯不出 Met-Ala，要先抄成 (+) 股</td></tr></tbody></table></div></div></div>
+<tr role="row"><th role="columnheader" scope="col">股</th><th role="columnheader" scope="col">序列</th><th role="columnheader" scope="col">轉譯結果</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">(+)</td><td role="cell">5′-AUG GCU-3′</td><td role="cell">可作為 mRNA，轉譯出 Met-Ala</td></tr>
+<tr role="row"><td role="cell">(−)</td><td role="cell">5′-AGC CAU-3′</td><td role="cell">(+) 股的互補股，須先合成 (+) 股才能轉譯出 Met-Ala</td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">f.</span><div class="outline-text"><span class="kv"><span>Ambisense：</span><span>同一條 RNA 上一段是 (+)，另一段是 (−)</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">g.</span><div class="outline-text"><span class="kv"><span>DNA 比照 mRNA 命名：</span><span>序列與 mRNA 相當的那一股為 (+)</span></span></div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">七類基因體</span>
@@ -9696,14 +9671,14 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">複製位置與顆粒內的 polymerase<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">顆粒（virion）<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>病毒在細胞外的實體形式：</span><span>多數只含一份基因體（Retroviridae 含兩份），具有蛋白質外殼，有些可能再外加一層 envelope</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>病毒顆粒：</span><span>想要強調是那個可以離心、在電子顯微鏡下一顆一顆數的東西</span></span></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>顆粒內的 polymerase：</span><span>包進去的酵素，下一輪感染時隨著顆粒進入細胞</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>病毒顆粒：</span><span>強調可離心、可在電子顯微鏡下計數的實體</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>顆粒內的 polymerase：</span><span>組裝時包入的酵素，下一次感染時隨顆粒進入細胞</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">必須自帶的情況<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>(−) ssRNA 與 dsRNA：</span><span>進到細胞的第一件事是以 RNA 為模板做出 mRNA，宿主沒有這種酵素</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Retroviridae：</span><span>進到細胞後先把 RNA 基因體反轉錄成 DNA，宿主沒有可用的酵素</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Poxviridae：</span><span>在細胞質轉錄，碰不到細胞核裡的 RNA polymerase II</span></span></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Hepadnaviridae 的 reverse transcriptase 也在顆粒內，但原因不同：反轉錄在組裝時就於 capsid 內進行，酵素因此留在裡面。進到細胞後的第一步是把缺口補齊，不是反轉錄</div></div>
-<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">(+) ssRNA 病毒不必自帶，基因體本身就是 mRNA，可以先轉譯出 RdRp 再開始複製</div></div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>(−) ssRNA 與 dsRNA：</span><span>進入細胞後須先以 RNA 為模板合成 mRNA，宿主沒有這種酵素</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Retroviridae：</span><span>進入細胞後須先將 RNA 基因體反轉錄成 DNA，宿主沒有可用的酵素</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Poxviridae：</span><span>在細胞質轉錄，無法使用細胞核內的 RNA polymerase II</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Hepadnaviridae 的 reverse transcriptase 也在顆粒內，原因是反轉錄在組裝時於 capsid 內進行，酵素留在其中；進入細胞後先補齊缺口，不是反轉錄</div></div>
+<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">(+) ssRNA viruses 不必自帶：基因體即 mRNA，先轉譯出 RdRp 再複製</div></div></div>
 <div class="study"><table role="table" class="pick stk"><colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">基因體複製的位置</th><th role="columnheader" scope="col">病毒顆粒內的 polymerase</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">細胞核</td></tr>
@@ -9732,19 +9707,19 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">Adenoviridae 仍以 E1A 結合 Rb，推動細胞進入 S phase</div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">病毒 DNA polymerase 可作為藥物標的，如 acyclovir</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Poxviridae 自備轉錄酵素的原因<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">它在細胞質複製，碰不到細胞核裡的宿主 RNA polymerase II</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒自己的啟動子也不被宿主的 RNA polymerase 辨認<div class="then">→ 顆粒核心內預先裝好自己的 DNA-dependent RNA polymerase 與加帽、加 poly(A) 的酵素，脫殼後立刻就能做出能用的 mRNA</div></div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>可以驗證的結果：</span><span>純化的 poxvirus DNA 單獨送進細胞不會產生病毒，因為沒有酵素讀得動它，多數 DNA 病毒的基因體單獨送入則可以</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">在細胞質複製，無法使用細胞核內的宿主 RNA polymerase II</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒啟動子不被宿主的 RNA polymerase 辨認<div class="then">→ 顆粒核心內備有 DNA-dependent RNA polymerase 與加帽、加 poly(A) 的酵素，脫殼後即可合成 mRNA</div></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">純化的 poxvirus DNA 單獨送入細胞不會產生病毒，多數 DNA viruses 的基因體則可以</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">基因依時序表現<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">基因不是一次全部打開，而是以 DNA 複製為界，分成前後兩批</div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">以 DNA 複製為界，分前後兩批表現</div></div>
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Early genes：</span><span>複製所需的酵素、調控蛋白，以及對抗宿主防禦的蛋白</span></span><div class="then">→ DNA 複製</div></div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Late genes：</span><span>以結構蛋白為主，複製後模板增加，產量隨之提高</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">Late 的表現多半要等 DNA 複製真的發生 → 用藥阻斷複製，late 蛋白也隨之大幅減少</div></div>
-<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">Orthoherpesviridae 再分得更細：immediate-early（α）、early（β）、late（γ）</div></div></div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">Late genes 多在 DNA 複製後才表現 → 藥物阻斷複製時，late 蛋白大幅減少</div></div>
+<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">Orthoherpesviridae 分三期：immediate-early（α）、early（β）、late（γ）</div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">E.</span><div class="outline-text">第 II 類｜ssDNA<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">RNA polymerase 只能以 dsDNA 為模板 → 必須先補成雙股</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">補股完全依賴宿主 DNA polymerase → Parvoviridae 需要正在分裂的細胞</div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Parvovirus B19 感染 erythroid progenitors，是這項限制的例子</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">例：Parvovirus B19 感染 erythroid progenitors</div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Adeno-associated virus 另需 adenovirus 或 herpesvirus 協助才能有效複製</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">F.</span><div class="outline-text">第 III 類｜dsRNA<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">(+) 股包在雙股內，ribosomes 無法讀取</div></div>
@@ -9782,10 +9757,10 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">兩類共用 reverse transcriptase，在 ICTV 同屬 phylum Artverviricota</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">Nucleos(t)ide analogs 可抑制兩者的 reverse transcriptase，但無法清除 provirus 或 cccDNA</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">J.</span><div class="outline-text">Baltimore 與 ICTV 的對應<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 依做出 mRNA 的路徑分類，ICTV 依演化上的親疏分類，兩者的界線並不重合</div></div>
-<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">第 I 類的 dsDNA 分散在 Duplodnaviria、Varidnaviria、Floreoviria 三個 realm，彼此沒有親緣，可見這種基因體型態不是單一起源</div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">反過來，Riboviria 一個 realm 就涵蓋第 III 到第 VII 類</div></div>
-<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">所以基因體型態相同不代表有親緣，有親緣也不一定基因體型態相同</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 依做出 mRNA 的路徑分類，ICTV 依演化上的親疏分類，界線不重合</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">第 I 類的 dsDNA 分散在 Duplodnaviria、Varidnaviria、Floreoviria 三個 realm，彼此沒有親緣</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Riboviria 涵蓋第 III 到第 VII 類</div></div>
+</div></div></div></div>
 
 <h2>III. Viral Genomes</h2>
 <div class="outline-list-root">
@@ -9929,15 +9904,15 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">本站為了閱讀方便，只有 species 使用斜體</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">2021 取消 type species<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>舊制：</span><span>每成立一個 genus，就要同時指定其中一個 species 作為該 genus 名稱的錨點，稱為 type species</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>錨點的作用在拆分時最明顯：</span><span>genus 被拆開時，留著 type species 的那一半沿用原名，另一半另取新名</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>拆分 genus 時：</span><span>含 type species 的一半沿用原名，另一半另取新名</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">取消的理由<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text">這項規則來自以表型分類的年代，2011 年其他階層的 nomenclatural type 已經取消</div></div>
-<div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text">Type 的概念建立在實體標本上，但 virus species 從來不要求保存分離株，只要一段代表序列</div></div>
+<div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text">Type 的概念建立在實體標本上，virus species 只需代表序列，不要求保存分離株</div></div>
 <div class="outline-item"><span class="outline-marker">(3)</span><div class="outline-text">被指定的那個 species 不一定具代表性，與現行以單系群與多項標準界定 species 的作法不合</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text"><span class="kv"><span>現制：</span><span>genus 由屬內各成員序列之間的關係界定</span></span></div></div></div></div></div></div></div></div></div>
 
 <h2>V. Classification Below Species</h2>
-<div class="outline-list-root"><div class="sec-lead">ICTV 的分類只到 species，以下的 serotype、genotype、strain、variant 由各病毒的專家組織負責。本章整理這些分型的依據與現行名稱。</div>
+<div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">常見病毒的分型系統</span>
 <div class="study"><table role="table" class="pick stk"><colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">分型依據</th><th role="columnheader" scope="col">現行分型</th></tr></thead><tbody role="rowgroup">
@@ -9961,9 +9936,9 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">常用名詞<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>Isolate：</span><span>由單一來源取得的病毒或其序列</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>Variant：</span><span>序列與參考病毒不同，性質不一定改變</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Strain：除了序列不同，性質也確實不同，而且能穩定遺傳，如毒力或宿主範圍<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Strain：序列與性質（如毒力、宿主範圍）皆不同，且能穩定遺傳<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">Variant 與 strain 的關係<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text"><span class="kv"><span>Strain 是 variant 的一部分：</span><span>每個 strain 都是 variant，只有性質改變的 variant 才稱為 strain</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text">性質改變的 variant 才稱為 strain</div></div>
 <div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text"><span class="kv"><span>例：</span><span>麻疹疫苗使用的減毒病毒，序列與野生病毒不同，毒力也較低，稱為 vaccine strain</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">(3)</span><div class="outline-text">實際用語不一定照此區分，SARS-CoV-2 的 Alpha、Delta 性質已經改變，習慣上仍稱 variant</div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text"><span class="kv"><span>Serotype：</span><span>以抗體中和反應區分，genotype：以序列區分，兩者不一定一致</span></span></div></div>
@@ -10077,7 +10052,7 @@ ${EMPTY_NOTE}
 <tr role="row"><th role="columnheader" scope="col">類別</th><th role="columnheader" scope="col">組成</th><th role="columnheader" scope="col">特徵與例子</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell">Viroids</td><td role="cell">環狀 ssRNA，246–401 個核苷酸</td><td role="cell">不編碼蛋白，可自行複製，感染植物</td></tr>
 <tr role="row"><td role="cell">Satellite nucleic acids</td><td role="cell">DNA 或 RNA</td><td role="cell">須依賴 helper virus 複製與傳播</td></tr>
-<tr role="row"><td role="cell">Viriforms</td><td role="cell">源自病毒的基因構造</td><td role="cell">已被宿主納為己用，如寄生蜂的 polydnaviriforms</td></tr>
+<tr role="row"><td role="cell">Viriforms</td><td role="cell">源自病毒的基因構造</td><td role="cell">已為宿主所用，如寄生蜂的 polydnaviriforms</td></tr>
 <tr role="row"><td role="cell">Prions</td><td role="cell">摺疊異常的蛋白質</td><td role="cell">不含核酸，引起 Creutzfeldt-Jakob disease</td></tr></tbody></table></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Viroids、satellite nucleic acids、viriforms 由 ICTV 分類，各有專用字尾：<span class="nb">-viroidae、</span><wbr><span class="nb">-satellitidae、</span><wbr><span class="nb">-viriformidae</span></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">HDV 的位置<div class="outline-list">
