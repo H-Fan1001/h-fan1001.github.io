@@ -1036,6 +1036,14 @@
                 margin-left: calc(-1 * var(--marker-offset));
             }
         }
+        /* 表格重點：一般內容用灰色，關鍵詞與藥名維持內文的顏色與字重（500 只用於標題）；每張對比表最多標兩列 */
+        .article-body .focus td {
+            color: var(--ink-secondary);
+        }
+        .article-body .focus .key,
+        .article-body .focus .name {
+            color: #1A1A1A;
+        }
     </style>
     <!-- Tailwind 樣式：由 .github/workflows/tailwind.yml 依 index.html 自動產生，請勿手動修改 tailwind.css -->
     <link href="tailwind.css" rel="stylesheet">
@@ -8157,13 +8165,13 @@ ${EMPTY_NOTE}
     <span class="outline-marker">B.</span>
     <div class="outline-text">雙相反應與用藥
       <div class="study">
-        <table class="vs" role="table">
+        <table class="vs focus" role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Early response</th><th role="columnheader">Late response</th></tr></thead>
           <tbody role="rowgroup">
             <tr role="row"><th role="rowheader" scope="row">時間</th><td role="cell">立即</td><td role="cell">3–6 小時後，較持久</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">主要細胞</th><td role="cell">Mast cells</td><td role="cell">Eosinophils、neutrophils</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">主要細胞</th><td role="cell"><span class="key">Mast cells</span></td><td role="cell"><span class="key">Eosinophils、neutrophils</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row">結果</th><td role="cell">平滑肌收縮</td><td role="cell">水腫、黏液↑、bronchial reactivity↑</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">使用</th><td role="cell">支氣管擴張劑</td><td role="cell">Corticosteroids</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">使用</th><td role="cell"><span class="key">支氣管擴張劑</span></td><td role="cell"><span class="key">Corticosteroids</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -8880,12 +8888,12 @@ ${EMPTY_NOTE}
     <span class="outline-marker outline-heading">B.</span>
     <div class="outline-text"><span class="outline-heading">藥物比較</span>
       <div class="study">
-        <table class="vs" role="table">
+        <table class="vs focus" role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Zileuton</th><th role="columnheader">Montelukast / zafirlukast</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">作用點</th><td role="cell">抑制 5-lipoxygenase → leukotrienes 合成↓</td><td role="cell">阻斷 CysLT₁ receptor</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">作用點</th><td role="cell">抑制 <span class="key">5-lipoxygenase</span> → leukotrienes 合成↓</td><td role="cell">阻斷 <span class="key">CysLT₁ receptor</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row">服用次數</th><td role="cell">每日兩次</td><td role="cell">Montelukast 每日一次、zafirlukast 每日兩次</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">注意事項</th><td role="cell">定期監測肝功能</td><td role="cell">Montelukast：neuropsychiatric events（boxed warning）</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">注意事項</th><td role="cell">定期監測<span class="key">肝功能</span></td><td role="cell">Montelukast：<span class="key">neuropsychiatric events</span>（boxed warning）</td></tr>
           </tbody>
         </table>
       </div>
@@ -8982,25 +8990,25 @@ ${EMPTY_NOTE}
     <span class="outline-marker outline-heading">B.</span>
     <div class="outline-text"><span class="outline-heading">藥物比較</span>
       <div class="study">
-        <table class="pick">
+        <table class="pick focus">
           <thead><tr><th scope="col">藥物</th><th scope="col">標靶</th><th scope="col">給藥</th></tr></thead>
           <tbody>
             <tr><th class="pick-clue" colspan="3" scope="rowgroup">Perennial 過敏原致敏</th></tr>
-            <tr><td>Omalizumab</td><td>IgE</td><td>每 2–4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+            <tr><td class="name">Omalizumab</td><td><span class="key">IgE</span></td><td>每 2–4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
           </tbody>
           <tbody>
             <tr><th class="pick-clue" colspan="3" scope="rowgroup">Eosinophils↑</th></tr>
-            <tr><td>Mepolizumab</td><td>IL-5</td><td>每 4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
-            <tr><td>Reslizumab</td><td>IL-5</td><td>每 4 週（IV）<div class="pick-sub">≥ 18 歲</div></td></tr>
-            <tr><td>Benralizumab</td><td>IL-5 receptor</td><td>每 4–8 週<div class="pick-sub">≥ 12 歲</div></td></tr>
+            <tr><td class="name">Mepolizumab</td><td><span class="key">IL-5</span></td><td>每 4 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+            <tr><td class="name">Reslizumab</td><td><span class="key">IL-5</span></td><td>每 4 週（IV）<div class="pick-sub">≥ 18 歲</div></td></tr>
+            <tr><td class="name">Benralizumab</td><td><span class="key">IL-5 receptor</span></td><td>每 4–8 週<div class="pick-sub">≥ 12 歲</div></td></tr>
           </tbody>
           <tbody>
             <tr><th class="pick-clue" colspan="3" scope="rowgroup">Eosinophils↑，或依賴口服 corticosteroid</th></tr>
-            <tr><td>Dupilumab</td><td>IL-4Rα（IL-4 + IL-13）</td><td>每 2 週<div class="pick-sub">≥ 6 歲</div></td></tr>
+            <tr><td class="name">Dupilumab</td><td><span class="key">IL-4Rα</span>（IL-4 + IL-13）</td><td>每 2 週<div class="pick-sub">≥ 6 歲</div></td></tr>
           </tbody>
           <tbody>
             <tr><th class="pick-clue" colspan="3" scope="rowgroup">不需 biomarker</th></tr>
-            <tr><td>Tezepelumab</td><td>TSLP</td><td>每 4 週<div class="pick-sub">≥ 12 歲</div></td></tr>
+            <tr><td class="name">Tezepelumab</td><td><span class="key">TSLP</span></td><td>每 4 週<div class="pick-sub">≥ 12 歲</div></td></tr>
           </tbody>
         </table>
       </div>
@@ -9158,12 +9166,12 @@ ${EMPTY_NOTE}
     <span class="outline-marker">A.</span>
     <div class="outline-text">T2-high 與 T2-low asthma<span class="outline-sub">｜約各佔一半</span>
       <div class="study">
-        <table class="vs" role="table">
+        <table class="vs focus" role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">T2-high</th><th role="columnheader">T2-low</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">特徵</th><td role="cell">痰液與血液 eosinophils↑、IgE↑、skin test 陽性</td><td role="cell">不明顯</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">特徵</th><td role="cell">痰液與血液 <span class="key">eosinophils↑、IgE↑</span>、skin test 陽性</td><td role="cell"><span class="key">不明顯</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row">IL-13 誘導基因</th><td role="cell">表現↑</td><td role="cell">未增加</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">ICS 8 週後 FEV₁</th><td role="cell">改善</td><td role="cell">未改善</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">ICS 8 週後 FEV₁</th><td role="cell"><span class="key">改善</span></td><td role="cell"><span class="key">未改善</span></td></tr>
             <tr role="row"><th role="rowheader" scope="row">ICS 與 tiotropium 比較</th><td role="cell">ICS 較佳</td><td role="cell">無差異</td></tr>
           </tbody>
         </table>
@@ -9202,11 +9210,11 @@ ${EMPTY_NOTE}
     <span class="outline-marker">A.</span>
     <div class="outline-text">評估<span class="outline-sub">｜兩個時間面向</span>
       <div class="study">
-        <table class="vs" role="table">
+        <table class="vs focus" role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Impairment</th><th role="columnheader">Risk</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">內容</th><td role="cell">目前症狀與活動受限</td><td role="cell">未來 exacerbation 與肺功能喪失</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">評估</th><td role="cell">症狀、夜間醒來、急救用藥頻率、活動能力、spirometry</td><td role="cell">過去的 exacerbation（最佳預測因子）、FEV₁ 低或不穩定、eosinophils↑、exhaled nitric oxide↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">內容</th><td role="cell"><span class="key">目前</span>症狀與活動受限</td><td role="cell"><span class="key">未來</span> exacerbation 與肺功能喪失</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">評估</th><td role="cell">症狀、夜間醒來、急救用藥頻率、活動能力、spirometry</td><td role="cell"><span class="key">過去的 exacerbation（最佳預測因子）</span>、FEV₁ 低或不穩定、eosinophils↑、exhaled nitric oxide↑</td></tr>
             <tr role="row"><th role="rowheader" scope="row">治療</th><td role="cell">輕症需要時使用支氣管擴張劑，較重者加長期 controller</td><td role="cell">依危險因子加強治療</td></tr>
           </tbody>
         </table>
@@ -9353,13 +9361,13 @@ ${EMPTY_NOTE}
     <span class="outline-marker">A.</span>
     <div class="outline-text">與氣喘的差異<span class="outline-sub">｜影響用藥選擇</span>
       <div class="study">
-        <table class="vs" role="table">
+        <table class="vs focus" role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">Asthma</th><th role="columnheader">COPD</th></tr></thead>
           <tbody role="rowgroup">
             <tr role="row"><th role="rowheader" scope="row">主要發炎細胞</th><td role="cell">Eosinophils</td><td role="cell">Neutrophils</td></tr>
             <tr role="row"><th role="rowheader" scope="row">氣流阻塞</th><td role="cell">可逆</td><td role="cell">無法完全恢復</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">ICS 反應</th><td role="cell">佳</td><td role="cell">差，且細菌性肺炎風險↑</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">維持治療</th><td role="cell">ICS 為主</td><td role="cell">LABA、LAMA 為主</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">ICS 反應</th><td role="cell"><span class="key">佳</span></td><td role="cell"><span class="key">差</span>，且細菌性肺炎風險↑</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">維持治療</th><td role="cell"><span class="key">ICS</span> 為主</td><td role="cell"><span class="key">LABA、LAMA</span> 為主</td></tr>
           </tbody>
         </table>
       </div>
