@@ -20,21 +20,28 @@
             font-weight: 700;
             font-display: block;
             src: url('fonts/noto-serif-tc.woff2') format('woff2');
-            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5011, U+6211, U+6559, U+6587, U+65BC, U+66F8, U+6D3B, U+737B, U+751F, U+79D1, U+7B46, U+8A18, U+8B80, U+95B1, U+95DC, U+96A8, U+9801, U+9996;
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5011, U+5206, U+540D, U+547D, U+5B78, U+6211, U+6559, U+6587, U+65BC, U+66F8, U+6BD2, U+6D3B, U+737B, U+751F, U+75C5, U+79D1, U+7B46, U+8207, U+8A18, U+8B80, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
         }
         @font-face {
             font-family: 'Noto Serif TC';
             font-weight: 400;
             font-display: block;
             src: url('fonts/noto-serif-tc.woff2') format('woff2');
-            unicode-range: U+20-7E, U+A0-FF, U+2013;
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+5B78, U+6BD2, U+75C5;
+        }
+        @font-face {
+            font-family: 'Noto Serif TC';
+            font-weight: 600;
+            font-display: block;
+            src: url('fonts/noto-serif-tc.woff2') format('woff2');
+            unicode-range: U+5B78, U+6BD2, U+75C5;
         }
         @font-face {
             font-family: 'Noto Sans TC';
             font-weight: 400;
             font-display: block;
             src: url('fonts/noto-sans-tc.woff2') format('woff2');
-            unicode-range: U+20-7E, U+A0-FF, U+2013, U+2190-2192, U+5011, U+5167, U+52D5, U+53EF, U+53F3, U+555F, U+55AE, U+56DE, U+5B8C, U+5BB9, U+5C0F, U+5C1A, U+5DE6, U+6211, U+6536, U+6559, U+6574, U+6587, U+65BC, U+66F8, U+683C, U+6B21, U+6D3B, U+6ED1, U+7121, U+737B, U+751F, U+76EE, U+770B, U+79D1, U+7B46, U+7BC0, U+7D00, U+8868, U+8A18, U+8B80, U+8D77, U+8FD4, U+9078, U+9304, U+9589, U+958B, U+95B1, U+95DC, U+96A8, U+9801, U+9996;
+            unicode-range: U+20-7E, U+A0-FF, U+2013, U+2190-2192, U+5011, U+5167, U+5206, U+52D5, U+53EF, U+53F3, U+540D, U+547D, U+555F, U+55AE, U+56DE, U+5B8C, U+5BB9, U+5C0F, U+5C1A, U+5DE6, U+6211, U+6536, U+6559, U+6574, U+6587, U+65BC, U+66F8, U+683C, U+6B21, U+6BD2, U+6D3B, U+6ED1, U+7121, U+737B, U+751F, U+75C5, U+76EE, U+770B, U+79D1, U+7B46, U+7BC0, U+7D00, U+8207, U+8868, U+8A18, U+8B80, U+8D77, U+8FD4, U+9078, U+9304, U+9589, U+958B, U+95B1, U+95DC, U+96A8, U+9801, U+985E, U+9996;
         }
 
         /* Editorial Design 視覺系統變數 */
@@ -446,6 +453,10 @@
             font-weight: 500;
             color: var(--ink-primary);
         }
+        /* 只接表格、沒有子項目的根層級標題：標號與標題同字重 */
+        .outline-list-root > .outline-item:has(> .outline-text > .outline-heading) > .outline-marker {
+            font-weight: 500;
+        }
         .outline-item {
             display: flex;
             align-items: flex-start;
@@ -574,9 +585,6 @@
             font-size: 12px;
             letter-spacing: 0.06em;
             color: var(--ink-secondary);
-        }
-        .table-hint[hidden] {
-            display: none;
         }
         .article-body .table-hint:not([hidden]) + .table-wrap {
             margin-top: 0;
@@ -746,8 +754,8 @@
             letter-spacing: 0;
             border-bottom: 1px solid var(--guide-line);
         }
-        .article-body .vs thead th {
-            font-weight: 500;
+        .article-body .vs thead th,
+        .article-body .vs tbody tr:last-child th {
             border-bottom-color: var(--rule-line);
         }
         .article-body .vs thead td {
@@ -921,7 +929,6 @@
                 padding-top: 10px;
             }
             .article-body .vs tbody th {
-                color: var(--ink-secondary);
                 grid-column: 1 / -1;
                 padding: 9px 0 2px;
                 font-size: 13px;
@@ -959,9 +966,6 @@
         }
         .article-body .map .off {
             color: var(--ink-secondary);
-        }
-        .article-body .map tbody th {
-            color: #1A1A1A;
         }
         /* 沒有底色的部位表（.plain）：不留色塊間隙，格內與內文同色 */
         .article-body .map.plain td.off {
@@ -1020,7 +1024,6 @@
             }
             .article-body .vs.multi thead th {
                 font-size: 13px;
-                letter-spacing: 0;
                 overflow-wrap: anywhere;
             }
             .article-body .vs.map tr {
@@ -1055,13 +1058,10 @@
         }
         /* 左欄是病名、部位等主體，不是比較項目時，與內文同色 */
         .article-body .vs tbody th.name,
-        .article-body .vs.map tbody th {
+        .article-body .vs:is(.map, .rows) tbody th {
             color: #1A1A1A;
         }
         /* 多欄、以列為單位的比較表：手機不左右滑動，每列改為「欄名＋內容」直排，欄名寫在 data-label */
-        .article-body .vs.rows tbody th {
-            color: #1A1A1A;
-        }
         @media (max-width: 767px) {
             .article-body .vs.rows thead {
                 display: none;
@@ -1093,7 +1093,6 @@
         /* ── 病毒學：對數橫條、學名斜體、手機直排表格、冒號對齊、參考資料 ── */
         .bars-div{margin:10px 0 2px;padding-top:9px;border-top:1px solid var(--rule-line);font-size:14px;color:var(--ink-secondary)}
         .bar-row.thin .bar-name .pick-sub{font-size:13px}
-        .sec-lead{margin:0 0 14px;line-height:1.8}
         .kv{display:block}
         @media (min-width:600px){
           .kv{display:grid;grid-template-columns:auto minmax(12em,1fr);align-items:baseline}
@@ -1103,13 +1102,12 @@
         .taxon{font-family:var(--font-serif-italic);font-style:italic;font-size:1.05em}
         .suffix{display:block;color:var(--ink-secondary);font-size:13px;opacity:.85}
         .bar-track.log{background:linear-gradient(var(--rule-line),var(--rule-line)) 33.33% 0/1px 100% no-repeat,linear-gradient(var(--rule-line),var(--rule-line)) 66.67% 0/1px 100% no-repeat,var(--guide-line)}
-        .bar-range.solid{opacity:1}
         .bar-row.thin{padding-top:3px;padding-bottom:3px}
-        .log-axis{position:relative;height:1.6em;margin-bottom:10px}.bars+.study-note{margin-top:0;clear:both}.then{padding-top:4px}
+        .log-axis{position:relative;height:1.6em;margin-bottom:10px}.bars+.study-note{margin-top:0}.then{padding-top:4px}
         .log-axis span{position:absolute;transform:translateX(-50%)}
         .log-axis span:nth-child(1){left:0;transform:none}.log-axis span:nth-child(2){left:33.33%}.log-axis span:nth-child(3){left:66.67%}.log-axis span:nth-child(4){left:100%;transform:translateX(-100%)}
-        .article-body .stk{table-layout:fixed;width:100%}
-        .article-body .stk td,.article-body .stk th{width:auto;overflow-wrap:break-word}
+        .article-body .stk{table-layout:fixed}
+        .article-body .stk td{width:auto}
         .ref-group{padding:6px 0 14px}.ref-head{font-weight:500;padding-bottom:4px}
         .ref-group li{padding:4px 0;font-size:15px;line-height:1.65}
         .article-body .ref-group a{overflow-wrap:anywhere}
@@ -4332,38 +4330,16 @@
         <div class="outline-item">
           <span class="outline-marker">3.</span>
           <div class="outline-text">兩型比較
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="col-nowrap"></th>
-                    <th>肺內型<br>（Intralobar）</th>
-                    <th>肺外型<br>（Extralobar）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-nowrap">頻率</td>
-                    <td>較常見</td>
-                    <td>較少見</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">位置</td>
-                    <td>肺葉內</td>
-                    <td>肺外；thorax 或 mediastinum 的任何部位，約 10% 在橫膈下</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">易發現於</td>
-                    <td>較大的孩童</td>
-                    <td>嬰兒</td>
-                  </tr>
-                  <tr>
-                    <td class="col-nowrap">表現</td>
-                    <td>反覆局部感染或支氣管擴張症</td>
-                    <td>像獨立腫塊；可伴隨其他先天異常</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="study">
+            <table class="vs" role="table">
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">肺內型<br>（Intralobar）</th><th role="columnheader">肺外型<br>（Extralobar）</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">頻率</th><td role="cell">較常見</td><td role="cell">較少見</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">位置</th><td role="cell">肺葉內</td><td role="cell">肺外；thorax 或 mediastinum 的任何部位，約 10% 在橫膈下</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">易發現於</th><td role="cell">較大的孩童</td><td role="cell">嬰兒</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">表現</th><td role="cell">反覆局部感染或支氣管擴張症</td><td role="cell">像獨立腫塊；可伴隨其他先天異常</td></tr>
+            </tbody>
+            </table>
             </div>
           </div>
         </div>
@@ -4400,7 +4376,7 @@
   <div class="outline-item"><span class="outline-marker">C.</span><span class="outline-text">後果：明顯塌陷時氧合下降、易感染</span></div>
   <div class="outline-item">
     <span class="outline-marker">D.</span>
-    <div class="outline-text">後天肺擴張不全
+    <div class="outline-text"><span class="outline-heading">後天肺擴張不全</span>
       <div class="study">
       <table class="vs multi" role="table" style="--n:3">
       <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader">吸收性</th><th role="columnheader">壓迫性</th><th role="columnheader">收縮性</th></tr></thead>
@@ -6647,9 +6623,9 @@
           <div class="outline-text"><span class="outline-heading">雙態性真菌</span>
             <div class="study">
             <div class="bars">
-            <div class="bar-row"><div class="bar-name">Histoplasma<span class="pick-sub">位於巨噬細胞內</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:3.33%;width:5.00%"></span></div><div class="bar-val">2–5 µm</div></div>
-            <div class="bar-row"><div class="bar-name">Blastomyces<span class="pick-sub">Broad-based budding、厚壁</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:8.33%;width:16.67%"></span></div><div class="bar-val">5–15 µm</div></div>
-            <div class="bar-row"><div class="bar-name">Coccidioides<span class="pick-sub">Spherules 內含 endospores</span></div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="left:33.33%;width:66.67%"></span></div><div class="bar-val">20–60 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Histoplasma<span class="pick-sub">位於巨噬細胞內</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:3.33%;width:5.00%"></span></div><div>2–5 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Blastomyces<span class="pick-sub">Broad-based budding、厚壁</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:8.33%;width:16.67%"></span></div><div>5–15 µm</div></div>
+            <div class="bar-row"><div class="bar-name">Coccidioides<span class="pick-sub">Spherules 內含 endospores</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="left:33.33%;width:66.67%"></span></div><div>20–60 µm</div></div>
             <div class="bar-axis" aria-hidden="true"><span>0</span><span>30</span><span>60 µm</span></div>
             </div>
             </div><p class="study-note">共同點：thermally dimorphic、似 TB 的 granulomas、可感染免疫正常者</p>
@@ -6984,10 +6960,10 @@
             <table class="vs multi" role="table" style="--n:3">
             <thead role="rowgroup"><tr role="row"><td role="cell" style="width:12em"></td><th role="columnheader">Mitoses/2 mm²</th><th role="columnheader">壞死</th><th role="columnheader">5 年存活率</th></tr></thead>
             <tbody role="rowgroup">
-            <tr role="row"><th class="name" role="rowheader" scope="row">Typical carcinoid</th><td role="cell">&lt; 2</td><td role="cell">無</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:95%"></span></div><span>95%</span></div></td></tr>
-            <tr role="row"><th class="name" role="rowheader" scope="row">Atypical carcinoid</th><td role="cell">2–10</td><td role="cell">可有，局部</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:70%"></span></div><span>70%</span></div></td></tr>
-            <tr role="row"><th class="name" role="rowheader" scope="row">Large cell neuroendocrine</th><td role="cell">&gt; 10</td><td role="cell">廣泛（補充）</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:30%"></span></div><span>30%</span></div></td></tr>
-            <tr role="row"><th class="name" role="rowheader" scope="row">Small cell</th><td role="cell">&gt; 10</td><td role="cell">廣泛</td><td role="cell"><div class="cell-bar"><div class="bar-track is-daily" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:5%"></span></div><span>5%</span></div></td></tr>
+            <tr role="row"><th class="name" role="rowheader" scope="row">Typical carcinoid</th><td role="cell">&lt; 2</td><td role="cell">無</td><td role="cell"><div class="cell-bar"><div class="bar-track" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:95%"></span></div><span>95%</span></div></td></tr>
+            <tr role="row"><th class="name" role="rowheader" scope="row">Atypical carcinoid</th><td role="cell">2–10</td><td role="cell">可有，局部</td><td role="cell"><div class="cell-bar"><div class="bar-track" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:70%"></span></div><span>70%</span></div></td></tr>
+            <tr role="row"><th class="name" role="rowheader" scope="row">Large cell neuroendocrine</th><td role="cell">&gt; 10</td><td role="cell">廣泛（補充）</td><td role="cell"><div class="cell-bar"><div class="bar-track" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:30%"></span></div><span>30%</span></div></td></tr>
+            <tr role="row"><th class="name" role="rowheader" scope="row">Small cell</th><td role="cell">&gt; 10</td><td role="cell">廣泛</td><td role="cell"><div class="cell-bar"><div class="bar-track" style="background:var(--guide-line)" aria-hidden="true"><span class="bar-fill" style="width:5%"></span></div><span>5%</span></div></td></tr>
             </tbody>
             </table>
             </div><p class="study-note">Atypical carcinoid：mitoses 或壞死符合其中一項即可</p>
@@ -8415,14 +8391,14 @@ ${EMPTY_NOTE}
             <div class="study">
               <div class="bars">
                 <div class="bars-group">急性緩解</div>
-                <div class="bar-row"><div class="bar-name">Epinephrine、isoproterenol</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:4.17%"></span><span class="bar-range" style="left:4.17%;width:2.08%"></span></div><div class="bar-val">60–90 分鐘</div></div>
-                <div class="bar-row"><div class="bar-name">SABA</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:12.50%"></span><span class="bar-range" style="left:12.50%;width:4.17%"></span></div><div class="bar-val">3–4 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Epinephrine、isoproterenol</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:4.17%"></span><span class="bar-range" style="left:4.17%;width:2.08%"></span></div><div>60–90 分鐘</div></div>
+                <div class="bar-row"><div class="bar-name">SABA</div><div class="bar-track is-acute" aria-hidden="true"><span class="bar-fill" style="width:12.50%"></span><span class="bar-range" style="left:12.50%;width:4.17%"></span></div><div>3–4 小時</div></div>
                 <div class="bars-group">規律維持</div>
-                <div class="bar-row"><div class="bar-name">Theophylline（口服）</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:33.33%"></span><span class="bar-range" style="left:33.33%;width:16.67%"></span></div><div class="bar-val">8–12 小時</div></div>
-                <div class="bar-row"><div class="bar-name">LABA</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div class="bar-val">12 小時</div></div>
-                <div class="bar-row"><div class="bar-name">Aclidinium</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div class="bar-val">12 小時</div></div>
-                <div class="bar-row"><div class="bar-name">Tiotropium、umeclidinium</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div class="bar-val">24 小時</div></div>
-                <div class="bar-row"><div class="bar-name">Ultra-LABA</div><div class="bar-track is-daily" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div class="bar-val">每日一次</div></div>
+                <div class="bar-row"><div class="bar-name">Theophylline（口服）</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:33.33%"></span><span class="bar-range" style="left:33.33%;width:16.67%"></span></div><div>8–12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">LABA</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div>12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Aclidinium</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:50.00%"></span></div><div>12 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Tiotropium、umeclidinium</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div>24 小時</div></div>
+                <div class="bar-row"><div class="bar-name">Ultra-LABA</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.00%"></span></div><div>每日一次</div></div>
                 <div class="bar-axis" aria-hidden="true"><span>0</span><span>12</span><span>24 小時</span></div>
               </div>
             </div>
@@ -9620,15 +9596,13 @@ ${EMPTY_NOTE}
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">兩套分類系統</span><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 分類<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">蛋白質只能由 mRNA 轉譯出來，而 ribosomes 是宿主的</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒要表現蛋白，就得先把自己的基因體變成 mRNA</div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">基因體是 DNA 還是 RNA、單股還是雙股，決定這段路要走幾步<div class="then">→ 依走法的不同分成七類</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">蛋白質只能由 mRNA 轉譯，ribosomes 來自宿主</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒表現蛋白前，須先由基因體產生 mRNA</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">基因體為 DNA 或 RNA、單股或雙股，決定產生 mRNA 的步驟<div class="then">→ 依路徑分成七類</div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">ICTV 分類<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">International Committee on Taxonomy of Viruses 的官方分類</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">依演化關係把病毒排進階層，並給一個正式學名<div class="then">→ 回答這個病毒屬於哪一目、哪一科、哪一屬</div></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">兩套並用<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">先用 Baltimore 掌握它怎麼複製</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">再用 ICTV 定位它是誰</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">依演化關係分階層，並給予正式學名</div></div></div></div></div>
+</div>
 <div class="study"><table role="table" class="vs" style="--n:2"><thead role="rowgroup">
 <tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Baltimore</th><th role="columnheader" scope="col">ICTV</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">依據</th><td role="cell">基因體型態與產生 mRNA 的路徑</td><td role="cell">序列、結構、複製方式與演化關係</td></tr>
@@ -9636,7 +9610,7 @@ ${EMPTY_NOTE}
 <tr role="row"><th role="rowheader" scope="row">用途</th><td role="cell">推論出表現與複製的步驟</td><td role="cell">正式名稱與親緣</td></tr>
 <tr role="row"><th role="rowheader" scope="row">限制</th><td role="cell">同類的病毒不一定有親緣</td><td role="cell">只到 species，不處理型別與變異株</td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">分類依據的演變</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">年代</th><th role="columnheader" scope="col">依據或事件</th><th role="columnheader" scope="col">結果</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell">1890s–1920s</td><td role="cell">能否通過濾菌器、引起的疾病</td><td role="cell">病毒與細菌區分開來，以疾病或宿主歸類</td></tr>
 <tr role="row"><td role="cell">1930s–1950s</td><td role="cell">病毒純化、血清學、電子顯微鏡</td><td role="cell">依顆粒形態分出 myxoviruses、herpesviruses、poxviruses</td></tr>
@@ -9644,24 +9618,24 @@ ${EMPTY_NOTE}
 <tr role="row"><td role="cell">1966</td><td role="cell">成立 ICNV，後改名 ICTV</td><td role="cell">命名與分類有統一的負責單位</td></tr>
 <tr role="row"><td role="cell">1971</td><td role="cell">Baltimore 分類</td><td role="cell">以 mRNA 的合成路徑歸納所有病毒</td></tr>
 <tr role="row"><td role="cell">1990</td><td role="cell">第一個 order：Mononegavirales</td><td role="cell">Family 之上開始有更高階層</td></tr>
-<tr role="row"><td role="cell">2018</td><td role="cell">第一個 realm：<span class="nb">Riboviria</span><wbr></td><td role="cell">階層擴充，可表達遠親關係</td></tr>
+<tr role="row"><td role="cell">2018</td><td role="cell">第一個 realm：<span class="nb">Riboviria</span></td><td role="cell">階層擴充，可表達遠親關係</td></tr>
 <tr role="row"><td role="cell">2021</td><td role="cell">取消 type species<div class="pick-sub">原本每個 genus 都要指定一個 species 當作名稱的錨點</div></td><td role="cell">Genus 改由成員之間的序列關係界定，不再由單一成員代表</td></tr>
 <tr role="row"><td role="cell">2023</td><td role="cell">Species 改用雙名的工作接近完成<div class="pick-sub">2021 年規定 species 名為 genus 名加一個字</div></td><td role="cell">如 <i class="taxon">Lentivirus humimdef1</i></td></tr>
-<tr role="row"><td role="cell">2026</td><td role="cell"><span class="nb">Monodnaviria</span><wbr> 拆成四個 realms，<span class="nb">Flaviviridae</span><wbr> 拆成三個科</td><td role="cell">Realms 增為 10 個，HCV 移至 <span class="nb">Hepaciviridae</span><wbr></td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell">2026</td><td role="cell"><span class="nb">Monodnaviria</span><wbr> 拆成四個 realms，<span class="nb">Flaviviridae</span><wbr> 拆成三個科</td><td role="cell">Realms 增為 10 個，HCV 移至 <span class="nb">Hepaciviridae</span></td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">ICTV 收錄的 species 數
 <div class="study"><div class="bars">
-<div class="bar-row thin"><div class="bar-name">1971</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:1.65%"></span></div><div>290</div></div>
-<div class="bar-row thin"><div class="bar-name">1981</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:6.21%"></span></div><div>1,090</div></div>
-<div class="bar-row thin"><div class="bar-name">1990</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:7.35%"></span></div><div>1,290</div></div>
-<div class="bar-row thin"><div class="bar-name">1998</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:13.50%"></span></div><div>2,370</div></div>
-<div class="bar-row thin"><div class="bar-name">1999<div class="pick-sub">廢除 629、合併 443 個舊名稱</div></div><div class="bar-track"><span class="bar-range solid" style="left:0;width:8.84%"></span></div><div>1,551</div></div>
-<div class="bar-row thin"><div class="bar-name">2011</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:14.13%"></span></div><div>2,480</div></div>
-<div class="bar-row thin"><div class="bar-name">2016</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:25.09%"></span></div><div>4,404</div></div><div class="bars-div">以下的成長主要來自 metagenomics：直接定序環境或檢體中的核酸，不需培養病毒</div>
-<div class="bar-row thin"><div class="bar-name">2018</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:31.67%"></span></div><div>5,560</div></div>
-<div class="bar-row thin"><div class="bar-name">2020</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:51.90%"></span></div><div>9,110</div></div>
-<div class="bar-row thin"><div class="bar-name">2022</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:64.22%"></span></div><div>11,273</div></div>
-<div class="bar-row thin"><div class="bar-name">2023</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:83.68%"></span></div><div>14,690</div></div>
-<div class="bar-row thin"><div class="bar-name">2025</div><div class="bar-track"><span class="bar-range solid" style="left:0;width:100.00%"></span></div><div>17,554</div></div></div></div><div class="outline-list">
+<div class="bar-row thin"><div class="bar-name">1971</div><div class="bar-track"><span class="bar-fill" style="width:1.65%"></span></div><div>290</div></div>
+<div class="bar-row thin"><div class="bar-name">1981</div><div class="bar-track"><span class="bar-fill" style="width:6.21%"></span></div><div>1,090</div></div>
+<div class="bar-row thin"><div class="bar-name">1990</div><div class="bar-track"><span class="bar-fill" style="width:7.35%"></span></div><div>1,290</div></div>
+<div class="bar-row thin"><div class="bar-name">1998</div><div class="bar-track"><span class="bar-fill" style="width:13.50%"></span></div><div>2,370</div></div>
+<div class="bar-row thin"><div class="bar-name">1999<div class="pick-sub">廢除 629、合併 443 個舊名稱</div></div><div class="bar-track"><span class="bar-fill" style="width:8.84%"></span></div><div>1,551</div></div>
+<div class="bar-row thin"><div class="bar-name">2011</div><div class="bar-track"><span class="bar-fill" style="width:14.13%"></span></div><div>2,480</div></div>
+<div class="bar-row thin"><div class="bar-name">2016</div><div class="bar-track"><span class="bar-fill" style="width:25.09%"></span></div><div>4,404</div></div><div class="bars-div">以下的成長主要來自 metagenomics：直接定序環境或檢體中的核酸，不需培養病毒</div>
+<div class="bar-row thin"><div class="bar-name">2018</div><div class="bar-track"><span class="bar-fill" style="width:31.67%"></span></div><div>5,560</div></div>
+<div class="bar-row thin"><div class="bar-name">2020</div><div class="bar-track"><span class="bar-fill" style="width:51.90%"></span></div><div>9,110</div></div>
+<div class="bar-row thin"><div class="bar-name">2022</div><div class="bar-track"><span class="bar-fill" style="width:64.22%"></span></div><div>11,273</div></div>
+<div class="bar-row thin"><div class="bar-name">2023</div><div class="bar-track"><span class="bar-fill" style="width:83.68%"></span></div><div>14,690</div></div>
+<div class="bar-row thin"><div class="bar-name">2025</div><div class="bar-track"><span class="bar-fill" style="width:100.00%"></span></div><div>17,554</div></div></div></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">只有序列也能建立新分類，條件是組裝正確、coding sequence 完整</div></div></div></div></div></div>
 
 <h2>II. Baltimore Classification</h2>
@@ -9670,56 +9644,56 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">病毒沒有完整的轉譯系統 → 都要產生宿主 ribosomes 可讀的 mRNA</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">細胞沒有能複製病毒 RNA 基因體的酵素 → RNA viruses 必須自備 RNA-dependent RNA polymerase（RdRp）或 reverse transcriptase，HDV 例外</div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">極性（polarity）<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">Ribosomes 只讀得懂 mRNA 上的序列，所以整套命名都以 mRNA 為準</div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">命名以 mRNA 為準</div></div>
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">與 mRNA 序列相同的那一股定為 (+)，它的互補股定為 (−)</div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">(+) 股本身就等於一條 mRNA → 送進細胞就能直接轉譯</div></div>
-<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">(−) 股要先以它為模板抄出 (+) 股才能轉譯，而細胞沒有能以病毒 RNA 為模板製造 mRNA 的酵素 → 顆粒內必須自備 RdRp</div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">(+) 股可作為 mRNA → 進入細胞後直接轉譯</div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">(−) 股須先作為模板合成 (+) 股才能轉譯，細胞沒有這種酵素 → 顆粒內必須自備 RdRp</div></div>
 <div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">舉例
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:14%"><col style="width:28%"><col style="width:58%"></colgroup><thead role="rowgroup">
-<tr role="row"><th role="columnheader" scope="col">股</th><th role="columnheader" scope="col">序列</th><th role="columnheader" scope="col">ribosomes 讀到的</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell">(+)</td><td role="cell">5′-AUG GCU-3′</td><td role="cell">這一股就是 mRNA，轉譯出 Met-Ala</td></tr>
-<tr role="row"><td role="cell">(−)</td><td role="cell">5′-AGC CAU-3′</td><td role="cell">上面那股的互補股，轉譯不出 Met-Ala，要先抄成 (+) 股</td></tr></tbody></table></div></div></div>
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:14%"><col style="width:28%"><col style="width:58%"></colgroup><thead role="rowgroup">
+<tr role="row"><th role="columnheader" scope="col">股</th><th role="columnheader" scope="col">序列</th><th role="columnheader" scope="col">轉譯結果</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">(+)</td><td role="cell">5′-AUG GCU-3′</td><td role="cell">可作為 mRNA，轉譯出 Met-Ala</td></tr>
+<tr role="row"><td role="cell">(−)</td><td role="cell">5′-AGC CAU-3′</td><td role="cell">(+) 股的互補股，須先合成 (+) 股才能轉譯出 Met-Ala</td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">f.</span><div class="outline-text"><span class="kv"><span>Ambisense：</span><span>同一條 RNA 上一段是 (+)，另一段是 (−)</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">g.</span><div class="outline-text"><span class="kv"><span>DNA 比照 mRNA 命名：</span><span>序列與 mRNA 相當的那一股為 (+)</span></span></div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">七類基因體</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">基因體</th><th role="columnheader" scope="col">到 mRNA 的路徑</th><th role="columnheader" scope="col">感染人的病毒科</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">只經 DNA</td></tr>
-<tr role="row"><td role="cell">I　dsDNA</td><td role="cell">dsDNA → mRNA<div class="pick-sub">宿主或病毒的 RNA polymerase</div></td><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr><span class="nb">Adenoviridae、</span><wbr><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Poxviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">II　ssDNA</td><td role="cell">ssDNA → dsDNA → mRNA<div class="pick-sub">宿主 DNA polymerase 先補成雙股</div></td><td role="cell"><span class="nb">Parvoviridae、</span><wbr><span class="nb">Anelloviridae</span><wbr></td></tr>
+<tr role="row"><td role="cell">I　dsDNA</td><td role="cell">dsDNA → mRNA<div class="pick-sub">宿主或病毒的 RNA polymerase</div></td><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr><span class="nb">Adenoviridae、</span><wbr><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Poxviridae</span></td></tr>
+<tr role="row"><td role="cell">II　ssDNA</td><td role="cell">ssDNA → dsDNA → mRNA<div class="pick-sub">宿主 DNA polymerase 先補成雙股</div></td><td role="cell"><span class="nb">Parvoviridae、</span><wbr><span class="nb">Anelloviridae</span></td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">只經 RNA</td></tr>
-<tr role="row"><td role="cell">III　dsRNA</td><td role="cell">dsRNA → mRNA<div class="pick-sub">病毒 RdRp 以 (−) 股為模板</div></td><td role="cell"><span class="nb">Sedoreoviridae、</span><wbr><span class="nb">Spinareoviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">IV　(+) ssRNA</td><td role="cell">基因體本身就是 mRNA<div class="pick-sub">複製：(+) → (−) → (+)</div></td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae、</span><wbr><span class="nb">Hepeviridae、</span><wbr><span class="nb">Coronaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Hepaciviridae、</span><wbr><span class="nb">Togaviridae、</span><wbr><span class="nb">Matonaviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">V　(−) ssRNA</td><td role="cell">(−) RNA → mRNA<div class="pick-sub">複製：(−) → (+) → (−)</div></td><td role="cell"><span class="nb">Orthomyxoviridae、</span><wbr><span class="nb">Paramyxoviridae、</span><wbr><span class="nb">Pneumoviridae、</span><wbr><span class="nb">Rhabdoviridae、</span><wbr><span class="nb">Filoviridae、</span><wbr><span class="nb">Bornaviridae、</span><wbr><span class="nb">Hantaviridae、</span><wbr><span class="nb">Peribunyaviridae、</span><wbr><span class="nb">Nairoviridae、</span><wbr><span class="nb">Phenuiviridae、</span><wbr><span class="nb">Arenaviridae</span><wbr></td></tr>
+<tr role="row"><td role="cell">III　dsRNA</td><td role="cell">dsRNA → mRNA<div class="pick-sub">病毒 RdRp 以 (−) 股為模板</div></td><td role="cell"><span class="nb">Sedoreoviridae、</span><wbr><span class="nb">Spinareoviridae</span></td></tr>
+<tr role="row"><td role="cell">IV　(+) ssRNA</td><td role="cell">基因體本身就是 mRNA<div class="pick-sub">複製：(+) → (−) → (+)</div></td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae、</span><wbr><span class="nb">Hepeviridae、</span><wbr><span class="nb">Coronaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Hepaciviridae、</span><wbr><span class="nb">Togaviridae、</span><wbr><span class="nb">Matonaviridae</span></td></tr>
+<tr role="row"><td role="cell">V　(−) ssRNA</td><td role="cell">(−) RNA → mRNA<div class="pick-sub">複製：(−) → (+) → (−)</div></td><td role="cell"><span class="nb">Orthomyxoviridae、</span><wbr><span class="nb">Paramyxoviridae、</span><wbr><span class="nb">Pneumoviridae、</span><wbr><span class="nb">Rhabdoviridae、</span><wbr><span class="nb">Filoviridae、</span><wbr><span class="nb">Bornaviridae、</span><wbr><span class="nb">Hantaviridae、</span><wbr><span class="nb">Peribunyaviridae、</span><wbr><span class="nb">Nairoviridae、</span><wbr><span class="nb">Phenuiviridae、</span><wbr><span class="nb">Arenaviridae</span></td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">經反轉錄</td></tr>
-<tr role="row"><td role="cell">VI　(+) ssRNA-RT</td><td role="cell">(+) RNA → (−) DNA → dsDNA → mRNA<div class="pick-sub">嵌入宿主 DNA 後，由宿主 RNA polymerase II 轉錄</div></td><td role="cell"><span class="nb">Retroviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">VII　dsDNA-RT</td><td role="cell">補齊缺口 → dsDNA → mRNA<div class="pick-sub">新基因體由 RNA 反轉錄而來</div></td><td role="cell"><span class="nb">Hepadnaviridae</span><wbr></td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell">VI　(+) ssRNA-RT</td><td role="cell">(+) RNA → (−) DNA → dsDNA → mRNA<div class="pick-sub">嵌入宿主 DNA 後，由宿主 RNA polymerase II 轉錄</div></td><td role="cell"><span class="nb">Retroviridae</span></td></tr>
+<tr role="row"><td role="cell">VII　dsDNA-RT</td><td role="cell">補齊缺口 → dsDNA → mRNA<div class="pick-sub">新基因體由 RNA 反轉錄而來</div></td><td role="cell"><span class="nb">Hepadnaviridae</span></td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">複製位置與顆粒內的 polymerase<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">顆粒（virion）<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>病毒在細胞外的實體形式：</span><span>多數只含一份基因體（Retroviridae 含兩份），具有蛋白質外殼，有些可能再外加一層 envelope</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>病毒顆粒：</span><span>想要強調是那個可以離心、在電子顯微鏡下一顆一顆數的東西</span></span></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>顆粒內的 polymerase：</span><span>包進去的酵素，下一輪感染時隨著顆粒進入細胞</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>病毒顆粒：</span><span>強調可離心、可在電子顯微鏡下計數的實體</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>顆粒內的 polymerase：</span><span>組裝時包入的酵素，下一次感染時隨顆粒進入細胞</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">必須自帶的情況<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>(−) ssRNA 與 dsRNA：</span><span>進到細胞的第一件事是以 RNA 為模板做出 mRNA，宿主沒有這種酵素</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Retroviridae：</span><span>進到細胞後先把 RNA 基因體反轉錄成 DNA，宿主沒有可用的酵素</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Poxviridae：</span><span>在細胞質轉錄，碰不到細胞核裡的 RNA polymerase II</span></span></div></div></div></div></div>
-<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Hepadnaviridae 的 reverse transcriptase 也在顆粒內，但原因不同：反轉錄在組裝時就於 capsid 內進行，酵素因此留在裡面。進到細胞後的第一步是把缺口補齊，不是反轉錄</div></div>
-<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">(+) ssRNA 病毒不必自帶，基因體本身就是 mRNA，可以先轉譯出 RdRp 再開始複製</div></div></div>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup><thead role="rowgroup">
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>(−) ssRNA 與 dsRNA：</span><span>進入細胞後須先以 RNA 為模板合成 mRNA，宿主沒有這種酵素</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Retroviridae：</span><span>進入細胞後須先將 RNA 基因體反轉錄成 DNA，宿主沒有可用的酵素</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Poxviridae：</span><span>在細胞質轉錄，無法使用細胞核內的 RNA polymerase II</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Hepadnaviridae 的 reverse transcriptase 也在顆粒內，原因是反轉錄在組裝時於 capsid 內進行，酵素留在其中；進入細胞後先補齊缺口，不是反轉錄</div></div>
+<div class="outline-item"><span class="outline-marker">5.</span><div class="outline-text">(+) ssRNA viruses 不必自帶：基因體即 mRNA，先轉譯出 RdRp 再複製</div></div></div>
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">基因體複製的位置</th><th role="columnheader" scope="col">病毒顆粒內的 polymerase</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">細胞核</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Parvoviridae</span><wbr></td><td role="cell">細胞核，使用宿主 DNA polymerase</td><td role="cell">顆粒內無 polymerase</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr><span class="nb">Adenoviridae</span><wbr></td><td role="cell">細胞核，使用病毒 DNA polymerase</td><td role="cell">顆粒內無 polymerase</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Orthomyxoviridae、</span><wbr><span class="nb">Bornaviridae</span><wbr></td><td role="cell">細胞核</td><td role="cell">顆粒內有 RdRp</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Parvoviridae</span></td><td role="cell">細胞核，使用宿主 DNA polymerase</td><td role="cell">顆粒內無 polymerase</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr><span class="nb">Adenoviridae</span></td><td role="cell">細胞核，使用病毒 DNA polymerase</td><td role="cell">顆粒內無 polymerase</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Orthomyxoviridae、</span><wbr><span class="nb">Bornaviridae</span></td><td role="cell">細胞核</td><td role="cell">顆粒內有 RdRp</td></tr>
 <tr role="row"><td role="cell">HDV</td><td role="cell">細胞核，使用宿主 RNA polymerase II</td><td role="cell">顆粒內無 polymerase</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">細胞質</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Poxviridae</span><wbr></td><td role="cell">細胞質</td><td role="cell">顆粒內有 DNA-dependent RNA polymerase</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Poxviridae</span></td><td role="cell">細胞質</td><td role="cell">顆粒內有 DNA-dependent RNA polymerase</td></tr>
 <tr role="row"><td role="cell">(+) ssRNA viruses</td><td role="cell">細胞質，附著在改造過的細胞膜上</td><td role="cell">顆粒內無 polymerase，轉譯後才產生 RdRp</td></tr>
 <tr role="row"><td role="cell">其他 (−) ssRNA viruses</td><td role="cell">細胞質</td><td role="cell">顆粒內有 RdRp</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Sedoreoviridae、</span><wbr><span class="nb">Spinareoviridae</span><wbr></td><td role="cell">細胞質，在顆粒核心內</td><td role="cell">顆粒內有 RdRp</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Sedoreoviridae、</span><wbr><span class="nb">Spinareoviridae</span></td><td role="cell">細胞質，在顆粒核心內</td><td role="cell">顆粒內有 RdRp</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">細胞核與細胞質</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Retroviridae</span><wbr></td><td role="cell">反轉錄成 dsDNA，嵌入細胞核內的染色體</td><td role="cell">顆粒內有 reverse transcriptase</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hepadnaviridae</span><wbr></td><td role="cell">細胞核形成 cccDNA，細胞質的 capsid 內反轉錄</td><td role="cell">顆粒內有 reverse transcriptase</td></tr></tbody></table></div><div class="outline-list">
+<tr role="row"><td role="cell"><span class="nb">Retroviridae</span></td><td role="cell">反轉錄成 dsDNA，嵌入細胞核內的染色體</td><td role="cell">顆粒內有 reverse transcriptase</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Hepadnaviridae</span></td><td role="cell">細胞核形成 cccDNA，細胞質的 capsid 內反轉錄</td><td role="cell">顆粒內有 reverse transcriptase</td></tr></tbody></table></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">6.</span><div class="outline-text">DNA viruses 多在細胞核複製，例外是 Poxviridae</div></div>
 <div class="outline-item"><span class="outline-marker">7.</span><div class="outline-text">RNA viruses 多在細胞質複製，例外是 Orthomyxoviridae、Bornaviridae、HDV，以及先轉成 DNA 的 Retroviridae</div></div>
 <div class="outline-item"><span class="outline-marker">8.</span><div class="outline-text">純化的基因體單獨送入細胞<div class="outline-list">
@@ -9733,19 +9707,19 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">Adenoviridae 仍以 E1A 結合 Rb，推動細胞進入 S phase</div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">病毒 DNA polymerase 可作為藥物標的，如 acyclovir</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Poxviridae 自備轉錄酵素的原因<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">它在細胞質複製，碰不到細胞核裡的宿主 RNA polymerase II</div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒自己的啟動子也不被宿主的 RNA polymerase 辨認<div class="then">→ 顆粒核心內預先裝好自己的 DNA-dependent RNA polymerase 與加帽、加 poly(A) 的酵素，脫殼後立刻就能做出能用的 mRNA</div></div></div>
-<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>可以驗證的結果：</span><span>純化的 poxvirus DNA 單獨送進細胞不會產生病毒，因為沒有酵素讀得動它，多數 DNA 病毒的基因體單獨送入則可以</span></span></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">在細胞質複製，無法使用細胞核內的宿主 RNA polymerase II</div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text">病毒啟動子不被宿主的 RNA polymerase 辨認<div class="then">→ 顆粒核心內備有 DNA-dependent RNA polymerase 與加帽、加 poly(A) 的酵素，脫殼後即可合成 mRNA</div></div></div>
+<div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">純化的 poxvirus DNA 單獨送入細胞不會產生病毒，多數 DNA viruses 的基因體則可以</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">基因依時序表現<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">基因不是一次全部打開，而是以 DNA 複製為界，分成前後兩批</div></div>
+<div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">以 DNA 複製為界，分前後兩批表現</div></div>
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Early genes：</span><span>複製所需的酵素、調控蛋白，以及對抗宿主防禦的蛋白</span></span><div class="then">→ DNA 複製</div></div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text"><span class="kv"><span>Late genes：</span><span>以結構蛋白為主，複製後模板增加，產量隨之提高</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">Late 的表現多半要等 DNA 複製真的發生 → 用藥阻斷複製，late 蛋白也隨之大幅減少</div></div>
-<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">Orthoherpesviridae 再分得更細：immediate-early（α）、early（β）、late（γ）</div></div></div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text">Late genes 多在 DNA 複製後才表現 → 藥物阻斷複製時，late 蛋白大幅減少</div></div>
+<div class="outline-item"><span class="outline-marker">e.</span><div class="outline-text">Orthoherpesviridae 分三期：immediate-early（α）、early（β）、late（γ）</div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">E.</span><div class="outline-text">第 II 類｜ssDNA<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">RNA polymerase 只能以 dsDNA 為模板 → 必須先補成雙股</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">補股完全依賴宿主 DNA polymerase → Parvoviridae 需要正在分裂的細胞</div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Parvovirus B19 感染 erythroid progenitors，是這項限制的例子</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">例：Parvovirus B19 感染 erythroid progenitors</div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Adeno-associated virus 另需 adenovirus 或 herpesvirus 協助才能有效複製</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">F.</span><div class="outline-text">第 III 類｜dsRNA<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">(+) 股包在雙股內，ribosomes 無法讀取</div></div>
@@ -9753,11 +9727,11 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text"><span class="kv"><span>釋出的 mRNA 有兩個用途：</span><span>轉譯蛋白、包入新核心後合成 (−) 股</span></span></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">G.</span><div class="outline-text">第 IV 類｜(+) ssRNA<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">產生多種蛋白的方式
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:26%"><col style="width:42%"><col style="width:32%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:26%"><col style="width:42%"><col style="width:32%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">方式</th><th role="columnheader" scope="col">作法</th><th role="columnheader" scope="col">病毒</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell">單一 polyprotein</td><td role="cell">整條基因體轉譯成一條長鏈，再由 protease 切開</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Hepaciviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">Subgenomic mRNA</td><td role="cell">5′ 端基因先轉譯出 RdRp，3′ 端的結構蛋白另由較短的 mRNA 轉譯</td><td role="cell"><span class="nb">Togaviridae、</span><wbr><span class="nb">Matonaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae、</span><wbr><span class="nb">Hepeviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">Nested subgenomic mRNAs</td><td role="cell">一組 3′ 端相同、長度不同的 mRNA，各主要表現一個蛋白</td><td role="cell"><span class="nb">Coronaviridae</span><wbr></td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell">單一 polyprotein</td><td role="cell">整條基因體轉譯成一條長鏈，再由 protease 切開</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Hepaciviridae</span></td></tr>
+<tr role="row"><td role="cell">Subgenomic mRNA</td><td role="cell">5′ 端基因先轉譯出 RdRp，3′ 端的結構蛋白另由較短的 mRNA 轉譯</td><td role="cell"><span class="nb">Togaviridae、</span><wbr><span class="nb">Matonaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae、</span><wbr><span class="nb">Hepeviridae</span></td></tr>
+<tr role="row"><td role="cell">Nested subgenomic mRNAs</td><td role="cell">一組 3′ 端相同、長度不同的 mRNA，各主要表現一個蛋白</td><td role="cell"><span class="nb">Coronaviridae</span></td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">結構蛋白需求量大，subgenomic mRNA 可單獨提高其產量</div></div>
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">複製中間產物為 dsRNA，在膜構造內合成可減少被偵測</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">H.</span><div class="outline-text">第 V 類｜(−) ssRNA<div class="outline-list">
@@ -9783,33 +9757,33 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">兩類共用 reverse transcriptase，在 ICTV 同屬 phylum Artverviricota</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">Nucleos(t)ide analogs 可抑制兩者的 reverse transcriptase，但無法清除 provirus 或 cccDNA</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">J.</span><div class="outline-text">Baltimore 與 ICTV 的對應<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 依做出 mRNA 的路徑分類，ICTV 依演化上的親疏分類，兩者的界線並不重合</div></div>
-<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">第 I 類的 dsDNA 分散在 Duplodnaviria、Varidnaviria、Floreoviria 三個 realm，彼此沒有親緣，可見這種基因體型態不是單一起源</div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">反過來，Riboviria 一個 realm 就涵蓋第 III 到第 VII 類</div></div>
-<div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">所以基因體型態相同不代表有親緣，有親緣也不一定基因體型態相同</div></div></div></div></div></div>
+<div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Baltimore 依做出 mRNA 的路徑分類，ICTV 依演化上的親疏分類，界線不重合</div></div>
+<div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">第 I 類的 dsDNA 分散在 Duplodnaviria、Varidnaviria、Floreoviria 三個 realm，彼此沒有親緣</div></div>
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Riboviria 涵蓋第 III 到第 VII 類</div></div>
+</div></div></div></div>
 
 <h2>III. Viral Genomes</h2>
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">各科基因體大小</span>
 <div class="study"><div class="bars"><div class="bars-group">DNA 基因體</div>
-<div class="bar-row"><div class="bar-name">Poxviridae<span class="pick-sub">線狀，兩端封閉</span></div><div class="bar-track log"><span class="bar-range solid" style="left:70.46%;width:15.34%"></span></div><div>130–375</div></div>
-<div class="bar-row"><div class="bar-name">Orthoherpesviridae<span class="pick-sub">線狀</span></div><div class="bar-track log"><span class="bar-range solid" style="left:69.31%;width:10.03%"></span></div><div>120–240</div></div>
-<div class="bar-row"><div class="bar-name">Adenoviridae<span class="pick-sub">線狀</span></div><div class="bar-track log"><span class="bar-range solid" style="left:49.24%;width:7.39%"></span></div><div>30–50</div></div>
-<div class="bar-row"><div class="bar-name">Polyomaviridae<span class="pick-sub">環狀</span></div><div class="bar-track log"><span class="bar-range solid" style="left:23.30%;width:0.90%"></span></div><div>5</div></div>
-<div class="bar-row"><div class="bar-name">Parvoviridae<span class="pick-sub">線狀 ssDNA</span></div><div class="bar-track log"><span class="bar-range solid" style="left:20.07%;width:5.87%"></span></div><div>4–6</div></div>
-<div class="bar-row"><div class="bar-name">Hepadnaviridae<span class="pick-sub">環狀，有缺口</span></div><div class="bar-track log"><span class="bar-range solid" style="left:15.90%;width:1.38%"></span></div><div>3–3.3</div></div>
-<div class="bar-row"><div class="bar-name">Circoviridae<span class="pick-sub">環狀 ssDNA</span></div><div class="bar-track log"><span class="bar-range solid" style="left:8.51%;width:3.55%"></span></div><div>1.8–2.3</div></div><div class="bars-group">RNA 基因體</div>
-<div class="bar-row"><div class="bar-name">Coronaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:44.75%;width:7.13%"></span></div><div>22–36</div></div>
-<div class="bar-row"><div class="bar-name">Reoviruses<span class="pick-sub">dsRNA，10–12 節</span></div><div class="bar-track log"><span class="bar-range solid" style="left:42.00%;width:7.47%"></span></div><div>18.2–30.5</div></div>
-<div class="bar-row"><div class="bar-name">Paramyxoviridae<span class="pick-sub">(−)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:39.30%;width:2.70%"></span></div><div>15.1–18.2</div></div>
-<div class="bar-row"><div class="bar-name">Peribunyaviridae<span class="pick-sub">(−)，3 節</span></div><div class="bar-track log"><span class="bar-range solid" style="left:36.45%;width:4.22%"></span></div><div>12.4–16.6</div></div>
-<div class="bar-row"><div class="bar-name">Rhabdoviridae<span class="pick-sub">(−)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:34.71%;width:4.49%"></span></div><div>11–15</div></div>
-<div class="bar-row"><div class="bar-name">Orthomyxoviridae<span class="pick-sub">(−)，6–8 節</span></div><div class="bar-track log"><span class="bar-range solid" style="left:33.33%;width:5.87%"></span></div><div>10–15</div></div>
-<div class="bar-row"><div class="bar-name">Arenaviridae<span class="pick-sub">Ambisense，2 節</span></div><div class="bar-track log"><span class="bar-range solid" style="left:34.71%;width:0.90%"></span></div><div>11</div></div>
-<div class="bar-row"><div class="bar-name">Togaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:32.89%;width:2.84%"></span></div><div>9.7–11.8</div></div>
-<div class="bar-row"><div class="bar-name">Flaviviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:32.74%;width:3.59%"></span></div><div>9.6–12.3</div></div>
-<div class="bar-row"><div class="bar-name">Retroviridae<span class="pick-sub">(+)，經反轉錄</span></div><div class="bar-track log"><span class="bar-range solid" style="left:28.17%;width:6.54%"></span></div><div>7–11</div></div>
-<div class="bar-row"><div class="bar-name">Picornaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-range solid" style="left:27.54%;width:4.38%"></span></div><div>6.7–9.07</div></div><div class="bar-axis log-axis"><span>1</span><span>10</span><span>100</span><span>1,000 kb</span></div></div><div class="study-note">橫軸為對數刻度。Reoviruses 與 Flaviviridae 為分科調整前的範圍。Coronaviridae 採 ICTV 現行的 22–36 kb，教科書寫 27.6–41.1 kb，其中 41.1 kb 的 planarian nidovirus 現已另立 Mononiviridae</div></div></div></div>
+<div class="bar-row"><div class="bar-name">Poxviridae<span class="pick-sub">線狀，兩端封閉</span></div><div class="bar-track log"><span class="bar-fill" style="left:70.46%;width:15.34%"></span></div><div>130–375</div></div>
+<div class="bar-row"><div class="bar-name">Orthoherpesviridae<span class="pick-sub">線狀</span></div><div class="bar-track log"><span class="bar-fill" style="left:69.31%;width:10.03%"></span></div><div>120–240</div></div>
+<div class="bar-row"><div class="bar-name">Adenoviridae<span class="pick-sub">線狀</span></div><div class="bar-track log"><span class="bar-fill" style="left:49.24%;width:7.39%"></span></div><div>30–50</div></div>
+<div class="bar-row"><div class="bar-name">Polyomaviridae<span class="pick-sub">環狀</span></div><div class="bar-track log"><span class="bar-fill" style="left:23.30%;width:0.90%"></span></div><div>5</div></div>
+<div class="bar-row"><div class="bar-name">Parvoviridae<span class="pick-sub">線狀 ssDNA</span></div><div class="bar-track log"><span class="bar-fill" style="left:20.07%;width:5.87%"></span></div><div>4–6</div></div>
+<div class="bar-row"><div class="bar-name">Hepadnaviridae<span class="pick-sub">環狀，有缺口</span></div><div class="bar-track log"><span class="bar-fill" style="left:15.90%;width:1.38%"></span></div><div>3–3.3</div></div>
+<div class="bar-row"><div class="bar-name">Circoviridae<span class="pick-sub">環狀 ssDNA</span></div><div class="bar-track log"><span class="bar-fill" style="left:8.51%;width:3.55%"></span></div><div>1.8–2.3</div></div><div class="bars-group">RNA 基因體</div>
+<div class="bar-row"><div class="bar-name">Coronaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-fill" style="left:44.75%;width:7.13%"></span></div><div>22–36</div></div>
+<div class="bar-row"><div class="bar-name">Reoviruses<span class="pick-sub">dsRNA，10–12 節</span></div><div class="bar-track log"><span class="bar-fill" style="left:42.00%;width:7.47%"></span></div><div>18.2–30.5</div></div>
+<div class="bar-row"><div class="bar-name">Paramyxoviridae<span class="pick-sub">(−)</span></div><div class="bar-track log"><span class="bar-fill" style="left:39.30%;width:2.70%"></span></div><div>15.1–18.2</div></div>
+<div class="bar-row"><div class="bar-name">Peribunyaviridae<span class="pick-sub">(−)，3 節</span></div><div class="bar-track log"><span class="bar-fill" style="left:36.45%;width:4.22%"></span></div><div>12.4–16.6</div></div>
+<div class="bar-row"><div class="bar-name">Rhabdoviridae<span class="pick-sub">(−)</span></div><div class="bar-track log"><span class="bar-fill" style="left:34.71%;width:4.49%"></span></div><div>11–15</div></div>
+<div class="bar-row"><div class="bar-name">Orthomyxoviridae<span class="pick-sub">(−)，6–8 節</span></div><div class="bar-track log"><span class="bar-fill" style="left:33.33%;width:5.87%"></span></div><div>10–15</div></div>
+<div class="bar-row"><div class="bar-name">Arenaviridae<span class="pick-sub">Ambisense，2 節</span></div><div class="bar-track log"><span class="bar-fill" style="left:34.71%;width:0.90%"></span></div><div>11</div></div>
+<div class="bar-row"><div class="bar-name">Togaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-fill" style="left:32.89%;width:2.84%"></span></div><div>9.7–11.8</div></div>
+<div class="bar-row"><div class="bar-name">Flaviviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-fill" style="left:32.74%;width:3.59%"></span></div><div>9.6–12.3</div></div>
+<div class="bar-row"><div class="bar-name">Retroviridae<span class="pick-sub">(+)，經反轉錄</span></div><div class="bar-track log"><span class="bar-fill" style="left:28.17%;width:6.54%"></span></div><div>7–11</div></div>
+<div class="bar-row"><div class="bar-name">Picornaviridae<span class="pick-sub">(+)</span></div><div class="bar-track log"><span class="bar-fill" style="left:27.54%;width:4.38%"></span></div><div>6.7–9.07</div></div><div class="bar-axis log-axis"><span>1</span><span>10</span><span>100</span><span>1,000 kb</span></div></div><div class="study-note">橫軸為對數刻度。Reoviruses 與 Flaviviridae 為分科調整前的範圍。Coronaviridae 採 ICTV 現行的 22–36 kb，教科書寫 27.6–41.1 kb，其中 41.1 kb 的 planarian nidovirus 現已另立 Mononiviridae</div></div></div></div>
 <div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text">大小的限制<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">RNA 基因體<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">RNA 合成每 10⁴–10⁵ 個核苷酸約錯 1 個，多數 RdRp 沒有校對功能</div></div>
@@ -9823,23 +9797,23 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>小型：</span><span>依賴宿主酵素，基因高度重疊</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>大型：</span><span>自帶 DNA 複製、核苷酸代謝與對抗免疫的基因</span></span></div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text"><span class="outline-heading">末端構造</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:28%"><col style="width:42%"><col style="width:30%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:28%"><col style="width:42%"><col style="width:30%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">末端</th><th role="columnheader" scope="col">功能</th><th role="columnheader" scope="col">病毒</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell">5′ cap</td><td role="cell">供宿主 ribosomes 辨識</td><td role="cell"><span class="nb">Coronaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Togaviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">5′ VPg</td><td role="cell">與基因體共價連接的蛋白，作為 RNA 合成的引子</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">3′ poly(A)</td><td role="cell">穩定 RNA、協助轉譯</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Coronaviridae、</span><wbr><span class="nb">Togaviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">3′ stem-loop，無 poly(A)</td><td role="cell">取代 poly(A) 的功能</td><td role="cell"><span class="nb">Flaviviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">Terminal protein</td><td role="cell">接在 DNA 5′ 端，作為 DNA 合成的引子</td><td role="cell"><span class="nb">Adenoviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">末端摺成 hairpin</td><td role="cell">3′ 端自行配對，作為 DNA 合成的引子</td><td role="cell"><span class="nb">Parvoviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell">兩端封閉成 loop</td><td role="cell">雙股末端相連，沒有游離端</td><td role="cell"><span class="nb">Poxviridae</span><wbr></td></tr>
+<tr role="row"><td role="cell">5′ cap</td><td role="cell">供宿主 ribosomes 辨識</td><td role="cell"><span class="nb">Coronaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr><span class="nb">Togaviridae</span></td></tr>
+<tr role="row"><td role="cell">5′ VPg</td><td role="cell">與基因體共價連接的蛋白，作為 RNA 合成的引子</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Caliciviridae、</span><wbr><span class="nb">Astroviridae</span></td></tr>
+<tr role="row"><td role="cell">3′ poly(A)</td><td role="cell">穩定 RNA、協助轉譯</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Coronaviridae、</span><wbr><span class="nb">Togaviridae</span></td></tr>
+<tr role="row"><td role="cell">3′ stem-loop，無 poly(A)</td><td role="cell">取代 poly(A) 的功能</td><td role="cell"><span class="nb">Flaviviridae</span></td></tr>
+<tr role="row"><td role="cell">Terminal protein</td><td role="cell">接在 DNA 5′ 端，作為 DNA 合成的引子</td><td role="cell"><span class="nb">Adenoviridae</span></td></tr>
+<tr role="row"><td role="cell">末端摺成 hairpin</td><td role="cell">3′ 端自行配對，作為 DNA 合成的引子</td><td role="cell"><span class="nb">Parvoviridae</span></td></tr>
+<tr role="row"><td role="cell">兩端封閉成 loop</td><td role="cell">雙股末端相連，沒有游離端</td><td role="cell"><span class="nb">Poxviridae</span></td></tr>
 <tr role="row"><td role="cell">5′ 與 3′ 端互補</td><td role="cell">兩端靠近，形成 polymerase 的結合處</td><td role="cell"><span class="nb">Orthomyxoviridae、</span><wbr>Bunyaviricetes 各科</td></tr>
-<tr role="row"><td role="cell">Long terminal repeats（LTR）</td><td role="cell">反轉錄後形成，含 promoter 與嵌入所需序列</td><td role="cell"><span class="nb">Retroviridae</span><wbr></td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell">Long terminal repeats（LTR）</td><td role="cell">反轉錄後形成，含 promoter 與嵌入所需序列</td><td role="cell"><span class="nb">Retroviridae</span></td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">D.</span><div class="outline-text">分節基因體<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">感染人的分節病毒
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:50%"><col style="width:18%"><col style="width:32%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:50%"><col style="width:18%"><col style="width:32%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">節數</th><th role="columnheader" scope="col">Genome</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell"><span class="nb">Arenaviridae</span><wbr></td><td role="cell">2 節</td><td role="cell">Ambisense</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hantaviridae、</span><wbr><span class="nb">Peribunyaviridae、</span><wbr><span class="nb">Nairoviridae、</span><wbr><span class="nb">Phenuiviridae</span><wbr></td><td role="cell">3 節</td><td role="cell">(−)，部分 <span class="nb">Phenuiviridae</span><wbr> 為 ambisense</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Arenaviridae</span></td><td role="cell">2 節</td><td role="cell">Ambisense</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Hantaviridae、</span><wbr><span class="nb">Peribunyaviridae、</span><wbr><span class="nb">Nairoviridae、</span><wbr><span class="nb">Phenuiviridae</span></td><td role="cell">3 節</td><td role="cell">(−)，部分 <span class="nb">Phenuiviridae</span><wbr> 為 ambisense</td></tr>
 <tr role="row"><td role="cell">Influenza C virus</td><td role="cell">7 節</td><td role="cell">(−)</td></tr>
 <tr role="row"><td role="cell">Influenza A / B virus</td><td role="cell">8 節</td><td role="cell">(−)</td></tr>
 <tr role="row"><td role="cell">Mammalian orthoreovirus</td><td role="cell">10 節</td><td role="cell">dsRNA</td></tr>
@@ -9854,7 +9828,7 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text"><span class="kv"><span>分節基因體可能由不分節基因體斷裂而來：</span><span>foot-and-mouth disease virus 在細胞中連續繼代後，出現兩段互補的缺損基因體</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text">Jingmen tick virus 有 4 節 (+) RNA，其中 2 節與 flaviviruses 的 NS3、NS5 同源</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">E.</span><div class="outline-text"><span class="outline-heading">在有限長度內增加蛋白種類的方式</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:28%"><col style="width:40%"><col style="width:32%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:28%"><col style="width:40%"><col style="width:32%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">層級與方式</th><th role="columnheader" scope="col">作法</th><th role="columnheader" scope="col">例子</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">基因體</td></tr>
 <tr role="row"><td role="cell">重疊的 open reading frames</td><td role="cell">同一段序列以不同讀框編碼</td><td role="cell">HBV 的 S gene 位於 P gene 內</td></tr>
@@ -9862,7 +9836,7 @@ ${EMPTY_NOTE}
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">轉錄與 RNA processing</td></tr>
 <tr role="row"><td role="cell">Alternative splicing</td><td role="cell">同一條 pre-mRNA 剪接成不同 mRNA</td><td role="cell">Influenza A 的 M1 / M2、HIV 的 Tat / Rev</td></tr>
 <tr role="row"><td role="cell">RNA editing</td><td role="cell">Polymerase 在特定位置多加核苷酸，改變讀框</td><td role="cell">Measles virus 的 P / V、Ebola virus 的 sGP / GP</td></tr>
-<tr role="row"><td role="cell">Subgenomic mRNA</td><td role="cell">只含部分基因體的 mRNA</td><td role="cell"><span class="nb">Togaviridae、</span><wbr><span class="nb">Coronaviridae</span><wbr></td></tr>
+<tr role="row"><td role="cell">Subgenomic mRNA</td><td role="cell">只含部分基因體的 mRNA</td><td role="cell"><span class="nb">Togaviridae、</span><wbr><span class="nb">Coronaviridae</span></td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">轉譯</td></tr>
 <tr role="row"><td role="cell">Polyprotein</td><td role="cell">一條長鏈切成多個蛋白</td><td role="cell"><span class="nb">Picornaviridae、</span><wbr><span class="nb">Flaviviridae、</span><wbr>HIV 的 Gag-Pol</td></tr>
 <tr role="row"><td role="cell">Ribosomal frameshifting</td><td role="cell">Ribosome 倒退 1 個核苷酸，改讀另一讀框</td><td role="cell">HIV 的 Gag-Pol、SARS-CoV-2 的 ORF1ab</td></tr>
@@ -9895,20 +9869,20 @@ ${EMPTY_NOTE}
 <tr role="row"><th role="rowheader" scope="row">Subgenus<span class="suffix">-virus</span></th><td role="cell">Sarbecovirus</td><td role="cell">－</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Species<span class="suffix">Genus 名 + 一個字</span></th><td role="cell"><i class="taxon">Betacoronavirus pandemicum</i></td><td role="cell"><i class="taxon">Simplexvirus humanalpha1</i></td></tr></tbody></table></div><div class="study-note">不必用滿所有階層，只有在能表達演化關係時才設立</div></div></div>
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">10 個 realms
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:20%"><col style="width:44%"><col style="width:36%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:20%"><col style="width:44%"><col style="width:36%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">Realm</th><th role="columnheader" scope="col">定義特徵</th><th role="columnheader" scope="col">病毒</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">包含感染人的病毒</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Riboviria</span><wbr></td><td role="cell">同源的 RdRp 或 reverse transcriptase</td><td role="cell">HDV 以外的 RNA viruses、HBV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Duplodnaviria</span><wbr></td><td role="cell">HK97-fold capsid protein，dsDNA</td><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr>有尾 bacteriophages</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Varidnaviria</span><wbr></td><td role="cell">垂直排列的 double jelly-roll capsid protein，dsDNA</td><td role="cell"><span class="nb">Adenoviridae、</span><wbr><span class="nb">Poxviridae、</span><wbr>巨型病毒</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Floreoviria</span><wbr></td><td role="cell">小型 icosahedral capsid，多數有 HUH endonuclease 與 superfamily 3 helicase 融合的 Rep 蛋白</td><td role="cell"><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Parvoviridae、</span><wbr><span class="nb">Anelloviridae</span><wbr></td></tr>
-<tr role="row"><td role="cell"><span class="nb">Ribozyviria</span><wbr></td><td role="cell">環狀 (−) RNA，帶有 ribozyme 與 delta antigen</td><td role="cell">HDV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Riboviria</span></td><td role="cell">同源的 RdRp 或 reverse transcriptase</td><td role="cell">HDV 以外的 RNA viruses、HBV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Duplodnaviria</span></td><td role="cell">HK97-fold capsid protein，dsDNA</td><td role="cell"><span class="nb">Orthoherpesviridae、</span><wbr>有尾 bacteriophages</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Varidnaviria</span></td><td role="cell">垂直排列的 double jelly-roll capsid protein，dsDNA</td><td role="cell"><span class="nb">Adenoviridae、</span><wbr><span class="nb">Poxviridae、</span><wbr>巨型病毒</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Floreoviria</span></td><td role="cell">小型 icosahedral capsid，多數有 HUH endonuclease 與 superfamily 3 helicase 融合的 Rep 蛋白</td><td role="cell"><span class="nb">Papillomaviridae、</span><wbr><span class="nb">Polyomaviridae、</span><wbr><span class="nb">Parvoviridae、</span><wbr><span class="nb">Anelloviridae</span></td></tr>
+<tr role="row"><td role="cell"><span class="nb">Ribozyviria</span></td><td role="cell">環狀 (−) RNA，帶有 ribozyme 與 delta antigen</td><td role="cell">HDV</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">只收錄 archaea 或 bacteria 的病毒</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Adnaviria</span><wbr></td><td role="cell">A-form dsDNA 的絲狀病毒</td><td role="cell">Archaea 的病毒</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Efunaviria</span><wbr></td><td role="cell">α-helical capsid protein，環狀 ssDNA 的絲狀病毒</td><td role="cell">M13 phage</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Volvereviria</span><wbr></td><td role="cell">Single jelly-roll capsid protein，環狀 ssDNA</td><td role="cell">φX174 phage</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Pleomoviria</span><wbr></td><td role="cell">Archaea 特有的膜融合蛋白，顆粒多形且有膜</td><td role="cell">Halorubrum pleomorphic viruses</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Singelaviria</span><wbr></td><td role="cell">兩種 single jelly-roll capsid proteins，dsDNA</td><td role="cell">Archaea 與 bacteria 的病毒</td></tr></tbody></table></div><div class="outline-list">
+<tr role="row"><td role="cell"><span class="nb">Adnaviria</span></td><td role="cell">A-form dsDNA 的絲狀病毒</td><td role="cell">Archaea 的病毒</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Efunaviria</span></td><td role="cell">α-helical capsid protein，環狀 ssDNA 的絲狀病毒</td><td role="cell">M13 phage</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Volvereviria</span></td><td role="cell">Single jelly-roll capsid protein，環狀 ssDNA</td><td role="cell">φX174 phage</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Pleomoviria</span></td><td role="cell">Archaea 特有的膜融合蛋白，顆粒多形且有膜</td><td role="cell">Halorubrum pleomorphic viruses</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Singelaviria</span></td><td role="cell">兩種 single jelly-roll capsid proteins，dsDNA</td><td role="cell">Archaea 與 bacteria 的病毒</td></tr></tbody></table></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">各 realm 沒有共同祖先，沒有一個基因為所有病毒共有，因此不能畫成單一演化樹</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">Monodnaviria 被拆分的原因<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">原以 HUH endonuclease 作為共同特徵</div></div>
@@ -9921,26 +9895,26 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>Coronaviridae：</span><span>比較 5 個保守的複製酶區域，3CLpro、NiRAN、RdRp、ZBD、HEL1</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">SARS-CoV 與 SARS-CoV-2 屬於同一個 species，但後者不是前者的後代</div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">E.</span><div class="outline-text">命名規則
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:26%"><col style="width:38%"><col style="width:36%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:26%"><col style="width:38%"><col style="width:36%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">對象</th><th role="columnheader" scope="col">寫法</th><th role="columnheader" scope="col">例子</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell">Species</td><td role="cell">斜體，genus 名首字大寫</td><td role="cell"><i class="taxon">Morbillivirus hominis</i></td></tr>
-<tr role="row"><td role="cell">Genus 以上各階層</td><td role="cell">斜體，首字大寫，單一字</td><td role="cell"><i class="taxon"><span class="nb">Paramyxoviridae</span><wbr></i></td></tr>
+<tr role="row"><td role="cell">Genus 以上各階層</td><td role="cell">斜體，首字大寫，單一字</td><td role="cell"><i class="taxon"><span class="nb">Paramyxoviridae</span></i></td></tr>
 <tr role="row"><td role="cell">病毒</td><td role="cell">不用斜體，專有名詞才大寫</td><td role="cell">measles virus、Ebola virus</td></tr>
 <tr role="row"><td role="cell">俗名</td><td role="cell">不用斜體，不大寫</td><td role="cell">herpesviruses、flaviviruses</td></tr></tbody></table></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">本站為了閱讀方便，只有 species 使用斜體</div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">2021 取消 type species<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>舊制：</span><span>每成立一個 genus，就要同時指定其中一個 species 作為該 genus 名稱的錨點，稱為 type species</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>錨點的作用在拆分時最明顯：</span><span>genus 被拆開時，留著 type species 的那一半沿用原名，另一半另取新名</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">b.</span><div class="outline-text"><span class="kv"><span>拆分 genus 時：</span><span>含 type species 的一半沿用原名，另一半另取新名</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">c.</span><div class="outline-text">取消的理由<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text">這項規則來自以表型分類的年代，2011 年其他階層的 nomenclatural type 已經取消</div></div>
-<div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text">Type 的概念建立在實體標本上，但 virus species 從來不要求保存分離株，只要一段代表序列</div></div>
+<div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text">Type 的概念建立在實體標本上，virus species 只需代表序列，不要求保存分離株</div></div>
 <div class="outline-item"><span class="outline-marker">(3)</span><div class="outline-text">被指定的那個 species 不一定具代表性，與現行以單系群與多項標準界定 species 的作法不合</div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">d.</span><div class="outline-text"><span class="kv"><span>現制：</span><span>genus 由屬內各成員序列之間的關係界定</span></span></div></div></div></div></div></div></div></div></div>
 
 <h2>V. Classification Below Species</h2>
-<div class="outline-list-root"><div class="sec-lead">ICTV 的分類只到 species，以下的 serotype、genotype、strain、variant 由各病毒的專家組織負責。本章整理這些分型的依據與現行名稱。</div>
+<div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">常見病毒的分型系統</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">分型依據</th><th role="columnheader" scope="col">現行分型</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">依表面抗原或 capsid</td></tr>
 <tr role="row"><td role="cell">Influenza A virus</td><td role="cell">HA 與 NA 的抗原性與序列</td><td role="cell">18 種 HA、11 種 NA，如 H1N1<div class="pick-sub">H19 已在鳥類發現，尚未列入 CDC 的計數</div></td></tr>
@@ -9962,9 +9936,9 @@ ${EMPTY_NOTE}
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">常用名詞<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text"><span class="kv"><span>Isolate：</span><span>由單一來源取得的病毒或其序列</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text"><span class="kv"><span>Variant：</span><span>序列與參考病毒不同，性質不一定改變</span></span></div></div>
-<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Strain：除了序列不同，性質也確實不同，而且能穩定遺傳，如毒力或宿主範圍<div class="outline-list">
+<div class="outline-item"><span class="outline-marker">3.</span><div class="outline-text">Strain：序列與性質（如毒力、宿主範圍）皆不同，且能穩定遺傳<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text">Variant 與 strain 的關係<div class="outline-list">
-<div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text"><span class="kv"><span>Strain 是 variant 的一部分：</span><span>每個 strain 都是 variant，只有性質改變的 variant 才稱為 strain</span></span></div></div>
+<div class="outline-item"><span class="outline-marker">(1)</span><div class="outline-text">性質改變的 variant 才稱為 strain</div></div>
 <div class="outline-item"><span class="outline-marker">(2)</span><div class="outline-text"><span class="kv"><span>例：</span><span>麻疹疫苗使用的減毒病毒，序列與野生病毒不同，毒力也較低，稱為 vaccine strain</span></span></div></div>
 <div class="outline-item"><span class="outline-marker">(3)</span><div class="outline-text">實際用語不一定照此區分，SARS-CoV-2 的 Alpha、Delta 性質已經改變，習慣上仍稱 variant</div></div></div></div></div></div></div></div>
 <div class="outline-item"><span class="outline-marker">4.</span><div class="outline-text"><span class="kv"><span>Serotype：</span><span>以抗體中和反應區分，genotype：以序列區分，兩者不一定一致</span></span></div></div>
@@ -9973,52 +9947,52 @@ ${EMPTY_NOTE}
 <h2>VI. Families Infecting Humans</h2>
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">DNA viruses</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">Family</th><th role="columnheader" scope="col">顆粒與基因體</th><th role="columnheader" scope="col">代表病毒</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">dsDNA</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell">有 envelope，icosahedral，有 tegument</td><td role="cell">HSV-1 / 2、VZV、EBV、CMV、HHV-6A / 6B / 7、KSHV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Adenoviridae</span><wbr></td><td role="cell">無 envelope，icosahedral，有 fiber</td><td role="cell">Human adenoviruses</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Papillomaviridae</span><wbr></td><td role="cell">無 envelope，icosahedral</td><td role="cell">HPV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Polyomaviridae</span><wbr></td><td role="cell">無 envelope，icosahedral</td><td role="cell">JC、BK、Merkel cell polyomavirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Poxviridae</span><wbr></td><td role="cell">有 envelope，卵形或磚形，構造複雜</td><td role="cell">Variola、monkeypox、vaccinia、molluscum contagiosum virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell">有 envelope，icosahedral，有 tegument</td><td role="cell">HSV-1 / 2、VZV、EBV、CMV、HHV-6A / 6B / 7、KSHV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Adenoviridae</span></td><td role="cell">無 envelope，icosahedral，有 fiber</td><td role="cell">Human adenoviruses</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Papillomaviridae</span></td><td role="cell">無 envelope，icosahedral</td><td role="cell">HPV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Polyomaviridae</span></td><td role="cell">無 envelope，icosahedral</td><td role="cell">JC、BK、Merkel cell polyomavirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Poxviridae</span></td><td role="cell">有 envelope，卵形或磚形，構造複雜</td><td role="cell">Variola、monkeypox、vaccinia、molluscum contagiosum virus</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">ssDNA</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Parvoviridae</span><wbr></td><td role="cell">無 envelope，icosahedral，線狀</td><td role="cell">Parvovirus B19、human bocavirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Anelloviridae</span><wbr></td><td role="cell">無 envelope，icosahedral，環狀</td><td role="cell">Torque teno virus，感染率超過 90%，未知致病</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Parvoviridae</span></td><td role="cell">無 envelope，icosahedral，線狀</td><td role="cell">Parvovirus B19、human bocavirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Anelloviridae</span></td><td role="cell">無 envelope，icosahedral，環狀</td><td role="cell">Torque teno virus，感染率超過 90%，未知致病</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">dsDNA-RT</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hepadnaviridae</span><wbr></td><td role="cell">有 envelope，icosahedral</td><td role="cell">HBV</td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell"><span class="nb">Hepadnaviridae</span></td><td role="cell">有 envelope，icosahedral</td><td role="cell">HBV</td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">B.</span><div class="outline-text"><span class="outline-heading">RNA viruses</span>
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">Family</th><th role="columnheader" scope="col">顆粒與基因體</th><th role="columnheader" scope="col">代表病毒</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">dsRNA</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Sedoreoviridae</span><wbr></td><td role="cell">無 envelope，多層 icosahedral，分節</td><td role="cell">Rotavirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Spinareoviridae</span><wbr></td><td role="cell">無 envelope，多層 icosahedral，分節</td><td role="cell">Mammalian orthoreovirus、Colorado tick fever virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Sedoreoviridae</span></td><td role="cell">無 envelope，多層 icosahedral，分節</td><td role="cell">Rotavirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Spinareoviridae</span></td><td role="cell">無 envelope，多層 icosahedral，分節</td><td role="cell">Mammalian orthoreovirus、Colorado tick fever virus</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">(+) ssRNA</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Picornaviridae</span><wbr></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Poliovirus、enteroviruses、rhinoviruses、HAV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Caliciviridae</span><wbr></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Norovirus、sapovirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Astroviridae</span><wbr></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Human astrovirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hepeviridae</span><wbr></td><td role="cell">無 envelope，血液中的顆粒外包宿主膜</td><td role="cell">HEV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Matonaviridae</span><wbr></td><td role="cell">有 envelope，球形到長管形，非 icosahedral</td><td role="cell">Rubella virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Coronaviridae</span><wbr></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">SARS-CoV、SARS-CoV-2、MERS-CoV、229E、OC43、NL63、HKU1</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Flaviviridae</span><wbr></td><td role="cell">有 envelope，icosahedral</td><td role="cell">Dengue、Zika、yellow fever、West Nile、Japanese encephalitis virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hepaciviridae</span><wbr></td><td role="cell">有 envelope</td><td role="cell">HCV</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Togaviridae</span><wbr></td><td role="cell">有 envelope，icosahedral</td><td role="cell">Chikungunya virus、equine encephalitis viruses</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Picornaviridae</span></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Poliovirus、enteroviruses、rhinoviruses、HAV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Caliciviridae</span></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Norovirus、sapovirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Astroviridae</span></td><td role="cell">無 envelope，icosahedral</td><td role="cell">Human astrovirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Hepeviridae</span></td><td role="cell">無 envelope，血液中的顆粒外包宿主膜</td><td role="cell">HEV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Matonaviridae</span></td><td role="cell">有 envelope，球形到長管形，非 icosahedral</td><td role="cell">Rubella virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Coronaviridae</span></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">SARS-CoV、SARS-CoV-2、MERS-CoV、229E、OC43、NL63、HKU1</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Flaviviridae</span></td><td role="cell">有 envelope，icosahedral</td><td role="cell">Dengue、Zika、yellow fever、West Nile、Japanese encephalitis virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Hepaciviridae</span></td><td role="cell">有 envelope</td><td role="cell">HCV</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Togaviridae</span></td><td role="cell">有 envelope，icosahedral</td><td role="cell">Chikungunya virus、equine encephalitis viruses</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">(−) ssRNA，不分節</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Paramyxoviridae</span><wbr></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">Measles、mumps、parainfluenza、Nipah、Hendra virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Pneumoviridae</span><wbr></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">RSV、human metapneumovirus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Rhabdoviridae</span><wbr></td><td role="cell">有 envelope，子彈形</td><td role="cell">Rabies virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Filoviridae</span><wbr></td><td role="cell">有 envelope，絲狀</td><td role="cell">Ebola、Marburg virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Bornaviridae</span><wbr></td><td role="cell">有 envelope，球形</td><td role="cell">Borna disease virus 1</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Paramyxoviridae</span></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">Measles、mumps、parainfluenza、Nipah、Hendra virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Pneumoviridae</span></td><td role="cell">有 envelope，helical nucleocapsid</td><td role="cell">RSV、human metapneumovirus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Rhabdoviridae</span></td><td role="cell">有 envelope，子彈形</td><td role="cell">Rabies virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Filoviridae</span></td><td role="cell">有 envelope，絲狀</td><td role="cell">Ebola、Marburg virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Bornaviridae</span></td><td role="cell">有 envelope，球形</td><td role="cell">Borna disease virus 1</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">(−) ssRNA，分節</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Orthomyxoviridae</span><wbr></td><td role="cell">有 envelope，球形或絲狀</td><td role="cell">Influenza A / B / C virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Hantaviridae</span><wbr></td><td role="cell">有 envelope，3 節</td><td role="cell">Hantaan、Sin Nombre、Andes virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Peribunyaviridae</span><wbr></td><td role="cell">有 envelope，3 節</td><td role="cell">La Crosse、Oropouche virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Nairoviridae</span><wbr></td><td role="cell">有 envelope，3 節</td><td role="cell">Crimean-Congo hemorrhagic fever virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Phenuiviridae</span><wbr></td><td role="cell">有 envelope，3 節</td><td role="cell">Rift Valley fever virus、SFTS virus</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Arenaviridae</span><wbr></td><td role="cell">有 envelope，2 節</td><td role="cell">Lassa、LCMV、Junín virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Orthomyxoviridae</span></td><td role="cell">有 envelope，球形或絲狀</td><td role="cell">Influenza A / B / C virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Hantaviridae</span></td><td role="cell">有 envelope，3 節</td><td role="cell">Hantaan、Sin Nombre、Andes virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Peribunyaviridae</span></td><td role="cell">有 envelope，3 節</td><td role="cell">La Crosse、Oropouche virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Nairoviridae</span></td><td role="cell">有 envelope，3 節</td><td role="cell">Crimean-Congo hemorrhagic fever virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Phenuiviridae</span></td><td role="cell">有 envelope，3 節</td><td role="cell">Rift Valley fever virus、SFTS virus</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Arenaviridae</span></td><td role="cell">有 envelope，2 節</td><td role="cell">Lassa、LCMV、Junín virus</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">ssRNA-RT</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Retroviridae</span><wbr></td><td role="cell">有 envelope，兩份基因體</td><td role="cell">HIV-1 / 2、HTLV-1</td></tr>
+<tr role="row"><td role="cell"><span class="nb">Retroviridae</span></td><td role="cell">有 envelope，兩份基因體</td><td role="cell">HIV-1 / 2、HTLV-1</td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">環狀 (−) ssRNA</td></tr>
-<tr role="row"><td role="cell"><span class="nb">Kolmioviridae</span><wbr></td><td role="cell">使用 HBV 的 envelope 蛋白</td><td role="cell">HDV</td></tr></tbody></table></div></div></div>
+<tr role="row"><td role="cell"><span class="nb">Kolmioviridae</span></td><td role="cell">使用 HBV 的 envelope 蛋白</td><td role="cell">HDV</td></tr></tbody></table></div></div></div>
 <div class="outline-item"><span class="outline-marker">C.</span><div class="outline-text">辨認規律<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">無 envelope<div class="outline-list">
 <div class="outline-item"><span class="outline-marker">a.</span><div class="outline-text"><span class="kv"><span>DNA：</span><span>Adenoviridae、Papillomaviridae、Polyomaviridae、Parvoviridae、Anelloviridae</span></span></div></div>
@@ -10030,55 +10004,55 @@ ${EMPTY_NOTE}
 <h2>VII. Virus Names and Species</h2>
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text"><span class="outline-heading">常見人類病毒的名稱與 species</span>
-<div class="study"><table role="table" class="pick stk names"><colgroup><col style="width:40%"><col style="width:26%"><col style="width:34%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:40%"><col style="width:26%"><col style="width:34%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">病毒</th><th role="columnheader" scope="col">Family</th><th role="columnheader" scope="col">Species</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">DNA viruses</td></tr>
-<tr role="row"><td role="cell">HSV-1<div class="pick-sub">單純疱疹病毒第一型</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell"><i class="taxon">Simplexvirus humanalpha1</i></td></tr>
-<tr role="row"><td role="cell">VZV<div class="pick-sub">水痘帶狀疱疹病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell"><i class="taxon">Varicellovirus humanalpha3</i></td></tr>
-<tr role="row"><td role="cell">EBV<div class="pick-sub">EB 病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell"><i class="taxon">Lymphocryptovirus humangamma4</i></td></tr>
-<tr role="row"><td role="cell">CMV<div class="pick-sub">巨細胞病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell"><i class="taxon">Cytomegalovirus humanbeta5</i></td></tr>
-<tr role="row"><td role="cell">KSHV（HHV-8）<div class="pick-sub">人類疱疹病毒第八型</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span><wbr></td><td role="cell"><i class="taxon">Rhadinovirus humangamma8</i></td></tr>
-<tr role="row"><td role="cell">HPV-16<div class="pick-sub">人類乳突病毒</div></td><td role="cell"><span class="nb">Papillomaviridae</span><wbr></td><td role="cell"><i class="taxon">Alphapapillomavirus 9</i></td></tr>
-<tr role="row"><td role="cell">Monkeypox virus<div class="pick-sub">M 痘病毒</div></td><td role="cell"><span class="nb">Poxviridae</span><wbr></td><td role="cell"><i class="taxon">Orthopoxvirus monkeypox</i></td></tr>
-<tr role="row"><td role="cell">Parvovirus B19<div class="pick-sub">微小病毒 B19</div></td><td role="cell"><span class="nb">Parvoviridae</span><wbr></td><td role="cell"><i class="taxon">Erythroparvovirus primate1</i></td></tr>
-<tr role="row"><td role="cell">HBV<div class="pick-sub">B 型肝炎病毒</div></td><td role="cell"><span class="nb">Hepadnaviridae</span><wbr></td><td role="cell"><i class="taxon">Orthohepadnavirus hominoidei</i></td></tr>
+<tr role="row"><td role="cell">HSV-1<div class="pick-sub">單純疱疹病毒第一型</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell"><i class="taxon">Simplexvirus humanalpha1</i></td></tr>
+<tr role="row"><td role="cell">VZV<div class="pick-sub">水痘帶狀疱疹病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell"><i class="taxon">Varicellovirus humanalpha3</i></td></tr>
+<tr role="row"><td role="cell">EBV<div class="pick-sub">EB 病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell"><i class="taxon">Lymphocryptovirus humangamma4</i></td></tr>
+<tr role="row"><td role="cell">CMV<div class="pick-sub">巨細胞病毒</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell"><i class="taxon">Cytomegalovirus humanbeta5</i></td></tr>
+<tr role="row"><td role="cell">KSHV（HHV-8）<div class="pick-sub">人類疱疹病毒第八型</div></td><td role="cell"><span class="nb">Orthoherpesviridae</span></td><td role="cell"><i class="taxon">Rhadinovirus humangamma8</i></td></tr>
+<tr role="row"><td role="cell">HPV-16<div class="pick-sub">人類乳突病毒</div></td><td role="cell"><span class="nb">Papillomaviridae</span></td><td role="cell"><i class="taxon">Alphapapillomavirus 9</i></td></tr>
+<tr role="row"><td role="cell">Monkeypox virus<div class="pick-sub">M 痘病毒</div></td><td role="cell"><span class="nb">Poxviridae</span></td><td role="cell"><i class="taxon">Orthopoxvirus monkeypox</i></td></tr>
+<tr role="row"><td role="cell">Parvovirus B19<div class="pick-sub">微小病毒 B19</div></td><td role="cell"><span class="nb">Parvoviridae</span></td><td role="cell"><i class="taxon">Erythroparvovirus primate1</i></td></tr>
+<tr role="row"><td role="cell">HBV<div class="pick-sub">B 型肝炎病毒</div></td><td role="cell"><span class="nb">Hepadnaviridae</span></td><td role="cell"><i class="taxon">Orthohepadnavirus hominoidei</i></td></tr>
 <tr role="row"><td role="cell" class="pick-clue" colspan="3">RNA viruses</td></tr>
-<tr role="row"><td role="cell">HIV-1<div class="pick-sub">人類免疫缺乏病毒</div></td><td role="cell"><span class="nb">Retroviridae</span><wbr></td><td role="cell"><i class="taxon">Lentivirus humimdef1</i></td></tr>
-<tr role="row"><td role="cell">SARS-CoV、SARS-CoV-2<div class="pick-sub">冠狀病毒</div></td><td role="cell"><span class="nb">Coronaviridae</span><wbr></td><td role="cell"><i class="taxon">Betacoronavirus pandemicum</i></td></tr>
-<tr role="row"><td role="cell">MERS-CoV<div class="pick-sub">中東呼吸症候群冠狀病毒</div></td><td role="cell"><span class="nb">Coronaviridae</span><wbr></td><td role="cell"><i class="taxon">Betacoronavirus cameli</i></td></tr>
-<tr role="row"><td role="cell">Poliovirus<div class="pick-sub">小兒麻痺病毒</div></td><td role="cell"><span class="nb">Picornaviridae</span><wbr></td><td role="cell"><i class="taxon">Enterovirus coxsackiepol</i></td></tr>
-<tr role="row"><td role="cell">Enterovirus A71<div class="pick-sub">腸病毒 71 型</div></td><td role="cell"><span class="nb">Picornaviridae</span><wbr></td><td role="cell"><i class="taxon">Enterovirus alphacoxsackie</i></td></tr>
-<tr role="row"><td role="cell">HAV<div class="pick-sub">A 型肝炎病毒</div></td><td role="cell"><span class="nb">Picornaviridae</span><wbr></td><td role="cell"><i class="taxon">Hepatovirus ahepa</i></td></tr>
-<tr role="row"><td role="cell">HCV<div class="pick-sub">C 型肝炎病毒</div></td><td role="cell"><span class="nb">Hepaciviridae</span><wbr></td><td role="cell"><i class="taxon">Orthohepacivirus hominis</i></td></tr>
-<tr role="row"><td role="cell">Norwalk virus<div class="pick-sub">諾羅病毒</div></td><td role="cell"><span class="nb">Caliciviridae</span><wbr></td><td role="cell"><i class="taxon">Norovirus norwalkense</i></td></tr>
-<tr role="row"><td role="cell">Rotavirus A<div class="pick-sub">輪狀病毒</div></td><td role="cell"><span class="nb">Sedoreoviridae</span><wbr></td><td role="cell"><i class="taxon">Rotavirus alphagastroenteritidis</i></td></tr>
-<tr role="row"><td role="cell">Dengue virus<div class="pick-sub">登革病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span><wbr></td><td role="cell"><i class="taxon">Orthoflavivirus denguei</i></td></tr>
-<tr role="row"><td role="cell">Zika virus<div class="pick-sub">茲卡病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span><wbr></td><td role="cell"><i class="taxon">Orthoflavivirus zikaense</i></td></tr>
-<tr role="row"><td role="cell">Japanese encephalitis virus<div class="pick-sub">日本腦炎病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span><wbr></td><td role="cell"><i class="taxon">Orthoflavivirus japonicum</i></td></tr>
-<tr role="row"><td role="cell">West Nile virus<div class="pick-sub">西尼羅病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span><wbr></td><td role="cell"><i class="taxon">Orthoflavivirus nilense</i></td></tr>
-<tr role="row"><td role="cell">Chikungunya virus<div class="pick-sub">屈公病毒</div></td><td role="cell"><span class="nb">Togaviridae</span><wbr></td><td role="cell"><i class="taxon">Alphavirus chikungunya</i></td></tr>
-<tr role="row"><td role="cell">Rubella virus<div class="pick-sub">德國麻疹病毒</div></td><td role="cell"><span class="nb">Matonaviridae</span><wbr></td><td role="cell"><i class="taxon">Rubivirus rubellae</i></td></tr>
-<tr role="row"><td role="cell">Influenza A virus<div class="pick-sub">A 型流感病毒</div></td><td role="cell"><span class="nb">Orthomyxoviridae</span><wbr></td><td role="cell"><i class="taxon">Alphainfluenzavirus influenzae</i></td></tr>
-<tr role="row"><td role="cell">RSV<div class="pick-sub">呼吸道融合病毒</div></td><td role="cell"><span class="nb">Pneumoviridae</span><wbr></td><td role="cell"><i class="taxon">Orthopneumovirus hominis</i></td></tr>
-<tr role="row"><td role="cell">Human metapneumovirus<div class="pick-sub">人類間質肺炎病毒</div></td><td role="cell"><span class="nb">Pneumoviridae</span><wbr></td><td role="cell"><i class="taxon">Metapneumovirus hominis</i></td></tr>
-<tr role="row"><td role="cell">Measles virus<div class="pick-sub">麻疹病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span><wbr></td><td role="cell"><i class="taxon">Morbillivirus hominis</i></td></tr>
-<tr role="row"><td role="cell">Mumps virus<div class="pick-sub">腮腺炎病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span><wbr></td><td role="cell"><i class="taxon">Orthorubulavirus parotitidis</i></td></tr>
-<tr role="row"><td role="cell">Nipah virus<div class="pick-sub">立百病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span><wbr></td><td role="cell"><i class="taxon">Henipavirus nipahense</i></td></tr>
-<tr role="row"><td role="cell">Rabies virus<div class="pick-sub">狂犬病病毒</div></td><td role="cell"><span class="nb">Rhabdoviridae</span><wbr></td><td role="cell"><i class="taxon">Lyssavirus rabies</i></td></tr>
-<tr role="row"><td role="cell">Ebola virus<div class="pick-sub">伊波拉病毒</div></td><td role="cell"><span class="nb">Filoviridae</span><wbr></td><td role="cell"><i class="taxon">Orthoebolavirus zairense</i></td></tr>
-<tr role="row"><td role="cell">Marburg virus<div class="pick-sub">馬堡病毒</div></td><td role="cell"><span class="nb">Filoviridae</span><wbr></td><td role="cell"><i class="taxon">Orthomarburgvirus marburgense</i></td></tr>
-<tr role="row"><td role="cell">Hantaan virus<div class="pick-sub">漢他病毒</div></td><td role="cell"><span class="nb">Hantaviridae</span><wbr></td><td role="cell"><i class="taxon">Orthohantavirus hantanense</i></td></tr>
-<tr role="row"><td role="cell">SFTS virus<div class="pick-sub">發熱伴血小板減少綜合症病毒</div></td><td role="cell"><span class="nb">Phenuiviridae</span><wbr></td><td role="cell"><i class="taxon">Bandavirus dabieense</i></td></tr>
-<tr role="row"><td role="cell">Lassa virus<div class="pick-sub">拉薩病毒</div></td><td role="cell"><span class="nb">Arenaviridae</span><wbr></td><td role="cell"><i class="taxon">Mammarenavirus lassaense</i></td></tr></tbody></table></div></div></div></div>
+<tr role="row"><td role="cell">HIV-1<div class="pick-sub">人類免疫缺乏病毒</div></td><td role="cell"><span class="nb">Retroviridae</span></td><td role="cell"><i class="taxon">Lentivirus humimdef1</i></td></tr>
+<tr role="row"><td role="cell">SARS-CoV、SARS-CoV-2<div class="pick-sub">冠狀病毒</div></td><td role="cell"><span class="nb">Coronaviridae</span></td><td role="cell"><i class="taxon">Betacoronavirus pandemicum</i></td></tr>
+<tr role="row"><td role="cell">MERS-CoV<div class="pick-sub">中東呼吸症候群冠狀病毒</div></td><td role="cell"><span class="nb">Coronaviridae</span></td><td role="cell"><i class="taxon">Betacoronavirus cameli</i></td></tr>
+<tr role="row"><td role="cell">Poliovirus<div class="pick-sub">小兒麻痺病毒</div></td><td role="cell"><span class="nb">Picornaviridae</span></td><td role="cell"><i class="taxon">Enterovirus coxsackiepol</i></td></tr>
+<tr role="row"><td role="cell">Enterovirus A71<div class="pick-sub">腸病毒 71 型</div></td><td role="cell"><span class="nb">Picornaviridae</span></td><td role="cell"><i class="taxon">Enterovirus alphacoxsackie</i></td></tr>
+<tr role="row"><td role="cell">HAV<div class="pick-sub">A 型肝炎病毒</div></td><td role="cell"><span class="nb">Picornaviridae</span></td><td role="cell"><i class="taxon">Hepatovirus ahepa</i></td></tr>
+<tr role="row"><td role="cell">HCV<div class="pick-sub">C 型肝炎病毒</div></td><td role="cell"><span class="nb">Hepaciviridae</span></td><td role="cell"><i class="taxon">Orthohepacivirus hominis</i></td></tr>
+<tr role="row"><td role="cell">Norwalk virus<div class="pick-sub">諾羅病毒</div></td><td role="cell"><span class="nb">Caliciviridae</span></td><td role="cell"><i class="taxon">Norovirus norwalkense</i></td></tr>
+<tr role="row"><td role="cell">Rotavirus A<div class="pick-sub">輪狀病毒</div></td><td role="cell"><span class="nb">Sedoreoviridae</span></td><td role="cell"><i class="taxon">Rotavirus alphagastroenteritidis</i></td></tr>
+<tr role="row"><td role="cell">Dengue virus<div class="pick-sub">登革病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span></td><td role="cell"><i class="taxon">Orthoflavivirus denguei</i></td></tr>
+<tr role="row"><td role="cell">Zika virus<div class="pick-sub">茲卡病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span></td><td role="cell"><i class="taxon">Orthoflavivirus zikaense</i></td></tr>
+<tr role="row"><td role="cell">Japanese encephalitis virus<div class="pick-sub">日本腦炎病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span></td><td role="cell"><i class="taxon">Orthoflavivirus japonicum</i></td></tr>
+<tr role="row"><td role="cell">West Nile virus<div class="pick-sub">西尼羅病毒</div></td><td role="cell"><span class="nb">Flaviviridae</span></td><td role="cell"><i class="taxon">Orthoflavivirus nilense</i></td></tr>
+<tr role="row"><td role="cell">Chikungunya virus<div class="pick-sub">屈公病毒</div></td><td role="cell"><span class="nb">Togaviridae</span></td><td role="cell"><i class="taxon">Alphavirus chikungunya</i></td></tr>
+<tr role="row"><td role="cell">Rubella virus<div class="pick-sub">德國麻疹病毒</div></td><td role="cell"><span class="nb">Matonaviridae</span></td><td role="cell"><i class="taxon">Rubivirus rubellae</i></td></tr>
+<tr role="row"><td role="cell">Influenza A virus<div class="pick-sub">A 型流感病毒</div></td><td role="cell"><span class="nb">Orthomyxoviridae</span></td><td role="cell"><i class="taxon">Alphainfluenzavirus influenzae</i></td></tr>
+<tr role="row"><td role="cell">RSV<div class="pick-sub">呼吸道融合病毒</div></td><td role="cell"><span class="nb">Pneumoviridae</span></td><td role="cell"><i class="taxon">Orthopneumovirus hominis</i></td></tr>
+<tr role="row"><td role="cell">Human metapneumovirus<div class="pick-sub">人類間質肺炎病毒</div></td><td role="cell"><span class="nb">Pneumoviridae</span></td><td role="cell"><i class="taxon">Metapneumovirus hominis</i></td></tr>
+<tr role="row"><td role="cell">Measles virus<div class="pick-sub">麻疹病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span></td><td role="cell"><i class="taxon">Morbillivirus hominis</i></td></tr>
+<tr role="row"><td role="cell">Mumps virus<div class="pick-sub">腮腺炎病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span></td><td role="cell"><i class="taxon">Orthorubulavirus parotitidis</i></td></tr>
+<tr role="row"><td role="cell">Nipah virus<div class="pick-sub">立百病毒</div></td><td role="cell"><span class="nb">Paramyxoviridae</span></td><td role="cell"><i class="taxon">Henipavirus nipahense</i></td></tr>
+<tr role="row"><td role="cell">Rabies virus<div class="pick-sub">狂犬病病毒</div></td><td role="cell"><span class="nb">Rhabdoviridae</span></td><td role="cell"><i class="taxon">Lyssavirus rabies</i></td></tr>
+<tr role="row"><td role="cell">Ebola virus<div class="pick-sub">伊波拉病毒</div></td><td role="cell"><span class="nb">Filoviridae</span></td><td role="cell"><i class="taxon">Orthoebolavirus zairense</i></td></tr>
+<tr role="row"><td role="cell">Marburg virus<div class="pick-sub">馬堡病毒</div></td><td role="cell"><span class="nb">Filoviridae</span></td><td role="cell"><i class="taxon">Orthomarburgvirus marburgense</i></td></tr>
+<tr role="row"><td role="cell">Hantaan virus<div class="pick-sub">漢他病毒</div></td><td role="cell"><span class="nb">Hantaviridae</span></td><td role="cell"><i class="taxon">Orthohantavirus hantanense</i></td></tr>
+<tr role="row"><td role="cell">SFTS virus<div class="pick-sub">發熱伴血小板減少綜合症病毒</div></td><td role="cell"><span class="nb">Phenuiviridae</span></td><td role="cell"><i class="taxon">Bandavirus dabieense</i></td></tr>
+<tr role="row"><td role="cell">Lassa virus<div class="pick-sub">拉薩病毒</div></td><td role="cell"><span class="nb">Arenaviridae</span></td><td role="cell"><i class="taxon">Mammarenavirus lassaense</i></td></tr></tbody></table></div></div></div></div>
 
 <h2>VIII. Subviral Agents</h2>
 <div class="outline-list-root">
 <div class="outline-item"><span class="outline-marker">A.</span><div class="outline-text">不屬於典型病毒的感染因子
-<div class="study"><table role="table" class="pick stk "><colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup><thead role="rowgroup">
+<div class="study"><table role="table" class="pick stk"><colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup><thead role="rowgroup">
 <tr role="row"><th role="columnheader" scope="col">類別</th><th role="columnheader" scope="col">組成</th><th role="columnheader" scope="col">特徵與例子</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell">Viroids</td><td role="cell">環狀 ssRNA，246–401 個核苷酸</td><td role="cell">不編碼蛋白，可自行複製，感染植物</td></tr>
 <tr role="row"><td role="cell">Satellite nucleic acids</td><td role="cell">DNA 或 RNA</td><td role="cell">須依賴 helper virus 複製與傳播</td></tr>
-<tr role="row"><td role="cell">Viriforms</td><td role="cell">源自病毒的基因構造</td><td role="cell">已被宿主納為己用，如寄生蜂的 polydnaviriforms</td></tr>
+<tr role="row"><td role="cell">Viriforms</td><td role="cell">源自病毒的基因構造</td><td role="cell">已為宿主所用，如寄生蜂的 polydnaviriforms</td></tr>
 <tr role="row"><td role="cell">Prions</td><td role="cell">摺疊異常的蛋白質</td><td role="cell">不含核酸，引起 Creutzfeldt-Jakob disease</td></tr></tbody></table></div><div class="outline-list">
 <div class="outline-item"><span class="outline-marker">1.</span><div class="outline-text">Viroids、satellite nucleic acids、viriforms 由 ICTV 分類，各有專用字尾：<span class="nb">-viroidae、</span><wbr><span class="nb">-satellitidae、</span><wbr><span class="nb">-viriformidae</span></div></div>
 <div class="outline-item"><span class="outline-marker">2.</span><div class="outline-text">HDV 的位置<div class="outline-list">
